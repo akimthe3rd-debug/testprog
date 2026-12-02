@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сценарный профиль · Транзактный анализ</title>
+<meta name="description" content="Диагностика жизненного сценария по Эрику Берну: шесть сценарных процессов, драйверы Калера, 12 инъюнкций Гулдингов. 92 вопроса, работает офлайн.">
+<meta name="theme-color" content="#2b1b58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c3aed'/><text x='50' y='72' font-size='58' text-anchor='middle'>🎭</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+<style>
+:root{
+  --indigo:#4f46e5;--indigo-2:#6366f1;--indigo-deep:#312e81;
+  --magenta:#ec4899;--magenta-deep:#be185d;
+  --amber:#f59e0b;--amber-deep:#b45309;
+  --crimson:#dc2626;--crimson-deep:#991b1b;
+  --teal:#0891b2;--teal-deep:#155e75;
+  --violet:#7c3aed;--violet-deep:#5b21b6;
+  --orange:#ea580c;--orange-deep:#9a3412;
+  --emerald:#059669;--emerald-deep:#065f46;
+  --ink:#1a1730;--ink-2:#3d3660;--muted:#6b6591;--faint:#948fb5;
+  --paper:#fff;--paper-2:#faf8ff;--paper-3:#f4f1fd;
+  --line:#e6e1f5;--line-2:#d6cff0;
+  --ok:#059669;--warn:#d97706;--bad:#dc2626;--info:#0891b2;
+  --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 42%,#ec4899 100%);
+  --stage-on:#7c3aed;
+  --quote-bg:#fdf2f8;--sel-a:#fdf2f8;--sel-b:#faf5ff;
+  --note-bg:#fffbeb;--note-bd:#fde68a;--note-fg:#92400e;--note-b:#78350f;
+  --chip-bg:#ecfdf5;--chip-bd:#a7f3d0;--chip-hover:#d1fae5;
+  --pill-bg:#eef2ff;--pill-bd:#dbeafe;--pill-fg:#3730a3;
+  --shadow-lg:0 30px 80px -20px rgba(24,12,60,.55),0 8px 24px -12px rgba(24,12,60,.4);
+  --shadow-md:0 12px 32px -14px rgba(40,20,90,.35);
+  --r-lg:26px;--r-md:16px;
+  --scale:1;--density:1;--sy:0;
+}
+body[data-theme="dark"]{
+  --ink:#f2eefc;--ink-2:#d9d2f2;--muted:#a79fc9;--faint:#8b83ad;
+  --paper:#171331;--paper-2:#1f1a3d;--paper-3:#2a2350;
+  --line:#3a3266;--line-2:#4a4080;
+  --indigo-deep:#c7d2fe;--violet-deep:#ddd6fe;--magenta-deep:#fbcfe8;--emerald-deep:#6ee7b7;
+  --stage-on:#c4b5fd;
+  --quote-bg:rgba(236,72,153,.10);--sel-a:rgba(236,72,153,.14);--sel-b:rgba(124,58,237,.12);
+  --note-bg:rgba(245,158,11,.10);--note-bd:rgba(245,158,11,.32);--note-fg:#fcd34d;--note-b:#fde68a;
+  --chip-bg:rgba(5,150,105,.16);--chip-bd:rgba(5,150,105,.42);--chip-hover:rgba(5,150,105,.26);
+  --pill-bg:rgba(79,70,229,.18);--pill-bd:rgba(79,70,229,.38);--pill-fg:#c7d2fe;
+  --shadow-lg:0 30px 80px -20px rgba(0,0,0,.7),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-md:0 12px 32px -14px rgba(0,0,0,.6);
+}
+body[data-accent="magenta"]{--grad:linear-gradient(135deg,#be185d 0%,#ec4899 48%,#f59e0b 100%)}
+body[data-accent="emerald"]{--grad:linear-gradient(135deg,#065f46 0%,#059669 40%,#0891b2 100%)}
+body[data-accent="amber"]{--grad:linear-gradient(135deg,#9a3412 0%,#f59e0b 46%,#ec4899 100%)}
+body[data-density="compact"]{--density:.82}
+body[data-density="spacious"]{--density:1.2}
+body[data-grid="off"] .chartwrap{background:transparent;border-color:transparent;padding:4px}
+body[data-anim="off"] *,body[data-anim="off"] *::before,body[data-anim="off"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+::selection{background:var(--magenta);color:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:#2b1b58;color:var(--ink);line-height:1.62;font-size:calc(15.5px*var(--scale));
+  min-height:100vh;overflow-x:hidden;position:relative;
+  padding:calc(26px*var(--density)) calc(16px*var(--density)) calc(60px*var(--density))}
+*{scrollbar-width:thin;scrollbar-color:#8b7bd8 rgba(124,58,237,.12)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:rgba(124,58,237,.10);border-radius:20px}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:20px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{filter:brightness(1.2)}
+::-webkit-scrollbar-corner{background:transparent}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px;border-radius:6px}
+.bg{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(120% 90% at 12% 0%,#4c2f9e 0%,transparent 55%),
+  radial-gradient(100% 80% at 92% 8%,#a3286f 0%,transparent 52%),
+  radial-gradient(120% 100% at 50% 110%,#17123a 0%,transparent 60%),
+  linear-gradient(160deg,#3b2483 0%,#4a2472 45%,#5c1f56 100%)}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.42;z-index:-2;pointer-events:none;mix-blend-mode:screen;
+  transform:translateY(calc(var(--sy)*-.04px))}
+.b1{width:52vw;height:52vw;left:-14vw;top:-12vw;background:radial-gradient(circle,#6d5cff,transparent 68%);animation:drift1 26s ease-in-out infinite}
+.b2{width:44vw;height:44vw;right:-12vw;top:14vh;background:radial-gradient(circle,#ff5fa8,transparent 68%);animation:drift2 32s ease-in-out infinite}
+.b3{width:40vw;height:40vw;left:24vw;bottom:-16vw;background:radial-gradient(circle,#12b6d8,transparent 70%);opacity:.3;animation:drift3 38s ease-in-out infinite}
+.b4{width:30vw;height:30vw;right:16vw;bottom:6vh;background:radial-gradient(circle,#ffb020,transparent 70%);opacity:.24;animation:drift1 30s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,5vh) scale(1.14)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-7vw,7vh) scale(1.1)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(5vw,-6vh)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.shell{max-width:940px;margin:0 auto;background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.4);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.masthead{position:relative;padding:40px 34px 30px;color:#fff;overflow:hidden;
+  background:linear-gradient(125deg,#312e81 0%,#5b21b6 38%,#9d174d 78%,#be185d 100%)}
+.masthead::after{content:'';position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:radial-gradient(70% 120% at 88% -20%,rgba(245,158,11,.55),transparent 60%),
+             radial-gradient(60% 100% at 6% 120%,rgba(8,145,178,.6),transparent 62%)}
+.masthead>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;color:#fbcfe8;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.masthead h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(2rem,5.4vw,3.05rem);
+  line-height:1.06;letter-spacing:-.01em;margin-bottom:10px}
+.masthead h1 em{font-style:italic;color:#fcd34d}
+.masthead p{max-width:60ch;color:rgba(255,255,255,.86);font-weight:300;font-size:15px}
+.myth-strip{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.myth-chip{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#fff;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 11px 6px 8px;border-radius:99px}
+.myth-chip svg{width:17px;height:17px;flex:none}
+.stagebar{display:flex;background:var(--paper-2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.stage{flex:1;padding:14px 8px;text-align:center;font-size:13.5px;font-weight:600;color:var(--faint);
+  background:none;border:0;cursor:pointer;font-family:inherit;position:relative;transition:color .25s,background .25s}
+.stage:hover:not(:disabled){color:var(--ink-2);background:var(--paper-3)}
+.stage:disabled{cursor:not-allowed;opacity:.5}
+.stage.on{color:var(--stage-on)}
+.stage.on::after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--grad)}
+.stage span{display:block;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.pad{padding:calc(32px*var(--density)) calc(34px*var(--density)) calc(40px*var(--density))}
+.view{display:none}.view.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.acc{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--paper);margin-bottom:14px}
+.acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;
+  background:var(--paper-3);border:0;cursor:pointer;font-family:inherit;font-size:15.5px;font-weight:600;
+  color:var(--indigo-deep);text-align:left;transition:background .25s}
+.acc-head:hover{background:var(--paper-2)}
+.acc-head .chev{transition:transform .35s;color:var(--magenta);font-size:13px;flex:none}
+.acc-head.open .chev{transform:rotate(180deg)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1)}
+.acc-body.open{grid-template-rows:1fr}.acc-inner{overflow:hidden}
+.sub{border-top:1px solid var(--line)}.sub:first-child{border-top:0}
+.sub-head{width:100%;display:flex;align-items:center;gap:11px;padding:13px 20px;background:var(--paper);border:0;
+  cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:left;transition:background .2s}
+.sub-head:hover{background:var(--paper-2)}
+.sub-num{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--grad)}
+.sub-head .chev{margin-left:auto;color:var(--faint);font-size:11px;transition:transform .3s}
+.sub-head.open .chev{transform:rotate(180deg)}
+.sub-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+.sub-body.open{grid-template-rows:1fr}.sub-inner{overflow:hidden}
+.prose{padding:6px 22px 22px;font-size:14.4px;color:var(--ink-2)}
+.prose h4{font-family:Georgia,serif;font-size:1.32rem;font-weight:600;color:var(--ink);margin:18px 0 8px}
+.prose h5{font-size:13.6px;font-weight:700;color:var(--violet-deep);margin:15px 0 6px}
+.prose p{margin-bottom:10px}.prose ul,.prose ol{margin:0 0 12px 20px}.prose li{margin-bottom:6px}
+.prose strong{color:var(--ink);font-weight:600}.prose em{color:var(--magenta-deep);font-style:italic}
+.quote{border-left:3px solid var(--magenta);background:var(--quote-bg);padding:11px 15px;border-radius:0 10px 10px 0;
+  margin:12px 0;font-size:13.8px;color:var(--ink-2);font-style:italic}
+.note{background:var(--note-bg);border:1px solid var(--note-bd);border-radius:11px;padding:12px 15px;font-size:13.4px;color:var(--note-fg);margin:14px 0}
+.note b{color:var(--note-b)}
+.grid-inj{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:14px 0}
+.inj-pill{background:var(--pill-bg);color:var(--pill-fg);border:1px solid var(--pill-bd);border-radius:9px;padding:8px 6px;text-align:center;font-size:12.6px;font-weight:600}
+.diagram{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px auto;max-width:420px;text-align:center}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:12.2px;color:var(--muted);font-style:italic;margin-top:9px}
+.formula{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0;font-size:12.6px;font-weight:600}
+.fnode{padding:7px 11px;border-radius:9px;color:#fff;white-space:nowrap}
+.farrow{color:var(--faint);font-weight:700}
+.myths{display:grid;gap:14px;margin:16px 0}
+.myth{border:1px solid var(--line);border-left-width:5px;border-radius:15px;padding:17px 19px;background:var(--paper);
+  position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.myth:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.myth-top{display:flex;align-items:flex-start;gap:13px;margin-bottom:10px}
+.myth-emb{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff}
+.myth-emb svg{width:27px;height:27px}
+.myth-name{font-family:Georgia,serif;font-size:1.42rem;font-weight:700;line-height:1.15;color:var(--ink)}
+.myth-sub{font-size:12.4px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.myth-motto{font-style:italic;font-size:14.4px;color:var(--ink-2);background:var(--paper-3);border-radius:10px;padding:9px 13px;margin-bottom:10px}
+.myth dl{display:grid;gap:8px;font-size:13.6px}
+.myth dt{font-size:11.4px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.myth dd{color:var(--ink-2)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.tag{font-size:11.6px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--paper-3);color:var(--violet-deep);border:1px solid var(--line)}
+.startcard{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-2);padding:22px}
+.metarow{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.meta{display:flex;align-items:center;gap:7px;font-size:12.8px;font-weight:600;color:var(--magenta-deep);
+  background:var(--quote-bg);border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+.blockmap{display:grid;gap:8px;margin:4px 0 20px}
+.bm{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bm-n{width:27px;height:27px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;background:var(--grad)}
+.bm-t{font-size:14px;font-weight:600;color:var(--ink)}.bm-d{font-size:12.4px;color:var(--muted)}
+.bm-c{margin-left:auto;font-size:11.6px;font-weight:700;color:var(--stage-on);background:var(--paper-3);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border:0;border-radius:13px;
+  font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--grad);color:#fff;
+  box-shadow:0 10px 26px -10px rgba(124,58,237,.75);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(124,58,237,.85)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{background:var(--line-2);color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
+.btn.full{width:100%}
+.btn.ghost{background:var(--paper-3);color:var(--ink-2);border:1px solid var(--line-2);box-shadow:none}
+.btn.ghost:hover{background:var(--paper-2)}
+.btn.small{padding:9px 15px;font-size:13px;border-radius:10px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.qtop{padding:18px 34px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;margin-bottom:11px}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:11.8px;font-weight:600;
+  border:1px solid var(--line);background:var(--paper);color:var(--faint);cursor:default;font-family:inherit;transition:.2s}
+.chip.done{color:var(--emerald-deep);background:var(--chip-bg);border-color:var(--chip-bd);cursor:pointer}
+.chip.done:hover{background:var(--chip-hover)}
+.chip.cur{color:#fff;background:var(--grad);border-color:transparent;box-shadow:0 6px 16px -8px rgba(124,58,237,.9)}
+.chip i{font-style:normal;opacity:.85}
+.pbar{height:7px;background:var(--paper-3);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.pfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#7c3aed,#ec4899,#f59e0b);
+  background-size:220% 100%;transition:width .5s cubic-bezier(.2,.8,.2,1);animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:220% 0}}
+.pmeta{display:flex;justify-content:space-between;font-size:12.4px;color:var(--muted);font-weight:500;gap:10px}
+.qhead{display:flex;align-items:center;gap:11px;margin-bottom:16px;flex-wrap:wrap}
+.qbadge{font-size:11.6px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--grad);padding:6px 13px;border-radius:99px}
+.qtheme{font-size:12.6px;color:var(--muted);font-weight:500}
+.qtext{font-family:Georgia,serif;font-size:clamp(1.35rem,3.6vw,1.72rem);font-weight:600;line-height:1.28;color:var(--ink);margin-bottom:22px}
+.qcard{animation:qin .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 17px;border:2px solid var(--line);border-radius:13px;
+  background:var(--paper);cursor:pointer;transition:.18s;font-size:14.6px;color:var(--ink-2);user-select:none}
+.opt:hover{border-color:#c4b5fd;background:var(--paper-3);transform:translateX(3px)}
+.opt.sel{border-color:var(--magenta);background:linear-gradient(90deg,var(--sel-a),var(--sel-b));color:var(--ink);font-weight:600;
+  box-shadow:0 8px 22px -14px rgba(236,72,153,.9)}
+.dot{width:21px;height:21px;flex:none;border-radius:50%;border:2px solid var(--line-2);position:relative;transition:.18s}
+.opt.sel .dot{border-color:var(--magenta);background:var(--magenta)}
+.opt.sel .dot::after{content:'';position:absolute;inset:0;margin:auto;width:8px;height:8px;border-radius:50%;background:#fff}
+.opt .k{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--faint);background:var(--paper-3);padding:3px 8px;border-radius:7px}
+.opt.sel .k{color:#fff;background:var(--magenta)}
+.choice .dot{border-radius:7px}.choice.sel .dot::after{border-radius:2px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.hintline{font-size:12.6px;color:var(--faint);margin-top:14px;text-align:center}
+.pause{text-align:center;padding:14px 6px 8px}
+.breath{width:172px;height:172px;margin:6px auto 22px;position:relative;display:grid;place-items:center}
+.breath .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(124,58,237,.28)}
+.breath .core{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a78bfa,#6d28d9 60%,#4c1d95);
+  box-shadow:0 0 46px rgba(139,92,246,.55);animation:breathe 9s ease-in-out infinite}
+.breath .halo{position:absolute;width:130px;height:130px;border-radius:50%;border:2px dashed rgba(236,72,153,.4);
+  animation:breathe 9s ease-in-out infinite,spin 30s linear infinite}
+@keyframes breathe{0%,100%{transform:scale(.78);opacity:.85}45%,55%{transform:scale(1.22);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.breath-label{position:absolute;bottom:-4px;left:0;right:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--stage-on)}
+.breath-label span{position:absolute;left:0;right:0;animation:lbl 9s ease-in-out infinite}
+.breath-label span:nth-child(2){animation-delay:4.5s}
+@keyframes lbl{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.pause h2{font-family:Georgia,serif;font-size:1.9rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.pause .lead{color:var(--muted);font-size:14.4px;max-width:48ch;margin:0 auto 18px}
+.pause .quote{max-width:56ch;margin:0 auto 20px;text-align:left}
+.pause-stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.pstat{background:var(--paper-3);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:12.6px;color:var(--ink-2);font-weight:600}
+.pstat b{color:var(--stage-on);font-size:15px}
+.analyzing{text-align:center;padding:40px 10px}
+.orbit{width:120px;height:120px;margin:0 auto 24px;position:relative}
+.orbit i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--indigo-2);animation:spin 1.4s linear infinite}
+.orbit i:nth-child(2){inset:14px;border-top-color:var(--magenta);animation-duration:1.9s;animation-direction:reverse}
+.orbit i:nth-child(3){inset:28px;border-top-color:var(--amber);animation-duration:2.4s}
+.orbit i:nth-child(4){inset:42px;border-top-color:var(--teal);animation-duration:1.1s;animation-direction:reverse}
+.analyzing h2{font-family:Georgia,serif;font-size:1.7rem;margin-bottom:8px}
+.analyzing p{color:var(--muted);font-size:14px}
+.alog{margin-top:18px;font-size:12.6px;color:var(--stage-on);font-weight:600;min-height:20px}
+.hero{border-radius:20px;padding:26px;color:#fff;position:relative;overflow:hidden;margin-bottom:20px}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 120% at 90% -20%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-flex{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.hero-emb{width:74px;height:74px;flex:none;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.hero-emb svg{width:44px;height:44px;color:#fff}
+.hero-k{font-size:11.6px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.85}
+.hero h2{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);font-weight:600;line-height:1.08;margin:3px 0 6px}
+.hero .motto{font-style:italic;font-size:15.4px;opacity:.94;max-width:52ch}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:11.8px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff}
+.toolbar{position:sticky;top:47px;z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:15px;
+  padding:12px 14px;margin-bottom:20px;box-shadow:var(--shadow-md)}
+.tb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tb-row+.tb-row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.tb{display:flex;align-items:center;gap:7px;font-size:12.4px;font-weight:600;color:var(--ink-2)}
+.tb select{font-family:inherit;font-size:12.6px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line-2);border-radius:9px;padding:6px 9px;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;width:112px;border-radius:99px;background:var(--grad);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 2px 8px rgba(76,29,149,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--violet);cursor:pointer}
+.seg{display:flex;background:var(--paper-3);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;font-family:inherit;font-size:12.2px;font-weight:600;color:var(--muted);padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--paper);color:var(--stage-on);box-shadow:0 2px 6px rgba(76,29,149,.16)}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.4px;font-weight:600;color:var(--ink-2)}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw i{width:36px;height:20px;border-radius:99px;background:var(--line-2);position:relative;transition:.24s;flex:none}
+.sw i::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.24s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked+i{background:var(--grad)}
+.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--magenta);outline-offset:2px}
+.tbval{font-variant-numeric:tabular-nums;color:var(--stage-on);font-weight:700;min-width:34px}
+.rsec{margin-bottom:26px;scroll-margin-top:130px;animation:secin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes secin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.rsec>h3{font-family:Georgia,serif;font-size:1.62rem;font-weight:600;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.rsec>h3::before{content:'';width:5px;height:22px;border-radius:3px;background:var(--grad);flex:none}
+.rsec>.tip{font-size:13.4px;color:var(--muted);margin-bottom:14px;max-width:70ch}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:19px;margin-bottom:12px}
+.card.tint{background:var(--paper-2)}
+.card h4{font-size:15.4px;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card h5{font-size:12.6px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:13px 0 6px}
+.card p{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0 0 8px 20px;font-size:13.6px;color:var(--ink-2)}
+.card li{margin-bottom:5px}
+.pill{font-size:11.4px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.rows{display:grid;gap:9px}
+.row{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper);transition:.25s}
+.row:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
+.row-top{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.row-ic{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff}
+.row-ic svg{width:17px;height:17px}
+.row-n{font-size:14px;font-weight:600;color:var(--ink)}
+.row-s{font-size:11.4px;color:var(--muted)}
+.row-v{margin-left:auto;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:99px;background:var(--paper-3);overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.row-note{font-size:12.6px;color:var(--muted);margin-top:7px}
+.hidden-row{display:none}
+.chartwrap{border:1px solid var(--line);border-radius:18px;background:var(--paper-2);padding:14px;margin-bottom:14px}
+.chartwrap svg{width:100%;height:auto;display:block;max-height:460px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.lg{display:flex;align-items:center;gap:6px;font-size:11.8px;font-weight:600;color:var(--ink-2)}
+.lg i{width:11px;height:11px;border-radius:4px;flex:none}
+.corral{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.cq{border:1px solid var(--line);border-left-width:4px;border-radius:13px;padding:13px;background:var(--paper);position:relative;transition:.3s}
+.cq.on{border-width:2px;border-left-width:5px;box-shadow:var(--shadow-md)}
+.cq b{display:block;font-size:14px;margin-bottom:3px}
+.cq span{font-size:12.4px;color:var(--muted)}
+.cq .v{position:absolute;top:11px;right:12px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.chain{display:grid;gap:8px;margin:12px 0}
+.cn{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 14px;color:#fff}
+.cn b{font-size:13.4px;display:block}.cn span{font-size:12.6px;opacity:.94}
+.cn .n{width:24px;height:24px;flex:none;border-radius:8px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;font-weight:800}
+.tbl{width:100%;border-collapse:collapse;font-size:13.6px;margin-top:8px}
+.tbl th{text-align:left;font-size:11.4px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+.tbl td:first-child{font-weight:600;color:var(--ink)}
+.tbl tr:last-child td{border-bottom:0}
+.allow{color:var(--emerald-deep);font-weight:600}
+.steps{counter-reset:s;display:grid;gap:10px;margin-top:10px}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.step::before{counter-increment:s;content:counter(s);width:26px;height:26px;flex:none;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.step b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.step span{font-size:13.4px;color:var(--ink-2)}
+.contract{display:grid;gap:10px;margin-top:12px}
+.field label{display:block;font-size:12.2px;font-weight:700;color:var(--violet-deep);margin-bottom:5px}
+.field input{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line-2);border-radius:11px;padding:11px 13px}
+.field input:focus{outline:2px solid var(--violet);outline-offset:1px;background:var(--paper)}
+.cout,.prompt{background:#14102b;color:#e6e0ff;border-radius:13px;padding:16px;font-size:13.2px;line-height:1.7;white-space:pre-wrap;margin-top:10px}
+.prompt{font-family:'Courier New',monospace;font-size:12.4px;position:relative;padding:46px 18px 18px;max-height:420px;overflow:auto;border-radius:14px}
+.copy{position:absolute;top:11px;right:11px;background:var(--grad);color:#fff;border:0;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.22s}
+.copy:hover{filter:brightness(1.14)}
+.copy.ok{background:linear-gradient(135deg,#059669,#0d9488)}
+.export{display:flex;gap:10px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);background:#14102b;color:#fff;padding:12px 20px;
+  border-radius:13px;font-size:13.6px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:.32s cubic-bezier(.2,.8,.2,1);z-index:200;max-width:90vw;text-align:center;border:1px solid rgba(255,255,255,.14)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(15,10,35,.76);backdrop-filter:blur(5px);display:none;place-items:center;z-index:300;padding:20px}
+.modal.on{display:grid}
+.mbox{background:var(--paper);border-radius:20px;padding:28px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.mbox h3{font-family:Georgia,serif;font-size:1.5rem;margin-bottom:8px;color:var(--ink)}
+.mbox p{font-size:13.6px;color:var(--muted);margin-bottom:16px}
+.pay-grid{display:grid;gap:10px;margin:14px 0}
+.pay-opt{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--paper-2);cursor:pointer;transition:.2s;
+  display:flex;align-items:center;gap:12px;font-family:inherit;text-align:left;width:100%;color:inherit}
+.pay-opt:hover{border-color:var(--violet);transform:translateX(3px)}
+.pay-opt b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.pay-opt small{font-size:12.2px;color:var(--muted);display:block}
+.pay-opt .price{margin-left:auto;font-size:15px;font-weight:800;color:var(--stage-on);white-space:nowrap}
+.code-input{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:2px solid var(--line-2);
+  border-radius:11px;padding:11px 13px;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+.code-input:focus{outline:none;border-color:var(--violet)}
+.launch{border:1px solid var(--line);border-radius:16px;background:var(--paper-2);padding:22px}
+.launch h3{font-family:Georgia,serif;font-size:1.4rem;margin-bottom:6px;color:var(--ink);display:flex;gap:9px;align-items:center}
+.launch .lead{color:var(--muted);font-size:13.8px;margin-bottom:14px}
+.printhead{display:none}
+@media (max-width:760px){
+  body{padding:12px 8px 44px}
+  .shell{border-radius:20px}
+  .masthead{padding:28px 20px 24px}
+  .pad{padding:22px 18px 30px}
+  .qtop{padding:14px 18px}
+  .stage{font-size:12.4px;padding:11px 4px}
+  .stage span{display:none}
+  .toolbar{top:41px;padding:10px}
+  .qnav{flex-direction:column-reverse}
+  .qnav .btn{width:100%}
+  .corral{grid-template-columns:1fr}
+  .export .btn{flex:1 1 100%}
+  .hero{padding:20px}
+  .diagram{max-width:100%}
+  input[type=range]{width:92px}
+  .bm-d{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff;padding:0;color:#000;font-size:10.5pt}
+  .bg,.blob,.grain,.stagebar,.toolbar,.qtop,.btn,.export,.masthead,.toast,.modal,.copy,.myth-strip{display:none!important}
+  .shell{box-shadow:none;border:0;max-width:100%;background:#fff;border-radius:0}
+  .pad{padding:0}
+  .view{display:none!important}.view.on{display:block!important}
+  .printhead{display:block;margin-bottom:14px;border-bottom:2px solid #7c3aed;padding-bottom:8px}
+  .printhead h1{font-family:Georgia,serif;font-size:20pt;color:#4c1d95;margin:0}
+  .printhead p{font-size:9pt;color:#555;margin:4px 0 0}
+  .rsec{opacity:1!important;transform:none!important;animation:none!important;page-break-inside:avoid;margin-bottom:16px}
+  .card,.row,.myth,.cq,.cn,.step{break-inside:avoid;box-shadow:none}
+  .hero{background:#f4f1fd!important;border:1px solid #ddd6fe}
+  .hero,.hero *{color:#1a1730!important}
+  .badge{background:#ede9fe!important;border-color:#ddd6fe!important}
+  .fill,.row-ic,.pill,.cn,.myth-emb,.hero-emb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .prompt{max-height:none;background:#f6f4ff!important;color:#222!important;border:1px solid #ddd}
+  .cout{background:#f6f4ff!important;color:#222!important}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body data-theme="light" data-accent="indigo" data-density="normal" data-grid="on" data-anim="on">
+<div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div>
+
+<main class="shell">
+  <header class="masthead">
+    <div class="eyebrow">◆ Транзактный анализ · Эрик Берн</div>
+    <h1>Ваш <em>жизненный сценарий</em>: шесть мифов, прожитых наяву</h1>
+    <p>Опросник выявляет сценарный процесс — способ, которым вы проживаете время между «здравствуйте» и «прощай», — а также драйверы Таиби Калера, 12 инъюнкций Гулдингов и жизненную позицию.</p>
+    <div class="myth-strip" id="mythStrip"></div>
+  </header>
+
+  <nav class="stagebar">
+    <button class="stage on" id="stHome" data-view="home">Теория<span>основа</span></button>
+    <button class="stage" id="stQuiz" data-view="quiz">Опросник<span>6 блоков</span></button>
+    <button class="stage" id="stRes" data-view="results" disabled>Результаты<span>профиль</span></button>
+  </nav>
+
+  <section class="view on" id="v-home"><div class="pad">
+    <div class="acc">
+      <button class="acc-head" id="theoryHead"><span>📖 Теория: от эго-состояний до сценарных мифов</span><span class="chev">▼</span></button>
+      <div class="acc-body" id="theoryBody"><div class="acc-inner" id="theoryInner"></div></div>
+    </div>
+    <div class="startcard">
+      <div class="metarow">
+        <div class="meta">📝 92 вопроса</div><div class="meta">🧩 6 блоков</div>
+        <div class="meta">🌬 паузы между блоками</div><div class="meta">⏱ ≈15 минут</div>
+        <div class="meta">💾 прогресс сохраняется</div><div class="meta">📴 работает офлайн</div>
+      </div>
+      <div class="blockmap" id="blockMap"></div>
+      <div class="btnrow">
+        <button class="btn full" id="btnStart">Начать новый тест</button>
+        <button class="btn ghost full" id="btnResume" style="display:none">Продолжить прерванный тест</button>
+        <button class="btn ghost full" id="btnHaveCode">🔑 У меня есть код доступа</button>
+      </div>
+      <p class="hintline">Отвечайте первым импульсом. Здесь нет правильных ответов — есть только ваш рисунок жизни.</p>
+    </div>
+  </div></section>
+
+  <section class="view" id="v-quiz">
+    <div class="qtop">
+      <div class="chips" id="chips"></div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <div class="pmeta"><span id="pmetaL">Блок 1 · вопрос 1</span><span id="pmetaR">0%</span></div>
+    </div>
+    <div class="pad">
+      <div class="btnrow" style="margin-bottom:18px"><button class="btn ghost small" id="btnHome">← Главная / Теория</button></div>
+      <div id="qhost"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pause"><div class="pad"><div class="pause">
+    <div class="breath"><div class="ring"></div><div class="halo"></div><div class="core"></div>
+      <div class="breath-label"><span>вдох</span><span>выдох</span></div></div>
+    <h2 id="pauseTitle">Пауза</h2>
+    <p class="lead" id="pauseLead"></p>
+    <div class="pause-stats" id="pauseStats"></div>
+    <div class="quote" id="pauseQuote"></div>
+    <div class="btnrow" style="justify-content:center">
+      <button class="btn" id="btnContinue">Продолжить →</button>
+      <button class="btn ghost" id="btnPauseHome">Оставить на потом</button>
+    </div>
+    <p class="hintline">Прогресс сохранён. Можно закрыть вкладку и вернуться позже.</p>
+  </div></div></section>
+
+  <section class="view" id="v-pay"><div class="pad">
+    <div class="mbox" style="max-width:540px;margin:0 auto">
+      <h3>🔓 Открыть полный профиль</h3>
+      <p>Блоки «Течение времени» и «Что вами движет» бесплатны — вы уже прошли их. Дальше: 12 инъюнкций с развёрнутым разбором, ОК-коррал, минискрипт, персональные разрешения, контракт на изменение и PDF-отчёт.</p>
+      <div class="pay-grid">
+        <button class="pay-opt" data-plan="full"><span><b>Полный доступ</b><small>Все 92 вопроса · разбор · печать / PDF</small></span><span class="price">490 ₽</span></button>
+        <button class="pay-opt" data-plan="pro"><span><b>Про + консультация</b><small>Всё выше + 30 мин разбора с ТА-терапевтом</small></span><span class="price">2 900 ₽</span></button>
+      </div>
+      <label for="payCode" style="font-size:12px;font-weight:700;color:var(--violet-deep);display:block;margin:16px 0 6px">ПРОМОКОД ИЛИ КОД ДОСТУПА</label>
+      <input type="text" class="code-input" id="payCode" placeholder="TA2026 · WINNER-2026" maxlength="24" autocomplete="off">
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn ghost" id="btnApplyCode" style="flex:1">Применить код</button>
+        <button class="btn ghost" id="btnPayDemo" style="flex:1">Демо · 3 дня</button>
+      </div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn ghost" id="btnPayBack" style="flex:1">← Назад</button>
+        <button class="btn" id="btnPayNow" style="flex:1">Оплатить →</button>
+      </div>
+      <p style="font-size:11.6px;color:var(--muted);margin-top:14px;text-align:center">Инструмент самопознания, не заменяет психотерапию.</p>
+    </div>
+  </div></section>
+
+  <section class="view" id="v-analyzing"><div class="pad"><div class="analyzing">
+    <div class="orbit"><i></i><i></i><i></i><i></i></div>
+    <h2>Собираем сценарный профиль</h2>
+    <p>Сверяем процессы, драйверы и инъюнкции по карте Калера</p>
+    <div class="alog" id="alog"></div>
+  </div></div></section>
+
+  <section class="view" id="v-results"><div class="pad" id="resHost"></div></section>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="payModal"><div class="mbox">
+  <h3>💳 Способ оплаты</h3>
+  <p id="payMsg">Демо-режим: реальное списание не производится, доступ откроется сразу.</p>
+  <div class="pay-grid">
+    <button class="pay-opt" data-method="sbp"><span><b>СБП</b><small>Система быстрых платежей</small></span></button>
+    <button class="pay-opt" data-method="card"><span><b>Карта</b><small>МИР · Visa · MasterCard</small></span></button>
+    <button class="pay-opt" data-method="crypto"><span><b>Криптовалюта</b><small>USDT · BTC · ETH</small></span></button>
+  </div>
+  <button class="btn ghost full" id="btnPayCancel" style="margin-top:12px">Отмена</button>
+</div></div>
+
+<script>
+"use strict";
+/* ═══════════ ИКОНКИ ═══════════ */
+const ICONS={
+hourglass:'<path d="M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+sword:'<path d="M12 2v7M12 9l-3.2 3.2h6.4L12 9zM12 12.2V22M9 19h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="2" r="1" fill="currentColor"/>',
+tantalus:'<path d="M4 6c3-2 5-2 8 0M12 6c3-2 5-2 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="10.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 17c2-1.6 3.5-1.6 5.5 0s3.5 1.6 5.5 0 3.5-1.6 5.5 0M3 21c2-1.6 3.5-1.6 5.5 0s3.5 1.6 5.5 0 3.5-1.6 5.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+web:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="1.2"/>',
+stone:'<path d="M2 21h20M3 21L20 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.5" cy="10" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 8.4c1.4-.6 2.6-.2 3.4 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+trees:'<path d="M8 22V13M16 22V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 13c-3 0-5-2-5-4.5S5 4 8 4c1.6 0 3 .8 3.6 2M16 13c3 0 5-2 5-4.5S19 4 16 4c-1.6 0-3 .8-3.6 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 8c1.6 1.4 4.4 1.4 6 0M4 22h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+spark:'<path d="M12 3l2.2 5.6L20 10.8l-5.8 2.2L12 19l-2.2-6L4 10.8l5.8-2.2L12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+shield:'<path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+heart:'<path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+target:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+ban:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.2 6.2l11.6 11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'};
+const svg=(k,cls)=>'<svg viewBox="0 0 24 24" '+(cls?'class="'+cls+'"':'')+' aria-hidden="true">'+ICONS[k]+'</svg>';
+
+/* ═══════════ СЦЕНАРНЫЕ ПРОЦЕССЫ ═══════════ */
+const SC={
+until:{name:'Пока не',myth:'Геракл',icon:'hourglass',hue:'#f59e0b',deep:'#b45309',
+ motto:'«Я не могу радоваться, пока не закончу работу»',
+ story:'Геракл не мог стать богом, пока не выполнил двенадцать подвигов — включая очистку Авгиевых конюшен. Награда всегда за следующим условием.',
+ life:'«Вот выплачу кредит — тогда заживу», «Жизнь начнётся, когда дети вырастут». Отдых ощущается как незаслуженный, пока в списке остался хоть один пункт.',
+ signs:'Речь с оговорками; счёт по пунктам; удовольствие откладывается «на потом»; финал постоянно отодвигается.',
+ drivers:['be-perfect'],driverText:'Будь совершенным',
+ exit:['Позвольте себе радость до того, как работа закончена — это и есть ломка паттерна.','Отмечайте промежуточный этап, а не только финиш: закрытая задача, а не весь проект.','Раз в день делайте одно приятное дело без предварительного «сначала я должен».'],
+ permission:'Ты можешь радоваться уже сейчас, до завершения.'},
+after:{name:'После',myth:'Домокл',icon:'sword',hue:'#dc2626',deep:'#991b1b',
+ motto:'«Сегодня можно радоваться, но завтра придётся платить»',
+ story:'Домокл пировал на троне царя, пока не заметил меч, подвешенный над головой на конском волосе. С тех пор радость не давалась ему без страха.',
+ life:'«Отличная вечеринка! Но завтра голова будет болеть», «После свадьбы начнутся одни обязательства». Хорошее почти всегда сопровождается оговоркой «но».',
+ signs:'Радость с оглядкой; ожидание расплаты; после подъёма — спад; трудность принимать хорошее «просто так».',
+ drivers:['please-others'],driverText:'Радуй других',
+ exit:['Радуйтесь сегодня, заранее решив, что завтра тоже будете радоваться.','Берите удовольствие в той дозе, за которую не придётся расплачиваться.','Заменяйте «но» на «и»: «Мне было хорошо, и завтра я позабочусь о себе».'],
+ permission:'Хорошее можно брать без счёта на завтра.'},
+never:{name:'Никогда',myth:'Тантал',icon:'tantalus',hue:'#0891b2',deep:'#155e75',
+ motto:'«Я никогда не получу того, чего хочу больше всего»',
+ story:'Тантал стоит в воде по горло, над ним ветви с плодами. Он тянется — вода уходит, ветви поднимаются. Он не замечает, что достаточно сделать шаг в сторону.',
+ life:'Хочет близости, но не бывает там, где можно познакомиться. Годами собирается в аспирантуру и не подаёт документы.',
+ signs:'Много рассказов о желании и мало действий; «мне это недоступно»; сдержанность в просьбах.',
+ drivers:['be-strong'],driverText:'Будь сильным',
+ exit:['Назовите одно конкретное желание — не «вообще», а на этот месяц.','Составьте список из пяти шагов и делайте по одному в день.','Скажите вслух о своём желании другому: Танталу нужен шаг в сторону, а не новое усилие.'],
+ permission:'Ты имеешь право хотеть и брать то, что тебе нужно.'},
+always:{name:'Всегда',myth:'Арахна',icon:'web',hue:'#7c3aed',deep:'#5b21b6',
+ motto:'«Почему это всегда случается именно со мной?»',
+ story:'Арахна вызвала Минерву на состязание в ткачестве и была превращена в паука, обречённого ткать паутину снова и снова, вечно.',
+ life:'Три брака с похожими партнёрами. Смена работы на такую же. «Я думал, в этот раз будет по-другому» — и снова тот же сюжет.',
+ signs:'Повторяющийся сюжет в разных декорациях; ощущение обречённости на один и тот же исход.',
+ drivers:['try-hard'],driverText:'Старайся',
+ exit:['Признайте: вы не обязаны повторять. Паутина — не судьба, а привычка.','Меняйте не декорации, а сценарий: не «другой партнёр», а другой способ быть в отношениях.','Остановите повтор в мелочи сегодня — и заметьте, что мир не рухнул.'],
+ permission:'Ты можешь выбрать иначе, а не стараться сильнее.'},
+almost1:{name:'Почти · тип 1',myth:'Сизиф',icon:'stone',hue:'#ea580c',deep:'#9a3412',
+ motto:'«В этот раз я почти достиг — и камень снова скатился»',
+ story:'Сизиф вкатывает камень на гору. У самой вершины камень срывается и катится вниз. Труд начинается заново.',
+ life:'Книга прочитана кроме последней главы. Машина вымыта, колёса грязные. Почти получил повышение — и «что-то пошло не так».',
+ signs:'Много начатого и мало завершённого; промахи на последнем шаге; хроническое «чуть-чуть не хватило».',
+ drivers:['please-others','try-hard'],driverText:'Радуй других + Старайся',
+ exit:['Доводите до конца буквально: последняя глава, последнее колесо, отправленное письмо.','Ставьте точку до того, как появится «ещё чуть-чуть доработать».','Раз в неделю завершайте одно давно висящее дело целиком.'],
+ permission:'Ты имеешь право закончить и получить результат.'},
+almost2:{name:'Почти · тип 2',myth:'Сизиф',icon:'stone',hue:'#f97316',deep:'#c2410c',
+ motto:'«Я докатил камень — но не заметил вершины и ищу гору выше»',
+ story:'Вторая версия Сизифа: камень на вершине, но человек не останавливается. Он сразу видит следующую, более высокую гору.',
+ life:'Отличница → аспирантура → профессорство. Со стороны успехи очевидны, внутри — «я ничего не достиг». Друзьям некогда.',
+ signs:'Достижения мгновенно обесцениваются; неумение праздновать; следующая планка раньше, чем закрыта предыдущая.',
+ drivers:['please-others','be-perfect'],driverText:'Радуй других + Будь совершенным',
+ exit:['Остановитесь на вершине и побудьте на ней: назовите вслух, что именно вы сделали.','Вычеркните цель из списка и отпразднуйте её прежде, чем ставить новую.','Займитесь приятным делом без результата — просто ради удовольствия.'],
+ permission:'Достигнутого достаточно. Можно остановиться и радоваться.'},
+open:{name:'Открытый конец',myth:'Филемон и Бавкида',icon:'trees',hue:'#059669',deep:'#065f46',
+ motto:'«Когда всё будет сделано, я не знаю, что делать дальше»',
+ story:'Пожилая пара приютила богов-путников и была награждена: их превратили в деревья с переплетёнными ветвями. Награда приходит после того, как сюжет закончился.',
+ life:'Тридцать лет на работе → пенсия → пустота. Дети выросли и уехали → «а теперь что?».',
+ signs:'После завершения большого этапа — растерянность, а не свобода; без внешней задачи теряется опора.',
+ drivers:['please-others','be-perfect'],driverText:'Радуй других + Будь совершенным',
+ exit:['Это подарок: финальные страницы вашего сценария утеряны — их можно написать самому.','Составьте список того, что вы делали бы, если бы никто ничего от вас не ждал.','Начните с одного пункта в неделю, не дожидаясь «большой цели».'],
+ permission:'Ты можешь написать свою концовку сам.'}};
+const SC_ORDER=['until','after','never','always','almost1','almost2','open'];
+const SC_DISPLAY=['until','after','never','always','almost','open'];
+const fam=k=>(k==='almost1'||k==='almost2')?'almost':k;
+
+/* ═══════════ ДРАЙВЕРЫ КАЛЕРА ═══════════ */
+const DR={
+'be-perfect':{name:'Будь совершенным',icon:'target',hue:'#4f46e5',deep:'#3730a3',
+ cond:'«Я ОК, только если всё сделано безупречно»',
+ text:'Перфекционизм, бесконечные самопроверки, откладывание завершения, неспособность принять похвалу.',
+ exit:'Практика «достаточно хорошо»: раз в день отправляйте работу без последней проверки.',
+ permission:'Ты и так достаточно хорош.'},
+'be-strong':{name:'Будь сильным',icon:'shield',hue:'#0891b2',deep:'#155e75',
+ cond:'«Я ОК, только если не показываю слабости»',
+ text:'Подавленные эмоции, ровное лицо, трудность просить о помощи, психосоматика, одиночество среди людей.',
+ exit:'Раз в день говорите о своём чувстве вслух и просите о маленькой помощи.',
+ permission:'Открыто говори о своих чувствах и желаниях.'},
+'please-others':{name:'Радуй других',icon:'heart',hue:'#ec4899',deep:'#be185d',
+ cond:'«Я ОК, только если доволен другой»',
+ text:'Чужие потребности раньше своих, вина за отказ, угадывание чужих желаний, выгорание от отдачи.',
+ exit:'Раз в день говорите «нет» одной необязательной просьбе и делайте что-то только для себя.',
+ permission:'Радуй себя. Твои потребности тоже считаются.'},
+'be-quick':{name:'Спеши',icon:'bolt',hue:'#f59e0b',deep:'#b45309',
+ cond:'«Я ОК, только если делаю быстро»',
+ text:'Внутренняя спешка без дедлайнов, много начатого, перебивание, раздражение от медленного темпа.',
+ exit:'Раз в день делайте одно дело намеренно медленно, замечая детали.',
+ permission:'Не спеши. У тебя есть время.'},
+'try-hard':{name:'Старайся',icon:'spark',hue:'#7c3aed',deep:'#5b21b6',
+ cond:'«Я ОК, только если прилагаю максимум усилий»',
+ text:'Огромные усилия при скромном результате, «я должен заслужить», лёгкое кажется ненастоящим.',
+ exit:'Раз в день сделайте задачу «на троечку» и заметьте: результат остался.',
+ permission:'Делай, а не старайся. Результат важнее усилия.'}};
+const DR_ORDER=['be-perfect','be-strong','please-others','be-quick','try-hard'];
+
+/* ═══════════ 12 КАНОНИЧЕСКИХ ИНЪЮНКЦИЙ ГУЛДИНГОВ ═══════════ */
+const INJ={
+'not-live':{name:'Не живи',permission:'Живи. Ты имеешь право занимать место в этом мире.',
+ text:'Ощущение бессмысленности и «лишности», обесценивание собственной жизни.',
+ meta:'Человек живёт так, будто занимает чужое место: говорит тише, чем нужно, извиняется за само своё присутствие, не заказывает то, чего хочет.',
+ marks:['Саморазрушающие решения: работа на износ, опасные связи, игнорирование тела.','Страх занимать пространство — меньше двигаться, тише говорить.','Мысль, что ваше отсутствие облегчит жизнь другим.'],
+ from:'Из Ребёнка родителя в Ребёнка ребёнка, довербально. Родитель в момент беременности или раннего ухода переживал ребёнка как «лишнего»: нежеланный пол, угроза планам, кризис, собственная непрожитая инъюнкция.',
+ price:'Вы живёте как будто в кредит. Каждое удовольствие — с отсроченной расплатой. Тело держит напряжение в диафрагме и плечах, будто готовясь исчезнуть.',
+ practice:'Неделя «Я здесь». Каждый день — одно действие, занимающее пространство: заказать то, что хочется; высказать отличие; идти по улице не ускоряясь. Вечером одна строка: «Сегодня я был здесь, потому что…»'},
+'not-be-yourself':{name:'Не будь собой',permission:'Будь собой. Твоя подлинность имеет право быть.',
+ text:'Жизнь «в маске», трудность понять собственные желания, зависимость от чужой оценки.',
+ meta:'Вы виртуозно угадываете, каким вас ждут, и подстраиваетесь — до тех пор, что к вечеру не помните, что чувствовали сами.',
+ marks:['Заметно разное поведение с разными людьми — вплоть до ощущения нескольких «я».','Трудность ответить «чего ты хочешь?» без паузы и оглядки.','Страх разоблачения: «увидят, что внутри пусто».'],
+ from:'Родитель, которому было небезопасно быть собой. Транслируется тоном, мимикой, паузами: «не показывай, что больно», «не радуйся громко», «не злись». Ребёнок считывает: моё подлинное опасно.',
+ price:'Много поглаживаний — но не за вас, а за маску. Внутри пустота и усталость от перевоплощения. Близкие говорят: «Я тебя совсем не знаю».',
+ practice:'Неделя «Один настоящий выбор». Каждый день одно решение из себя, а не из ожидания: что есть, что ответить, какую музыку включить. Не обсуждать с собой — сделать. К концу недели список из 5 пунктов «Я — это…»'},
+'not-be-child':{name:'Не будь ребёнком',permission:'Будь ребёнком. Спонтанность и игра тебе разрешены.',
+ text:'Запрет на лёгкость и игру, вина за отдых, хроническая серьёзность.',
+ meta:'«Взрослые так не делают» звучит раньше, чем вы успеваете засмеяться. Отдых бывает только «продуктивным»: умные книги, языки, правильная медитация.',
+ marks:['Вина за «бесполезное» время: сериалы, игры, бесцельные прогулки.','Трудность дурачиться и танцевать — даже наедине с собой.','Серьёзное лицо по умолчанию; улыбка需要一个 повод.'],
+ from:'Родитель, сам не имевший права на детство. «Ты уже большой», «Хватит валять дурака». Часто — старший ребёнок, рано ставший «маленьким взрослым».',
+ price:'Внутри живёт уставший ребёнок, которого некому утешить. Тело зажато, отношения функциональны, радость по расписанию — и потому не настоящая.',
+ practice:'Неделя «Один бесполезный час». 60 минут в день на абсолютно бесполезное: каракули, башня из подушек, облака, пение без слов. Без цели, без результата, без отчёта.'},
+'not-grow':{name:'Не расти',permission:'Расти. Ты имеешь право взрослеть и уходить вперёд.',
+ text:'Отступление перед переменами, страх ответственности, удержание в знакомом.',
+ meta:'«Куда ты собрался? Здесь тепло» — шёпот у самой границы. Вы застреваете в должностях и городах не потому, что хорошо, а потому что знакомо.',
+ marks:['Саботаж на пороге повышения или переезда: «ещё не время», «я не готов».','Идеализация прошлого как единственного безопасного места.','Страх, что за ростом последует наказание: «кто ты такой, чтобы…»'],
+ from:'Родителю было невыгодно, чтобы ребёнок взрослел: терялась роль нужного и спасающего. «Я без тебя пропаду», «Кому ты там нужен». Часто — родитель, сам не выросший.',
+ price:'Вы живёте жизнь на 5–10 лет меньше вашей. Внутри ощущение, что поезд ушёл — но вы сами стоите на перроне и держите дверь.',
+ practice:'Неделя «Один шаг наружу». Ежедневно одно действие «не по размеру»: заговорить с незнакомцем, записаться на отложенный курс, сказать «нет» тому, кого привыкли спасать. Не ждать готовности.'},
+'not-succeed':{name:'Не добивайся успеха',permission:'Добивайся успеха. Ты имеешь право быть заметным.',
+ text:'Саботаж на пороге успеха, неловкость от похвалы, «случайные» промахи в ключевой момент.',
+ meta:'Вы делаете всё, чтобы дотянуться до вершины — и на последнем шаге роняете камень. Успех разрешён другим.',
+ marks:['Провалы именно там, где всё шло хорошо: перед защитой, сделкой, публикацией.','Неловкость от комплиментов — хочется преуменьшить или перевести в шутку.','Голос «кто ты такой, чтобы…» даже при объективных достижениях.'],
+ from:'Родитель, в своём Ребёнке завидовавший успехам ребёнка. Вербально «мы гордимся», невербально — напряжение и холодность после вашего триумфа.',
+ price:'Каждый успех — как впервые и в последний раз. Радость не успевает дойти: её перехватывает страх «а теперь отнимут».',
+ practice:'Неделя «Принять похвалу». Один раз в день на похвалу ответить просто «спасибо» — без «да но», без обесценивания. Посидеть с ощущением 10 секунд. К концу недели — 5 достижений, которые вы обычно обесцениваете.'},
+'not-do':{name:'Не делай',permission:'Делай. Ты имеешь право действовать и видеть результат.',
+ text:'Паралич действия: прокрастинация не от лени, а от запрета. «Руки не доходят».',
+ meta:'Это путают с ленью. На самом деле вы не бездействуете — вы тратите колоссальную энергию на удержание себя от действия.',
+ marks:['Дела висят месяцами не потому, что сложны, а потому что «не могу заставить себя».','Ощущение, что любое действие — потенциальная катастрофа.','Прокрастинация с виной и самобичеванием, а не с отдыхом.'],
+ from:'Родитель, боявшийся, что ребёнок «наделает бед»: разобьёт, испортит, опозорит. «Не трогай», «Сиди тихо», «Руки-крюки». Часто — собственный опыт наказания за инициативу.',
+ price:'Вы живёте на 30–50% своей мощности. Напряжение в плечах, челюсти, кистях: тело готово действовать, но запрет держит его на привязи.',
+ practice:'Неделя «Одно завершённое дело». Каждый день одно маленькое действие, доведённое до конца: отправить письмо, пришить пуговицу, дочитать главу. Не «начать», а именно «закрыть». Фиксировать результат.'},
+'not-be-close':{name:'Не приближайся',permission:'Приближайся. Близость для тебя безопасна.',
+ text:'Дистанция в отношениях, отдаление при сближении. Включает оттенок «Не доверяй»: ожидание подвоха, запасные планы, гиперконтроль.',
+ meta:'Вы хотите близости — и отступаете ровно на шаг, когда другой приближается. Легче открыться тому, с кем скоро расстанетесь.',
+ marks:['Отношения либо очень короткие, либо очень длинные — но с внутренней стеной.','Раскрытие перед теми, кого скоро потеряете: в поезде, в отпуске, в чате с незнакомцем.','Постоянный запасной план на случай, если подведут; телесный дискомфорт при долгих объятиях.'],
+ from:'Родитель, сам боявшийся близости: либо отвергал, либо приближался, чтобы снова оттолкнуть. «Не плачь», «Отстань», «Сам разбирайся». Часто — собственный опыт предательства или потери.',
+ price:'Вы окружены людьми — и внутри одиноко. Близость есть, но не настоящая: вы рядом, но не вместе.',
+ practice:'Неделя «Один шаг ближе». Ежедневно одно действие, сокращающее дистанцию: сказать «я скучаю», попросить о маленькой помощи, принять приглашение, которое раньше отклонили. Безопасность приходит в действии, а не до него.'},
+'not-feel':{name:'Не чувствуй',permission:'Чувствуй. Все твои эмоции законны.',
+ text:'Эмоциональное онемение, трудность назвать чувство, анализ вместо проживания.',
+ meta:'Вы чувствуете через голову: «я понимаю, что мне должно быть больно» — но внутри пусто. Радость тоже приглушена.',
+ marks:['Трудность назвать, что чувствуете прямо сейчас, без «подумать» сначала.','Слёзы только «по расписанию»: в кино, на похоронах, при сильной усталости.','Психосоматика: тело говорит то, что вы себе запрещаете.'],
+ from:'Родителю было невыносимо видеть ваши сильные чувства — они запускали его собственные. «Не плачь», «Мальчики не боятся», «Хорошие девочки не злятся».',
+ price:'Вы живёте в приглушённом мире. Внутри ощущение, что жизнь проходит за стеклом.',
+ practice:'Неделя «Назвать чувство». Три раза в день остановиться и назвать одним словом: «мне грустно», «мне страшно», «мне радостно». Без объяснений и причин. К концу недели — список из 10–15 названных чувств.'},
+'not-matter':{name:'Не будь важным',permission:'Будь важным. Твои потребности имеют значение.',
+ text:'Свои желания «неважны», трудность просить, ощущение, что занимаешь слишком много места.',
+ meta:'Вы не просите — вы надеетесь, что догадаются. И злитесь, когда не догадываются.',
+ marks:['Трудность выбрать «то, что хочу», а не «то, что удобнее другим».','Вина, когда ваши потребности совпадают с чужими.','Ощущение «я много хочу» — даже когда хотите немного.'],
+ from:'Родитель, чьи собственные потребности были под запретом. «Сначала другим», «Подумаешь, тебе надо». Часто — родитель, сам не умевший просить.',
+ price:'Вы живёте на остатках чужого времени и внимания. Внутри тихая злость, которая не находит выхода.',
+ practice:'Неделя «Одна просьба». Каждый день одна прямая просьба: не намёк и не «а не мог бы ты…», а «мне нужно…», «я хочу…», «пожалуйста, сделай…». Начать с малого.'},
+'not-think':{name:'Не думай',permission:'Думай. Ты имеешь право на собственное мнение.',
+ text:'Нерешительность, поиск внешних подтверждений, сомнение в собственных выводах.',
+ meta:'Вы думаете — но не доверяете своим мыслям. Постоянно спрашиваете: «А ты как думаешь?»',
+ marks:['Трудность принять решение без совета 2–3 человек — даже в мелочах.','Внутреннее «я думаю, что… но это, наверное, глупо…»','Сомнение в своих выводах даже при наличии данных.'],
+ from:'Родитель обесценивал мысли ребёнка: «Что ты понимаешь», «Не выдумывай», «Я лучше знаю». Часто — сам боялся думать, потому что мысли вели к болезненным выводам.',
+ price:'Вы живёте с чужими мыслями в голове. Свой Взрослый в тени. Решения принимаются, но не ваши.',
+ practice:'Неделя «Одно своё решение». Ежедневно одно решение без совета и без проверки: что есть, что надеть, каким маршрутом идти. К концу недели список: «Я решил сам — и вот что получилось».'},
+'not-be-well':{name:'Не будь здоровым',permission:'Будь здоровым. Ты имеешь право на благополучие.',
+ text:'Игнорирование сигналов тела, забота о других вместо себя.',
+ meta:'Вы заботитесь обо всех, кроме себя. А когда начинаете заботиться о себе — заболеваете. Болезнь оказывается легальным способом получить заботу.',
+ marks:['Хронический недосып, переедание, игнорирование симптомов: «само пройдёт».','Болезнь как единственный разрешённый повод остановиться.','Вина, когда вы хорошо себя чувствуете: «а кто-то сейчас болеет».'],
+ from:'Родитель получал внимание только через болезнь и транслировал модель: «Вот когда заболеешь, тогда я о тебе позабочусь». Часто — собственное хроническое заболевание как способ быть в контакте.',
+ price:'Тело — не дом, а расходный материал. Внутри усталость, которую не снимает сон.',
+ practice:'Неделя «Одна забота о себе». Каждый день одно действие, которое вы обычно делаете для других, но сегодня для себя: вкусный обед, сон вовремя, вода. Не «потому что надо», а «потому что я этого хочу».'},
+'not-belong':{name:'Не принадлежи',permission:'Принадлежи. Ты имеешь право быть частью.',
+ text:'Ощущение «я чужой», отстранённость даже среди близких.',
+ meta:'Вы приходите в компанию — и стоите у стены. Приходите в семью — и чувствуете себя гостем.',
+ marks:['«Я не такой, как все» — даже когда объективно такой же.','Напряжение в новой компании: голос тише, улыбка натянутее.','Тоска по месту, где вас никогда не было.'],
+ from:'Родитель сам чувствовал себя чужим — в своей семье, культуре, жизни. «Мы не такие, как все», «Никто нас не понимает». Часто — семья мигрантов, семья с тайной.',
+ price:'Вы принадлежите — но не до конца. Внутри тоска по дому, которого нет.',
+ practice:'Неделя «Одно „мы“». Каждый день одно действие, где вы говорите «мы»: «мы решили», «нам нравится». Про любую группу, где вы есть. К концу недели список «Я принадлежу…» из 3–5 пунктов.'}};
+const INJ_ORDER=['not-live','not-be-yourself','not-be-child','not-grow','not-succeed','not-do','not-be-close','not-feel','not-matter','not-think','not-be-well','not-belong'];
+
+/* ═══════════ ПОЗИЦИИ И РЭКЕТ ═══════════ */
+const POS={
+ok:{name:'Я+ Ты+',title:'Сотрудничество',hue:'#059669',text:'«Мы оба в порядке — давай решим задачу». Единственная позиция, целиком опирающаяся на реальность. Из неё строятся сценарии Победителя.'},
+dep:{name:'Я− Ты+',title:'Уход / депрессивная',hue:'#0891b2',text:'«Со мной что-то не так, другие лучше». Отсюда легче уйти, чем предъявить себя. Питает «Никогда» и «Почти».'},
+par:{name:'Я+ Ты−',title:'Избавление / обвиняющая',hue:'#dc2626',text:'«Я в порядке, виноваты они». Защищает от уязвимости, но людей рядом становится меньше. Питает «Всегда» и игры Преследователя.'},
+fut:{name:'Я− Ты−',title:'Выжидание / бесплодная',hue:'#7c3aed',text:'«Всё бессмысленно — и я, и они». Позиция безнадёжности; энергия уходит на выжидание. Питает «Открытый конец».'}};
+const POS_ORDER=['ok','dep','par','fut'];
+const RACK={
+anger:{name:'Гнев',hue:'#dc2626',text:'Привычная замена боли и страха. Даёт ощущение силы и «оправдание», но не решает ситуацию.',auth:'Под гневом чаще прячется страх или боль. Подлинный гнев решает проблему здесь и сейчас, а не собирает марки.'},
+hurt:{name:'Обида',hue:'#0891b2',text:'Замена прямого «мне это не подходит». Копится молча и обменивается позже на разрыв.',auth:'Под обидой обычно непризнанная печаль или невысказанная злость. Скажите прямо, чего вы хотели.'},
+guilt:{name:'Вина',hue:'#7c3aed',text:'Замена ответственности. Позволяет не менять поведение, оставаясь «хорошим».',auth:'Под виной часто подавленный гнев. Ответственность — это действие, а не самонаказание.'},
+fear:{name:'Тревога и растерянность',hue:'#f59e0b',text:'Замена ясности. Много внутренней активности, ноль шагов наружу.',auth:'Под растерянностью обычно непрожитая печаль или страх потери. Назовите, чего именно боитесь лишиться.'}};
+const RACK_ORDER=['anger','hurt','guilt','fear'];
+
+/* ═══════════ ВОПРОСЫ: 21+15+26+14+8+8 = 92 ═══════════ */
+const L=(id,cat,text)=>({id,type:'scale',cat,text});
+const BLOCKS=[
+{id:'process',title:'Течение времени',sub:'Сценарный процесс',desc:'Как вы проживаете ожидание, радость и завершение',
+ insight:'Первый блок измерил не характер, а форму времени: где вы ставите точку, где откладываете радость и где камень срывается у вершины.',
+ quote:'«Сценарий — план жизни, составленный в детстве, подкреплённый родителями, оправданный ходом событий.» — Эрик Берн',
+ items:[
+ L('u1','until','Я говорю себе: вот закончу это — и тогда позволю себе отдохнуть.'),
+ L('u2','until','Мне трудно отдыхать, пока в списке остались несделанные дела.'),
+ L('u3','until','Я откладываю радость на «потом»: когда выплачу кредит, когда похудею, когда дети вырастут.'),
+ L('a1','after','Когда мне слишком хорошо, я начинаю ждать, что за это придётся расплатиться.'),
+ L('a2','after','После хорошего дня у меня часто портится настроение или самочувствие — как будто пришёл счёт.'),
+ L('a3','after','Я часто говорю: «Отлично провели время! Но завтра будет тяжело».'),
+ L('n1','never','То, чего я хочу больше всего, остаётся чуть в стороне: я думаю об этом, но не делаю шага.'),
+ L('n2','never','Я много раз собирался начать важное для себя дело — и до сих пор не начал.'),
+ L('n3','never','Мне кажется, желаемое доступно другим, а мне — нет.'),
+ L('w1','always','Я снова и снова оказываюсь в похожих ситуациях с разными людьми.'),
+ L('w2','always','Я менял работу, отношения или город, надеясь на другое, — и получал то же самое.'),
+ L('w3','always','Я часто спрашиваю себя: «Почему это всегда случается именно со мной?»'),
+ L('s11','almost1','Я бросаю дело на последнем шаге: книга не дочитана, уборка не завершена, письмо не отправлено.'),
+ L('s12','almost1','Когда цель почти достигнута, что-то срывается — и приходится начинать заново.'),
+ L('s13','almost1','В моей жизни много «чуть-чуть не хватило».'),
+ L('s21','almost2','Достигнув цели, я почти сразу ставлю следующую, более высокую, и не успеваю порадоваться.'),
+ L('s22','almost2','Со стороны я многого добился, но внутри не чувствую, что чего-то достиг.'),
+ L('s23','almost2','Мне некогда остановиться и отпраздновать: впереди следующая вершина.'),
+ L('o1','open','Когда большой этап заканчивается, я не знаю, чем себя занять, и мне становится пусто.'),
+ L('o2','open','Я живу короткими целями: достиг одной — ищу следующую, иначе не знаю, что делать.'),
+ L('o3','open','Мысль о жизни «после того как всё будет сделано» вызывает растерянность, а не свободу.')]},
+{id:'drivers',title:'Что вами движет',sub:'Пять драйверов Калера',desc:'Условное «Я ОК, если…» — то, что включается в стрессе первым',
+ insight:'Драйвер длится от полусекунды до семи секунд — и за это время проигрывает весь ваш сценарий в миниатюре.',
+ quote:'«Пять драйверов — функциональные проявления неблагополучных контрсценариев.» — Таиби Калер',
+ items:[
+ L('bp1','be-perfect','Я стремлюсь делать всё идеально и избегаю ошибок.'),
+ L('bp2','be-perfect','Я перепроверяю свою работу много раз.'),
+ L('bp3','be-perfect','Я откладываю завершение, потому что результат ещё не достаточно хорош.'),
+ L('bs1','be-strong','Я подавляю эмоции и стараюсь не показывать слабости.'),
+ L('bs2','be-strong','Мне трудно просить о помощи — я предпочитаю справляться сам.'),
+ L('bs3','be-strong','Я скрываю истинные чувства, даже когда мне плохо.'),
+ L('po1','please-others','Я ставлю потребности других выше своих.'),
+ L('po2','please-others','Я чувствую вину, когда говорю «нет» или не могу помочь.'),
+ L('po3','please-others','Я отвечаю на просьбы даже в ущерб себе.'),
+ L('bq1','be-quick','Я постоянно спешу, даже когда никаких сроков нет.'),
+ L('bq2','be-quick','Я начинаю много дел одновременно и редко довожу их до конца.'),
+ L('bq3','be-quick','Мне трудно делать что-то медленно.'),
+ L('th1','try-hard','Я прикладываю огромные усилия, но результат часто скромный.'),
+ L('th2','try-hard','Я должен постоянно доказывать свою ценность через усилие.'),
+ L('th3','try-hard','Я часто выгораю от чрезмерного старания.')]},
+{id:'injunctions',title:'Глубинные запреты',sub:'12 инъюнкций Гулдингов',desc:'Довербальные послания из Ребёнка родителя в Ребёнка ребёнка',
+ insight:'Инъюнкции не слышны как слова. Они ощущаются как телесный дискомфорт при попытке поступить вопреки. Поэтому вопрос «почему я так не делаю» обычно не работает.',
+ quote:'«Ребёнок сам решает, что делать с полученными посланиями. Поэтому решение можно изменить в любом возрасте.» — Р. и М. Гулдинги',
+ items:[
+ L('i1','not-live','Иногда я чувствую, что моё существование не имеет ценности.'),
+ L('i2','not-live','Я действую так, словно моя жизнь не особенно важна.'),
+ L('i3','not-be-yourself','Мне трудно быть собой — я часто играю роль.'),
+ L('i4','not-be-yourself','Мне сложно понять, чего хочу я сам, отдельно от желаний других.'),
+ L('i5','not-be-child','Я чувствую запрет на спонтанность, игру и лёгкость.'),
+ L('i6','not-be-child','Я испытываю вину, когда просто отдыхаю без дела.'),
+ L('i7','not-grow','Перед важными переменами я отступаю назад.'),
+ L('i8','not-grow','Мне спокойнее остаться в знакомом, даже если оно меня не устраивает.'),
+ L('i9','not-succeed','Когда я приближаюсь к успеху, что-то мешает его достичь.'),
+ L('i10','not-succeed','Мне неловко, когда мои успехи замечают и хвалят.'),
+ L('i11','not-do','Я откладываю важные дела — не из лени, а будто что-то внутри не даёт начать.'),
+ L('i12','not-do','Когда я берусь за новое, меня посещает мысль: «лучше бы я этого не делал».'),
+ L('i13','not-be-close','Мне трудно подпускать людей близко.'),
+ L('i14','not-be-close','Когда отношения становятся слишком близкими, я отдаляюсь.'),
+ L('i15','not-be-close','Мне трудно поверить, что кто-то искренне желает мне добра.'),
+ L('i16','not-be-close','Я всегда держу запасной план на случай, если близкий человек подведёт.'),
+ L('i17','not-feel','Я подавляю эмоции и с трудом понимаю, что чувствую.'),
+ L('i18','not-feel','Мне легче анализировать чувства, чем проживать их.'),
+ L('i19','not-matter','Мои потребности и желания кажутся мне неважными.'),
+ L('i20','not-matter','Я часто чувствую, что занимаю слишком много места в жизни других.'),
+ L('i21','not-think','Мне трудно решать самому — я опираюсь на чужие мнения.'),
+ L('i22','not-think','Я сомневаюсь в своих выводах, даже когда они логичны.'),
+ L('i23','not-be-well','Я игнорирую сигналы тела о необходимости отдыха.'),
+ L('i24','not-be-well','Мне проще заботиться о здоровье других, чем о своём.'),
+ L('i25','not-belong','Я чувствую себя чужим, не принадлежащим ни к какой группе.'),
+ L('i26','not-belong','Даже среди близких я иногда чувствую себя отстранённым.')]},
+{id:'position',title:'Позиция и чувства',sub:'ОК-коррал и рэкет',desc:'Базовая жизненная позиция, привычное чувство и сценарный вектор',
+ insight:'Позиция — фундамент сценария. Рэкетное чувство — валюта, которой вы оплачиваете право не менять поведение. И то, и другое меняется.',
+ quote:'«Все люди — ОК. Каждый способен думать. Все определяют свою судьбу, и эти решения могут быть изменены.» — Ян Стюарт, Вэнн Джойнс',
+ items:[
+ L('p1','ok','В трудной ситуации я ищу решение вместе с другими, а не виноватого.'),
+ L('p2','ok','Я считаю, что и я, и окружающие в основе своей нормальные люди.'),
+ L('p3','dep','В конфликте я первым делом думаю, что со мной что-то не так.'),
+ L('p4','dep','Я часто чувствую себя меньше и хуже других.'),
+ L('p5','par','Когда что-то идёт не так, я быстро нахожу, кто виноват.'),
+ L('p6','par','Мне легче обвинить других, чем признать свою часть.'),
+ L('p7','fut','В тяжёлый момент я думаю: всё бессмысленно — и я, и они.'),
+ L('p8','fut','Я часто чувствую безнадёжность и усталость от людей.'),
+ L('r1','anger','Когда мне больно или страшно, я чаще всего злюсь.'),
+ L('r2','hurt','Когда меня задевают, я скорее обижаюсь и замыкаюсь, чем говорю прямо.'),
+ L('r3','guilt','В трудной ситуации я первым делом чувствую вину.'),
+ L('r4','fear','Моя привычная реакция на неопределённость — тревога и растерянность.'),
+ L('v1','vector','Я обычно довожу до конца то, что сам для себя решил.'),
+ L('v2','vector','Если план сорвётся, я знаю, что буду делать дальше.')]},
+{id:'choice',title:'Выбор в ситуации',sub:'Поведенческие развилки',desc:'Восемь развилок: что вы делаете на самом деле',
+ insight:'Самоотчёт показывает, каким вы себя видите. Развилки показывают, что вы выбираете. Совпадение двух источников делает профиль точным.',
+ quote:'«Тантал не осознаёт, что ему лишь надо сделать шаг в сторону.» — Ян Стюарт, Вэнн Джойнс',
+ items:[
+ {id:'c1',type:'choice',text:'Вы почти дочитали книгу. Последняя глава…',opts:[
+  {t:'…прочитана: мне важно закрыть историю.',m:{until:1}},
+  {t:'…осталась: интерес пропал на самом финише.',m:{almost1:1}},
+  {t:'…я уже начал следующую книгу.',m:{almost2:1}}]},
+ {id:'c2',type:'choice',text:'Вам предложили повышение, о котором вы мечтали.',opts:[
+  {t:'Беру — и сразу думаю о следующей ступени.',m:{almost2:1}},
+  {t:'Беру — и жду, что теперь станет тяжелее.',m:{after:1}},
+  {t:'Нахожу причину отказаться в последний момент.',m:{almost1:1}}]},
+ {id:'c3',type:'choice',text:'Отпуск. Первый по-настоящему свободный день.',opts:[
+  {t:'Не могу расслабиться: сначала надо переделать дела.',m:{until:1}},
+  {t:'Расслабляюсь, но фоном жду, что что-то испортится.',m:{after:1}},
+  {t:'Растерянность: непонятно, чем себя занять.',m:{open:1}}]},
+ {id:'c4',type:'choice',text:'Отношения закончились. Прошёл год — и вы…',opts:[
+  {t:'…в похожих отношениях с другим человеком.',m:{always:1}},
+  {t:'…один: то, чего хочу, всё равно недоступно.',m:{never:1}},
+  {t:'…снова почти построил близость, и снова сорвалось.',m:{almost1:1}}]},
+ {id:'c5',type:'choice',text:'Вы достигли большой цели. Что чувствуете в первый вечер?',opts:[
+  {t:'Пустоту: а что теперь?',m:{open:1}},
+  {t:'Облегчение, но радость отложу до следующего результата.',m:{until:1}},
+  {t:'Ничего особенного — планка была недостаточной.',m:{almost2:1}}]},
+ {id:'c6',type:'choice',text:'Друг просит о помощи в неудобное для вас время.',opts:[
+  {t:'Соглашаюсь, а потом злюсь на себя.',m:{after:1}},
+  {t:'Отказываю — и потом чувствую вину.',m:{after:1,until:1}},
+  {t:'Справляюсь сам и прошу не втягивать меня.',m:{never:1}}]},
+ {id:'c7',type:'choice',text:'Вы давно хотите начать своё дело, учёбу или переезд.',opts:[
+  {t:'Жду, когда закончатся текущие обязательства.',m:{until:1}},
+  {t:'Знаю, что это не для меня: другим можно.',m:{never:1}},
+  {t:'Начинал несколько раз, каждый раз почти получалось.',m:{almost1:1}}]},
+ {id:'c8',type:'choice',text:'Вечером вы прокручиваете день. Чаще всего…',opts:[
+  {t:'…составляю список того, что не успел.',m:{until:1}},
+  {t:'…вспоминаю, где меня снова обошли.',m:{always:1}},
+  {t:'…думаю, что завтра придётся расплачиваться за сегодня.',m:{after:1}}]}]},
+{id:'adaptive',title:'Уточнение профиля',sub:'Адаптивный блок',desc:'Вопросы, подобранные лично под ваши ведущие паттерны',
+ insight:'Эти вопросы выбраны алгоритмом под ваш профиль: уточнены два ведущих сценария, два запрета и главный драйвер.',
+ quote:'«Если у вас сценарий с открытым концом — вам преподнесли подарок: финальные страницы утеряны, и вы можете написать желаемую концовку.» — Стюарт, Джойнс',
+ items:[]}];
+
+const RESERVE={
+process:{
+ until:[L('ru1','until','Я говорю «жизнь начнётся, когда…» — и называю условие.'),L('ru2','until','Мне трудно позволить себе удовольствие, не заслужив его делом.')],
+ after:[L('ra1','after','Хорошие события у меня часто заканчиваются чем-то неприятным.'),L('ra2','after','Я редко радуюсь без оговорки «но».')],
+ never:[L('rn1','never','Я знаю, чего хочу, но не иду туда, где это можно получить.'),L('rn2','never','Я рассказываю о желаниях чаще, чем предпринимаю шаги.')],
+ always:[L('rw1','always','Я узнаю знакомый сюжет: те же роли, другой актёр.'),L('rw2','always','Я обещаю себе, что в следующий раз будет иначе, — и повторяю.')],
+ almost1:[L('rs11','almost1','У меня много начатого и мало законченного.'),L('rs12','almost1','На финише я теряю интерес или допускаю досадную ошибку.')],
+ almost2:[L('rs21','almost2','Мои достижения быстро обесцениваются: «это было легко, значит не считается».'),L('rs22','almost2','Я не умею праздновать: сразу ставлю следующую планку.')],
+ open:[L('ro1','open','Без внешней задачи я быстро теряю опору.'),L('ro2','open','Когда обязательства заканчиваются, мне тревожно, а не свободно.')]},
+injunctions:{
+ 'not-live':[L('ri1','not-live','Мне бывает всё равно, что будет с моей жизнью.')],
+ 'not-be-yourself':[L('ri2','not-be-yourself','Я меняю поведение в зависимости от того, с кем нахожусь.')],
+ 'not-be-child':[L('ri3','not-be-child','Мне трудно быть спонтанным и непредсказуемым.')],
+ 'not-grow':[L('ri4','not-grow','Взрослеть и брать ответственность мне страшнее, чем оставаться на месте.')],
+ 'not-succeed':[L('ri5','not-succeed','Я саботирую успех, когда он становится слишком заметным.')],
+ 'not-do':[L('ri13','not-do','Мне проще обдумывать дело, чем сделать первый реальный шаг к нему.')],
+ 'not-be-close':[L('ri6','not-be-close','Мне легче открыться тому, с кем я скоро расстанусь.')],
+ 'not-feel':[L('ri8','not-feel','Я не всегда могу назвать эмоцию, которую испытываю.')],
+ 'not-matter':[L('ri9','not-matter','Мне сложно просить, чтобы не быть навязчивым.')],
+ 'not-think':[L('ri10','not-think','Мне легче следовать чужому совету, чем решать самому.')],
+ 'not-be-well':[L('ri11','not-be-well','Я замечаю саморазрушающие привычки: недосып, переедание, игнорирование симптомов.')],
+ 'not-belong':[L('ri12','not-belong','Мне трудно расслабиться в новой компании.')]},
+drivers:{
+ 'be-perfect':[L('rbp1','be-perfect','Я замечаю ошибки там, где другие их не видят.'),L('rbp2','be-perfect','Похвала не успокаивает: я вижу, что можно было лучше.')],
+ 'be-strong':[L('rbs1','be-strong','Я говорю о чувствах, только когда они уже «переварены».'),L('rbs2','be-strong','Просить — значит показать, что я не справляюсь.')],
+ 'please-others':[L('rpo1','please-others','Я угадываю чужие желания раньше, чем свои.'),L('rpo2','please-others','Мне трудно принять заботу о себе.')],
+ 'be-quick':[L('rbq1','be-quick','Я перебиваю и тороплю собеседника.'),L('rbq2','be-quick','Медленный темп раздражает меня физически.')],
+ 'try-hard':[L('rth1','try-hard','Я делаю трудно то, что можно сделать просто.'),L('rth2','try-hard','Лёгкий результат кажется мне ненастоящим.')]}};
+
+const SCALE=[{v:1,t:'Совсем не про меня'},{v:2,t:'Скорее нет'},{v:3,t:'Когда как'},{v:4,t:'Скорее да'},{v:5,t:'Точно про меня'}];
+const STORE='ta_script_profile_v5';
+const FREE_BLOCKS=2;
+
+let S={b:0,i:0,answers:{},adaptive:[],done:false,started:null};
+let RESULT=null;
+let UI={sort:'score',threshold:55,chart:'bars',onlySig:false,tips:true,theme:'light',accent:'indigo',scale:100,density:'normal',format:'percent',grid:'on',anim:'on'};
+let PAY={plan:null,method:null,code:null,discount:0,expires:0};
+const PROMO={TA2026:100,BERNE:50,STEWART:30,JOYNS:30,KALER:20,GULDING:20};
+const ACCESS={'WINNER-2026':100,'FROG-PRINCE':100,'OK-OK':100,'I-U-PLUS':100};
+
+/* ═══════════ СОСТОЯНИЕ ═══════════ */
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORE,JSON.stringify({S,PAY,UI}));}catch(e){}}
+function load(){try{const r=localStorage.getItem(STORE);if(!r)return null;const p=JSON.parse(r);
+ if(p&&p.S&&typeof p.S.b==='number'&&p.S.answers)return p;}catch(e){}return null;}
+function wipeProgress(){S={b:0,i:0,answers:{},adaptive:[],done:false,started:null};RESULT=null;save();}
+const totalQ=()=>BLOCKS.reduce((s,b)=>s+(b.id==='adaptive'?(S.adaptive.length||8):b.items.length),0);
+const itemsOf=b=>BLOCKS[b].id==='adaptive'?S.adaptive:BLOCKS[b].items;
+const answeredCount=()=>Object.keys(S.answers).length;
+const isPaid=()=>PAY.expires>Date.now();
+
+function tone(hex){
+ if(UI.theme!=='dark')return hex;
+ const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,f=.42;
+ const m=v=>Math.round(v+(255-v)*f);
+ return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+const fmt=v=>UI.format==='percent'?v+'/100':String(v);
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');
+ clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600);}
+const VIEWS={home:'v-home',quiz:'v-quiz',pause:'v-pause',pay:'v-pay',analyzing:'v-analyzing',results:'v-results'};
+function go(name){
+ Object.values(VIEWS).forEach(id=>$(id).classList.remove('on'));
+ $(VIEWS[name]).classList.add('on');
+ const map={home:'stHome',quiz:'stQuiz',pause:'stQuiz',pay:'stQuiz',analyzing:'stQuiz',results:'stRes'};
+ ['stHome','stQuiz','stRes'].forEach(id=>$(id).classList.toggle('on',id===map[name]));
+ window.scrollTo({top:0,behavior:UI.anim==='on'?'smooth':'auto'});
+}
+function applyUI(){
+ document.body.dataset.theme=UI.theme;document.body.dataset.accent=UI.accent;
+ document.body.dataset.density=UI.density;document.body.dataset.grid=UI.grid;document.body.dataset.anim=UI.anim;
+ document.documentElement.style.setProperty('--scale',UI.scale/100);
+}
+
+/* ═══════════ ТЕОРИЯ ═══════════ */
+function mythCard(k,compact){
+ const s=SC[k];
+ return `<article class="myth" style="border-left-color:${s.hue}">
+  <div class="myth-top"><div class="myth-emb" style="background:linear-gradient(140deg,${s.hue},${s.deep})">${svg(s.icon)}</div>
+  <div><div class="myth-sub">${s.myth}</div><div class="myth-name">${s.name}</div></div></div>
+  <div class="myth-motto">${s.motto}</div>
+  <dl><div><dt>Миф</dt><dd>${s.story}</dd></div>
+  ${compact?'':`<div><dt>Как звучит в жизни</dt><dd>${s.life}</dd></div><div><dt>Признаки</dt><dd>${s.signs}</dd></div>`}
+  <div><dt>Выход из паттерна</dt><dd>${s.exit[0]}</dd></div></dl>
+  <div class="tagrow"><span class="tag">Драйвер: ${s.driverText}</span>
+  <span class="tag" style="background:${s.hue}22;color:${tone(s.deep)};border-color:${s.hue}55">${s.permission}</span></div></article>`;
+}
+function buildTheory(){
+ const subs=[
+ ['Что такое транзактный анализ',`<p>ТА — теория личности и метод психотерапии Эрика Берна. Философская основа проста и радикальна: <strong>все люди — ОК</strong>; каждый способен думать; каждый сам определяет свою судьбу, и принятые решения <em>могут быть изменены</em>.</p>
+  <p>Отсюда два принципа: <strong>контрактный метод</strong> (договариваемся, что меняем и как поймём, что получилось) и <strong>открытая коммуникация</strong> (никаких тайных диагнозов).</p>
+  <div class="quote">«Сценарий жизни — бессознательный план, составленный в детстве, подкреплённый родителями, оправданный ходом событий и достигающий кульминации в избранной альтернативе.» — Эрик Берн</div>`],
+ ['Модель эго-состояний (Р–В–Д)',`<p>Личность состоит из трёх состояний Я. Каждое — связный набор мыслей, чувств и поведения, а не «роль».</p>
+  <ul><li><strong>Родитель</strong> — заимствованное у родительских фигур: правила, оценки, забота.</li>
+  <li><strong>Взрослый</strong> — реакция «здесь и сейчас» всем потенциалом взрослого человека.</li>
+  <li><strong>Ребёнок</strong> — архаичное: то, что вы чувствовали и делали в детстве.</li></ul>
+  <div class="diagram"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+  <line x1="150" y1="118" x2="150" y2="146" stroke="#a78bfa" stroke-width="3"/><line x1="150" y1="238" x2="150" y2="266" stroke="#a78bfa" stroke-width="3"/>
+  <circle cx="150" cy="66" r="52" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="3"/>
+  <text x="150" y="62" text-anchor="middle" fill="#818cf8" font-weight="700" font-size="15">РОДИТЕЛЬ</text><text x="150" y="80" text-anchor="middle" fill="#a5b4fc" font-size="10.5">заимствовано</text>
+  <circle cx="150" cy="192" r="52" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="3"/>
+  <text x="150" y="188" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="15">ВЗРОСЛЫЙ</text><text x="150" y="206" text-anchor="middle" fill="#ddd6fe" font-size="10.5">здесь и сейчас</text>
+  <circle cx="150" cy="318" r="52" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="3"/>
+  <text x="150" y="314" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="15">РЕБЁНОК</text><text x="150" y="332" text-anchor="middle" fill="#fbcfe8" font-size="10.5">архаичное</text></svg>
+  <div class="cap">Рис. 1. Структурная модель первого порядка</div></div>
+  <p>Внутри Родителя — <strong>Контролирующий</strong> и <strong>Заботливый</strong>, внутри Ребёнка — <strong>Адаптивный</strong> и <strong>Свободный</strong>. У каждого есть позитивная и негативная форма.</p>`],
+ ['Поглаживания и голод по структуре',`<p><strong>Поглаживание</strong> — единица признания. Младенцу нужны прикосновения; взрослый заменяет их символами: улыбкой, кивком, комплиментом, даже оскорблением.</p>
+  <h5>Три голода</h5><ul><li><strong>Стимульный</strong> — потребность в стимуляции.</li><li><strong>По признанию</strong> — чтобы тебя заметили.</li><li><strong>Структурный</strong> — заполнить время.</li></ul>
+  <div class="note"><b>Ключевой закон:</b> любое поглаживание лучше его отсутствия. Ребёнок, не получающий тёплых, научается добывать болезненные — и продолжает взрослым.</div>
+  <p>На <em>условных позитивных</em> поглаживаниях вырастают <strong>драйверы</strong>: «Я ОК не просто так, а на условии».</p>
+  <h5>Шесть способов структурировать время</h5><p>Уход → ритуалы → времяпрепровождение → деятельность → <strong>игры</strong> → <strong>близость</strong>. Интенсивность поглаживаний и риск растут слева направо.</p>`],
+ ['Инъюнкции: 12 глубинных запретов',`<p>Инъюнкции — <strong>довербальные запрещающие послания</strong>, ядро сценария. По Р. и М. Гулдингам их двенадцать:</p>
+  <div class="grid-inj">${INJ_ORDER.map(k=>`<div class="inj-pill">${INJ[k].name}</div>`).join('')}</div>
+  <h5>Кем формируются</h5><p>Из <strong>Ребёнка родителя</strong> в <strong>Ребёнка ребёнка</strong> — не из зрелой части, а из его собственных детских страхов, обид и зависти.</p>
+  <h5>Когда и как</h5><p>В довербальный период, до 2–3 лет (закрепление до 6–8). Невербально: тон, мимика, напряжение тела, атмосфера. Ребёнок считывает их <em>Маленьким Профессором</em>.</p>
+  <div class="note"><b>Про «Не доверяй»:</b> у Стюарта и Джойнса это не самостоятельная инъюнкция, а вариант «Не приближайся». Поэтому в опроснике она измеряется внутри этой шкалы.</div>
+  <h5>Как ощущаются сейчас</h5><p>Не как слова, а как <strong>телесный дискомфорт</strong> при попытке поступить вопреки. Поэтому рациональные уговоры бессильны — нужно <strong>разрешение</strong>.</p>`],
+ ['Драйверы: пять условий «Я ОК, если…»',`<p>Таиби Калер обнаружил пять наборов поведения, включающихся <strong>перед</strong> входом в сценарий и длящихся от полусекунды до семи секунд.</p>
+  <ul>${DR_ORDER.map(k=>`<li><strong>${DR[k].name}</strong> — ${DR[k].cond}</li>`).join('')}</ul>
+  <h5>Минискрипт</h5><div class="formula">
+  <span class="fnode" style="background:#4f46e5">1 · Драйвер</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#0891b2">2 · Стоппер</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#dc2626">3 · Обвинитель</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#5b21b6">4 · Разочарованный</span></div>
+  <p>Пока драйвер выполняется — я «ОК на условии». Когда не выходит, включается инъюнкция, затем обвинение других или бесплодность. За секунды проигрывается весь сценарий.</p>
+  <h5>Пять разрешений</h5><ul>${DR_ORDER.map(k=>`<li>${DR[k].name} → <em>${DR[k].permission}</em></li>`).join('')}</ul>`],
+ ['Сценарная матрица',`<p>Диаграмма Клода Стайнера: кто что передаёт. Три потока идут параллельно из поколения в поколение.</p>
+  <div class="diagram"><svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker></defs>
+  <rect x="16" y="14" width="205" height="76" rx="9" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="118" y="44" text-anchor="middle" fill="#a5b4fc" font-weight="700" font-size="14">Родитель родителя</text><text x="118" y="64" text-anchor="middle" fill="#c7d2fe" font-size="11">контрприказания · драйверы</text>
+  <rect x="278" y="14" width="205" height="76" rx="9" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="1.6"/>
+  <text x="380" y="44" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="14">Ребёнок родителя</text><text x="380" y="64" text-anchor="middle" fill="#fbcfe8" font-size="11">инъюнкции · разрешения</text>
+  <line x1="118" y1="90" x2="118" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/><line x1="380" y1="90" x2="380" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="16" y="152" width="205" height="80" rx="9" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="118" y="184" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="14">Родитель ребёнка</text><text x="118" y="204" text-anchor="middle" fill="#ddd6fe" font-size="11">контрсценарий: «делай так»</text>
+  <rect x="278" y="152" width="205" height="80" rx="9" fill="#ea580c" fill-opacity=".16" stroke="#fb923c" stroke-width="1.6"/>
+  <text x="380" y="184" text-anchor="middle" fill="#fdba74" font-weight="700" font-size="14">Ребёнок ребёнка</text><text x="380" y="204" text-anchor="middle" fill="#fed7aa" font-size="11">сценарий: «не делай»</text></svg>
+  <div class="cap">Рис. 2. Сценарная матрица (по К. Стайнеру)</div></div>
+  <p>Третий поток — <strong>программа</strong> от Взрослого родителя: «вот как надо работать, скрывать чувства, болеть». Она даёт технику исполнения сценария.</p>
+  <p><strong>Антисценарий</strong> — перевёрнутая карта: человек делает ровно наоборот, но остаётся столь же запрограммированным. Свобода не в бунте, а в собственном решении.</p>`],
+ ['Сценарные процессы: шесть мифов',`<p>Содержание сценария у каждого своё. А <strong>процесс</strong> — то, <em>как</em> сценарий проживается во времени, — сводится к шести паттернам. Берн проиллюстрировал каждый греческим мифом.</p>
+  <div class="note"><b>Зачем знать:</b> процесс — самый быстрый вход в сценарий. Зная свой миф, вы знаете, где ставить точку, чтобы паттерн ослаб.</div>
+  <div class="myths">${SC_ORDER.map(k=>mythCard(k)).join('')}</div>
+  <h4>Победитель, Непобедитель, Побеждённый</h4>
+  <p>Берн определяет это <em>не</em> по деньгам и статусу, а по тому, достиг ли человек <strong>поставленной им самим цели</strong>. Победитель знает, что будет делать, если проиграет, и имеет несколько путей.</p>
+  <div class="quote">«Победитель знает, что будет делать, если проиграет, но не говорит об этом. Побеждённый не знает, но только и делает, что говорит о победе.» — Эрик Берн</div>`],
+ ['Игры и треугольник Карпмана',`<p><strong>Игра</strong> — повторяющаяся серия скрытых транзакций, ведущая к предсказуемой расплате в виде рэкетного чувства.</p>
+  <h5>Формула игры</h5><div class="formula">
+  <span class="fnode" style="background:#4f46e5">Крючок</span><span class="farrow">+</span>
+  <span class="fnode" style="background:#7c3aed">Клёв</span><span class="farrow">=</span>
+  <span class="fnode" style="background:#0891b2">Отклик</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#ea580c">Переключение</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#dc2626">Смятение</span><span class="farrow">→</span>
+  <span class="fnode" style="background:#5b21b6">Расплата</span></div>
+  <div class="diagram"><svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="200,44 62,196 338,196" fill="none" stroke="#a78bfa" stroke-width="2.6"/>
+  <circle cx="200" cy="44" r="30" fill="#059669" fill-opacity=".18" stroke="#34d399" stroke-width="2.6"/><text x="200" y="48" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">СПАСАТЕЛЬ</text>
+  <circle cx="62" cy="196" r="30" fill="#0891b2" fill-opacity=".18" stroke="#22d3ee" stroke-width="2.6"/><text x="62" y="200" text-anchor="middle" fill="#67e8f9" font-weight="700" font-size="12">ЖЕРТВА</text>
+  <circle cx="338" cy="196" r="30" fill="#dc2626" fill-opacity=".18" stroke="#f87171" stroke-width="2.6"/><text x="338" y="192" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ПРЕСЛЕДО-</text><text x="338" y="205" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ВАТЕЛЬ</text></svg>
+  <div class="cap">Рис. 3. Роли и переключения (С. Карпман)</div></div>
+  <p>Все три роли неаутентичны: Преследователь игнорирует ценность другого, Спасатель — его способность думать, Жертва — собственные способности.</p>
+  <h5>Как выйти</h5><ul><li>Распознать крючок и ответить из Взрослого: «Что конкретно ты хочешь?»</li>
+  <li>Отказаться от расплаты: вместо привычной обиды — заметить игру.</li>
+  <li>В точке смятения сказать о подлинном чувстве вместо рэкетного.</li>
+  <li>Заменить поглаживания — иначе Ребёнок вернёт игру.</li></ul>`],
+ ['Как выйти из сценария',`<p>Цель ТА — не «улучшение» (лягушке комфортнее в болоте), а <strong>излечение</strong>: превращение лягушки в принца или принцессу. Берн называл это <strong>автономией</strong>.</p>
+  <h4>Три составляющие автономии</h4><ul><li><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</li>
+  <li><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</li>
+  <li><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</li></ul>
+  <h4>Три «П» изменения (Пэт Кроссман)</h4><ul><li><strong>Разрешение</strong> — послание, противоположное инъюнкции.</li>
+  <li><strong>Защита</strong> — кто-то достаточно сильный рядом, пока Ребёнок пробует новое.</li>
+  <li><strong>Сила</strong> — уверенность, что новый способ выдержит давление старого Родителя.</li></ul>
+  <div class="note"><b>Правило разрешения:</b> оно не работает с «если» и «но». «Можешь отдыхать, <em>если</em> всё сделаешь» — прежний сценарий в новой упаковке.</div>
+  <h4>Контракт</h4><p>Формулируется <strong>позитивно</strong> (что буду делать), <strong>осуществимо</strong> (зависит от меня), <strong>наблюдаемо</strong>, <strong>безопасно</strong> — из Взрослого в союзе со Свободным Ребёнком.</p>
+  <div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div>`]];
+ $('theoryInner').innerHTML=subs.map((s,i)=>`<div class="sub">
+  <button class="sub-head"><span class="sub-num">${i+1}</span><span>${s[0]}</span><span class="chev">▼</span></button>
+  <div class="sub-body"><div class="sub-inner"><div class="prose">${s[1]}</div></div></div></div>`).join('')
+  +`<div class="note" style="margin:16px 20px 20px"><b>Важно:</b> опросник — инструмент самопознания и рефлексии, а не клинический диагноз. Он не заменяет работу с квалифицированным психотерапевтом.</div>`;
+ $('theoryInner').querySelectorAll('.sub-head').forEach(h=>h.addEventListener('click',()=>{
+  h.classList.toggle('open');h.nextElementSibling.classList.toggle('open');}));
+ $('mythStrip').innerHTML=SC_DISPLAY.map(k=>{const s=k==='almost'?SC.almost1:SC[k];
+  return `<span class="myth-chip">${svg(s.icon)}${s.myth}</span>`;}).join('');
+ $('blockMap').innerHTML=BLOCKS.map((b,i)=>`<div class="bm"><div class="bm-n">${i+1}</div>
+  <div><div class="bm-t">${b.title}</div><div class="bm-d">${b.desc}</div></div>
+  <div class="bm-c">${b.id==='adaptive'?8:b.items.length} вопр.${i<FREE_BLOCKS?' · бесплатно':''}</div></div>`).join('');
+}
+
+/* ═══════════ АДАПТИВНЫЙ БЛОК ═══════════ */
+function avgByCat(items){
+ const sum={},n={};
+ items.forEach(q=>{const v=S.answers[q.id];if(v){sum[q.cat]=(sum[q.cat]||0)+v;n[q.cat]=(n[q.cat]||0)+1;}});
+ const o={};Object.keys(sum).forEach(k=>o[k]=sum[k]/n[k]);
+ return new Proxy(o,{get:(t,k)=>k in t?t[k]:1});
+}
+function prelimProcess(){
+ const sum={},n={};
+ BLOCKS[0].items.forEach(q=>{const v=S.answers[q.id];if(v){sum[q.cat]=(sum[q.cat]||0)+v;n[q.cat]=(n[q.cat]||0)+1;}});
+ BLOCKS[4].items.forEach(q=>{const idx=S.answers[q.id];
+  if(idx!==undefined&&q.opts[idx])Object.keys(q.opts[idx].m).forEach(k=>{sum[k]=(sum[k]||0)+4.2;n[k]=(n[k]||0)+1;});});
+ const o={};SC_ORDER.forEach(k=>o[k]=n[k]?((sum[k]/n[k]-1)/4*100):0);return o;
+}
+function buildAdaptive(){
+ const p=prelimProcess(),ij=avgByCat(BLOCKS[2].items),dr=avgByCat(BLOCKS[1].items);
+ const seen=new Set(),topP=[];
+ SC_ORDER.slice().sort((a,b)=>p[b]-p[a]).forEach(k=>{if(!seen.has(fam(k))){seen.add(fam(k));topP.push(k);}});
+ const topI=INJ_ORDER.slice().sort((a,b)=>ij[b]-ij[a]).slice(0,2);
+ const topD=DR_ORDER.slice().sort((a,b)=>dr[b]-dr[a])[0];
+ const out=[];
+ topP.slice(0,2).forEach(k=>RESERVE.process[k].slice(0,2).forEach(q=>out.push(q)));
+ topI.forEach(k=>RESERVE.injunctions[k].slice(0,1).forEach(q=>out.push(q)));
+ RESERVE.drivers[topD].slice(0,2).forEach(q=>out.push(q));
+ S.adaptive=out;
+}
+
+/* ═══════════ ОПРОСНИК ═══════════ */
+function renderChips(){
+ $('chips').innerHTML=BLOCKS.map((b,i)=>{
+  const it=itemsOf(i),full=it.length&&it.every(q=>S.answers[q.id]!==undefined);
+  const cls=i===S.b?'cur':(full?'done':'');
+  return `<button class="chip ${cls}" ${full&&i!==S.b?`data-jump="${i}"`:''}><i>${full&&i!==S.b?'✓':i+1}</i>${b.title}</button>`;
+ }).join('');
+ $('chips').querySelectorAll('[data-jump]').forEach(c=>c.addEventListener('click',()=>{
+  S.b=+c.dataset.jump;S.i=0;save();renderQ();}));
+}
+function renderQ(){
+ if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
+ const block=BLOCKS[S.b],items=itemsOf(S.b);
+ if(!items.length){buildAdaptive();return renderQ();}
+ if(S.i>=items.length)S.i=items.length-1;
+ if(S.i<0)S.i=0;
+ const q=items[S.i],done=answeredCount(),T=totalQ();
+ $('pfill').style.width=Math.round(done/T*100)+'%';
+ $('pmetaL').textContent=`Блок ${S.b+1}/6 · ${block.title} · вопрос ${S.i+1} из ${items.length}`;
+ $('pmetaR').textContent=Math.round(done/T*100)+'%';
+ renderChips();
+ const body=q.type==='choice'
+  ?`<div class="opts" role="radiogroup">${q.opts.map((o,i)=>`<div class="opt choice ${S.answers[q.id]===i?'sel':''}" data-choice="${i}" role="radio" tabindex="0" aria-checked="${S.answers[q.id]===i}"><div class="dot"></div><div>${o.t}</div><div class="k">${i+1}</div></div>`).join('')}</div>`
+  :`<div class="opts" role="radiogroup">${SCALE.map(o=>`<div class="opt ${S.answers[q.id]===o.v?'sel':''}" data-val="${o.v}" role="radio" tabindex="0" aria-checked="${S.answers[q.id]===o.v}"><div class="dot"></div><div>${o.t}</div><div class="k">${o.v}</div></div>`).join('')}</div>`;
+ const last=S.i===items.length-1;
+ $('qhost').innerHTML=`<div class="qcard">
+  <div class="qhead"><span class="qbadge">${block.sub}</span><span class="qtheme">${block.desc}</span></div>
+  <div class="qtext">${q.text}</div>${body}
+  <div class="qnav">${(S.b>0||S.i>0)?'<button class="btn ghost" id="qPrev">← Назад</button>':'<span></span>'}
+  <button class="btn" id="qNext" ${S.answers[q.id]===undefined?'disabled':''}>${last?(S.b===5?'Завершить и получить профиль ✓':'Завершить блок ✓'):'Далее →'}</button></div>
+  <p class="hintline">${q.type==='choice'?'Выберите вариант, ближайший к реальному поведению. Клавиши 1–3.':'Отвечайте первым импульсом. Клавиши 1–5, Enter — далее.'}</p></div>`;
+ const pick=el=>{
+  const val=el.dataset.choice!==undefined?+el.dataset.choice:+el.dataset.val;
+  S.answers[q.id]=val;save();
+  $('qhost').querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.setAttribute('aria-checked','false');});
+  el.classList.add('sel');el.setAttribute('aria-checked','true');
+  $('qNext').disabled=false;
+  const d=answeredCount();$('pfill').style.width=Math.round(d/T*100)+'%';$('pmetaR').textContent=Math.round(d/T*100)+'%';
+ };
+ $('qhost').querySelectorAll('.opt').forEach(el=>{
+  el.addEventListener('click',()=>pick(el));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}});
+ });
+ const prev=$('qPrev');
+ if(prev)prev.addEventListener('click',()=>{
+  if(S.i>0)S.i--;else if(S.b>0){S.b--;S.i=itemsOf(S.b).length-1;}
+  save();renderQ();});
+ $('qNext').addEventListener('click',()=>{
+  if(S.i<items.length-1){S.i++;save();renderQ();}else finishBlock();});
+}
+document.addEventListener('keydown',e=>{
+ if(!$('v-quiz').classList.contains('on'))return;
+ if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+ const opts=[...document.querySelectorAll('#qhost .opt')];
+ if(/^[1-5]$/.test(e.key)&&opts[+e.key-1]){e.preventDefault();opts[+e.key-1].click();}
+ if(e.key==='Enter'){const n=$('qNext');if(n&&!n.disabled){e.preventDefault();n.click();}}
+ if(e.key==='ArrowLeft'){const p=$('qPrev');if(p){e.preventDefault();p.click();}}
+});
+function showPause(b){
+ const bl=BLOCKS[b],it=itemsOf(b);
+ $('pauseTitle').textContent=`Блок ${b+1} завершён · ${bl.title}`;
+ $('pauseLead').textContent=bl.insight;
+ $('pauseQuote').innerHTML=bl.quote;
+ $('pauseStats').innerHTML=`<div class="pstat"><b>${it.length}</b> ответов в блоке</div>
+  <div class="pstat"><b>${answeredCount()}</b> из ${totalQ()} всего</div>
+  <div class="pstat">осталось <b>${6-b-1}</b> блок(а)</div>`;
+ $('btnContinue').textContent=b===4?'Далее: уточнение профиля →':`Далее: ${BLOCKS[b+1].title} →`;
+ go('pause');
+}
+function finishBlock(){
+ if(S.b===FREE_BLOCKS-1&&!isPaid()){save();go('pay');return;}
+ if(S.b===5){S.done=true;save();runAnalysis();return;}
+ save();showPause(S.b);
+}
+function runAnalysis(){
+ go('analyzing');
+ const logs=['Нормируем шкалы…','Считаем шесть сценарных процессов…','Определяем тип Сизифа…',
+  'Сверяем драйверы с картой Калера…','Строим ОК-коррал и минискрипт…','Подбираем разрешения и выходы…'];
+ let i=0;const el=$('alog');
+ const tick=()=>{el.textContent=logs[i];i++;
+  if(i<logs.length)setTimeout(tick,300);
+  else setTimeout(()=>{RESULT=compute();renderResults();$('stRes').disabled=false;go('results');},380);};
+ tick();
+}
+
+/* ═══════════ РАСЧЁТ ═══════════ */
+function pool(items,extra){
+ const sum={},n={},add=(c,v)=>{sum[c]=(sum[c]||0)+v;n[c]=(n[c]||0)+1;};
+ items.forEach(q=>{if(S.answers[q.id]!==undefined)add(q.cat,S.answers[q.id]);});
+ (extra||[]).forEach(q=>{if(S.answers[q.id]!==undefined)add(q.cat,S.answers[q.id]);});
+ return {sum,n};
+}
+function compute(){
+ const aP=S.adaptive.filter(q=>SC_ORDER.includes(q.cat));
+ const aI=S.adaptive.filter(q=>INJ_ORDER.includes(q.cat));
+ const aD=S.adaptive.filter(q=>DR_ORDER.includes(q.cat));
+ const pp=pool(BLOCKS[0].items,aP);
+ BLOCKS[4].items.forEach(q=>{const idx=S.answers[q.id];
+  if(idx!==undefined&&q.opts[idx])Object.keys(q.opts[idx].m).forEach(k=>{pp.sum[k]=(pp.sum[k]||0)+4.2;pp.n[k]=(pp.n[k]||0)+1;});});
+ const norm=(p,keys)=>{const o={};keys.forEach(k=>o[k]=p.n[k]?Math.round((p.sum[k]/p.n[k]-1)/4*100):0);return o;};
+ const proc=norm(pp,SC_ORDER);
+ const drv=norm(pool(BLOCKS[1].items,aD),DR_ORDER);
+ const inj=norm(pool(BLOCKS[2].items,aI),INJ_ORDER);
+ const pos=norm(pool(BLOCKS[3].items.filter(q=>POS_ORDER.includes(q.cat))),POS_ORDER);
+ const rk=norm(pool(BLOCKS[3].items.filter(q=>RACK_ORDER.includes(q.cat))),RACK_ORDER);
+ const vp=pool(BLOCKS[3].items.filter(q=>q.cat==='vector'));
+ const vec=vp.n.vector?Math.round((vp.sum.vector/vp.n.vector-1)/4*100):0;
+ const almostType=proc.almost2>proc.almost1+6?'almost2':(proc.almost1>proc.almost2+6?'almost1':(proc.almost1>=proc.almost2?'almost1':'almost2'));
+ const almostMixed=Math.abs(proc.almost1-proc.almost2)<=6;
+ const display={until:proc.until,after:proc.after,never:proc.never,always:proc.always,almost:Math.max(proc.almost1,proc.almost2),open:proc.open};
+ const rankRaw=SC_ORDER.slice().sort((a,b)=>proc[b]-proc[a]);
+ const topKey=rankRaw[0];
+ const secondKey=rankRaw.find(k=>fam(k)!==fam(topKey))||rankRaw[1];
+ const rankDisp=SC_DISPLAY.slice().sort((a,b)=>display[b]-display[a]);
+ const drvRank=DR_ORDER.slice().sort((a,b)=>drv[b]-drv[a]);
+ const injRank=INJ_ORDER.slice().sort((a,b)=>inj[b]-inj[a]);
+ const posKey=POS_ORDER.slice().sort((a,b)=>pos[b]-pos[a])[0];
+ const rkKey=RACK_ORDER.slice().sort((a,b)=>rk[b]-rk[a])[0];
+ const confirmed=SC[topKey].drivers.some(d=>drvRank.slice(0,2).includes(d));
+ const gap=display[rankDisp[0]]-display[rankDisp[1]];
+ const clarity=(gap>=14&&confirmed)?'чёткий':(gap>=8||confirmed)?'смешанный':'размытый';
+ const hard=['never','always','almost1'];
+ let vector;
+ if(vec>=60&&!hard.includes(topKey))vector='winner';
+ else if(vec<=38||(hard.includes(topKey)&&display[rankDisp[0]]>=68))vector='loser';
+ else vector='nonwinner';
+ const linkMap=[
+  {i:'not-succeed',d:'try-hard',p:['almost1','always'],t:'Запрет на успех защищается драйвером «Старайся»: усилие растёт, результат не берётся. Именно старание блокирует финиш.'},
+  {i:'not-feel',d:'be-strong',p:['never'],t:'«Не чувствуй» прикрыто «Будь сильным»: чувства не показываются, желаемое не запрашивается — и остаётся недоступным, как плоды Тантала.'},
+  {i:'not-matter',d:'please-others',p:['after','almost2'],t:'«Не будь важным» компенсируется «Радуй других»: собственная ценность зарабатывается обслуживанием чужих потребностей.'},
+  {i:'not-be-yourself',d:'be-perfect',p:['until','almost2'],t:'«Не будь собой» защищается перфекционизмом: вместо подлинного себя предъявляется безупречная версия.'},
+  {i:'not-be-close',d:'be-strong',p:['never','always'],t:'«Не приближайся» плюс «Будь сильным»: опереться не на кого, всё несётся в одиночку.'},
+  {i:'not-grow',d:'be-quick',p:['open'],t:'«Не расти» и спешка: много начатого, мало завершённого; после каждого этапа — пустота вместо нового шага.'},
+  {i:'not-think',d:'please-others',p:['after','open'],t:'«Не думай» и «Радуй других»: решения под чужие ожидания, собственное направление теряется.'},
+  {i:'not-live',d:'try-hard',p:['until'],t:'«Не живи» прикрыто работой: «пока я много работаю, я имею право быть». Снижение нагрузки тревожит сильнее переутомления.'},
+  {i:'not-do',d:'be-perfect',p:['until','almost1'],t:'«Не делай» защищается перфекционизмом: «пока не идеально — не начинаю». В итоге не начинаю никогда.'},
+  {i:'not-be-well',d:'please-others',p:['after','open'],t:'«Не будь здоровым» и «Радуй других»: забота уходит наружу, тело получает остатки — и болеет, чтобы наконец получить внимание.'}];
+ const pairs=[];
+ linkMap.forEach(l=>{if(inj[l.i]>=52&&drv[l.d]>=52&&l.p.some(p=>proc[p]>=50))pairs.push({...l,injScore:inj[l.i],drvScore:drv[l.d]});});
+ return {proc,display,drv,inj,pos,rk,vec,topKey,secondKey,almostType,almostMixed,rankRaw,rankDisp,
+  drvRank,injRank,posKey,rkKey,confirmed,clarity,gap,vector,pairs,date:new Date()};
+}
+const scOf=k=>k==='almost'?SC[RESULT.almostType]:SC[k];
+const scName=k=>k!=='almost'?SC[k].name:(RESULT.almostMixed?'Почти · смешанный':SC[RESULT.almostType].name);
+const scMyth=k=>k==='almost'?'Сизиф':SC[k].myth;
+
+/* ═══════════ ГРАФИКА ═══════════ */
+function radarSVG(){
+ const cx=310,cy=232,R=150,LR=196,keys=SC_DISPLAY;
+ const pts=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI*2/6,v=Math.max(4,RESULT.display[k])/100;
+  return {k,x:cx+Math.cos(a)*R*v,y:cy+Math.sin(a)*R*v,fx:cx+Math.cos(a)*R,fy:cy+Math.sin(a)*R,lx:cx+Math.cos(a)*LR,ly:cy+Math.sin(a)*LR};});
+ const grid=UI.grid==='on';
+ let rings='';
+ if(grid)[.25,.5,.75,1].forEach(f=>{
+  const p=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI*2/6;
+   return (cx+Math.cos(a)*R*f).toFixed(1)+','+(cy+Math.sin(a)*R*f).toFixed(1);}).join(' ');
+  rings+=`<polygon points="${p}" fill="none" stroke="${UI.theme==='dark'?'#4a4080':'#ddd6fe'}" stroke-width="1"/>`;});
+ const axes=grid?pts.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.fx.toFixed(1)}" y2="${p.fy.toFixed(1)}" stroke="${UI.theme==='dark'?'#3a3266':'#e6e1f5'}" stroke-width="1"/>`).join(''):'';
+ const poly=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const dots=pts.map(p=>{const s=scOf(p.k);return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${s.hue}" stroke="${UI.theme==='dark'?'#171331':'#fff'}" stroke-width="2.5"/>`;}).join('');
+ const labels=pts.map(p=>{const s=scOf(p.k);
+  return `<text x="${p.lx.toFixed(1)}" y="${(p.ly-3).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${tone(s.deep)}">${scMyth(p.k)}</text>
+  <text x="${p.lx.toFixed(1)}" y="${(p.ly+12).toFixed(1)}" text-anchor="middle" font-size="11" fill="${UI.theme==='dark'?'#a79fc9':'#6b6591'}">${scName(p.k)} · ${RESULT.display[p.k]}</text>`;}).join('');
+ return `<svg viewBox="0 0 620 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Радар сценарных процессов">
+  <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#7c3aed" stop-opacity=".42"/><stop offset="55%" stop-color="#ec4899" stop-opacity=".32"/>
+  <stop offset="100%" stop-color="#f59e0b" stop-opacity=".3"/></linearGradient></defs>
+  ${rings}${axes}<polygon points="${poly}" fill="url(#rg)" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round"/>
+  ${dots}${labels}<circle cx="${cx}" cy="${cy}" r="3.5" fill="#a78bfa"/></svg>`;
+}
+function rowHTML(kind,key,score,rank){
+ let name,sub,hue,deep,icon,note;
+ if(kind==='proc'){const s=scOf(key);name=scName(key);sub=scMyth(key);hue=s.hue;deep=s.deep;icon=s.icon;note=s.motto;}
+ else if(kind==='drv'){const d=DR[key];name=d.name;sub='драйвер';hue=d.hue;deep=d.deep;icon=d.icon;note=d.cond;}
+ else{const j=INJ[key];name=j.name;sub='инъюнкция';
+  hue=score>=70?'#dc2626':score>=52?'#d97706':'#8b86ad';
+  deep=score>=70?'#991b1b':score>=52?'#92400e':'#6b6591';icon='ban';note=j.text;}
+ const sig=score>=UI.threshold,hide=UI.onlySig&&!sig?'hidden-row':'';
+ return `<div class="row ${hide}"><div class="row-top">
+  <div class="row-ic" style="background:linear-gradient(140deg,${hue},${deep})">${svg(icon)}</div>
+  <div><div class="row-n">${rank?rank+'. ':''}${name}</div><div class="row-s">${sub}${sig?' · значимо':''}</div></div>
+  <div class="row-v" style="color:${tone(deep)}">${fmt(score)}</div></div>
+  <div class="track"><div class="fill" style="background:linear-gradient(90deg,${hue},${deep})" data-w="${score}"></div></div>
+  <div class="row-note">${note}</div></div>`;
+}
+const animateBars=root=>requestAnimationFrame(()=>root.querySelectorAll('.fill[data-w]').forEach(f=>{f.style.width=f.dataset.w+'%';}));
+
+const VECTORS={
+ winner:{t:'Вектор Победителя',c:'#059669',d:'Вы в целом достигаете того, что сами себе поставили, и знаете, что делать при срыве плана. По Берну это и есть определение Победителя — вне зависимости от статуса и денег.'},
+ nonwinner:{t:'Вектор Непобедителя',c:'#d97706',d:'Много сил и мало риска: вы работаете, чтобы сыграть вничью. «По крайней мере, я…». Это устойчиво, но не даёт того, чего вы действительно хотите.'},
+ loser:{t:'Сценарий работает против вас',c:'#dc2626',d:'Сейчас паттерн уводит вас от собственных целей: цель либо не достигается, либо достаётся ценой истощения. Это не приговор — по Берну любое раннее решение обратимо.'}};
+const CLARITY={
+ 'чёткий':{d:'Ведущий процесс заметно опережает остальные и подтверждён драйвером по карте Калера.'},
+ 'смешанный':{d:'Работают два процесса примерно одинаковой силы — обычная и устойчивая комбинация.'},
+ 'размытый':{d:'Профиль распределён равномерно: скорее всего, вы сейчас вне выраженного сценарного давления либо между этапами.'}};
+function comboText(){
+ const a=RESULT.rankDisp[0],b=RESULT.rankDisp[1];
+ const c={'until|never':'«Мне нельзя веселиться, пока не закончу работу. Но я никогда её не закончу — значит, не повеселюсь никогда».',
+ 'until|almost':'«Я не могу отдохнуть, пока не достигну вершины. Но вершина всегда следующая — значит, отдыхать нельзя».',
+ 'after|almost':'«Сегодня можно радоваться, но завтра придёт счёт. И всё равно на финише что-то срывается».',
+ 'always|never':'«Это всегда случается со мной — и то, чего я хочу, мне недоступно».',
+ 'open|until':'«Я живу от задачи к задаче. Когда список закончится, я не знаю, кто я».',
+ 'always|almost':'«Я снова и снова почти достигаю — и снова начинаю сначала».'};
+ return c[a+'|'+b]||c[b+'|'+a]||null;
+}
+
+/* ═══════════ РЕЗУЛЬТАТЫ ═══════════ */
+function renderResults(){
+ const R=RESULT,top=scOf(R.rankDisp[0]),sec2=scOf(R.rankDisp[1]),v=VECTORS[R.vector],cl=CLARITY[R.clarity];
+ const D=n=>`style="--d:${n*.06}s"`;
+ const hero=`<div class="printhead"><h1>Сценарный профиль · транзактный анализ</h1>
+  <p>${R.date.toLocaleString('ru-RU')} · ведущий процесс: ${scName(R.rankDisp[0])} (${scMyth(R.rankDisp[0])}) · ${VECTORS[R.vector].t}</p></div>
+  <div class="hero" style="background:linear-gradient(130deg,${top.deep} 0%,${top.hue} 55%,#7c3aed 130%)">
+  <div class="hero-flex"><div class="hero-emb">${svg(top.icon)}</div>
+  <div style="flex:1;min-width:220px"><div class="hero-k">Ведущий сценарный процесс · ${scMyth(R.rankDisp[0])}</div>
+  <h2>${scName(R.rankDisp[0])}</h2><div class="motto">${top.motto}</div>
+  <div class="badges"><span class="badge">Профиль ${R.clarity}</span><span class="badge">${v.t}</span>
+  <span class="badge">Позиция ${POS[R.posKey].name}</span>
+  <span class="badge">${R.confirmed?'✓ подтверждён драйвером':'∼ драйвер расходится'}</span></div></div></div></div>`;
+
+ const toolbar=`<div class="toolbar" id="toolbar">
+  <div class="tb-row">
+   <div class="tb"><label for="tbSort">Сортировка</label><select id="tbSort">
+    <option value="score">по силе</option><option value="group">по группам</option><option value="name">по названию</option></select></div>
+   <div class="tb"><label for="tbTh">Порог</label><input type="range" id="tbTh" min="0" max="100" step="5" value="${UI.threshold}"><span class="tbval" id="tbThV">${UI.threshold}</span></div>
+   <div class="seg" id="tbChart"><button data-c="bars" class="${UI.chart==='bars'?'on':''}">Столбцы</button><button data-c="radar" class="${UI.chart==='radar'?'on':''}">Круг</button></div>
+   <div class="seg" id="tbFormat"><button data-f="percent" class="${UI.format==='percent'?'on':''}">0–100</button><button data-f="number" class="${UI.format==='number'?'on':''}">число</button></div>
+  </div>
+  <div class="tb-row">
+   <label class="sw"><input type="checkbox" id="tbSig" ${UI.onlySig?'checked':''}><i></i>только значимые</label>
+   <label class="sw"><input type="checkbox" id="tbTips" ${UI.tips?'checked':''}><i></i>пояснения</label>
+   <label class="sw"><input type="checkbox" id="tbGrid" ${UI.grid==='on'?'checked':''}><i></i>сетка</label>
+   <label class="sw"><input type="checkbox" id="tbAnim" ${UI.anim==='on'?'checked':''}><i></i>анимации</label>
+   <div class="tb"><label for="tbScale">Масштаб</label><input type="range" id="tbScale" min="80" max="130" step="5" value="${UI.scale}"><span class="tbval" id="tbScaleV">${UI.scale}%</span></div>
+   <div class="seg" id="tbDensity"><button data-d="compact" class="${UI.density==='compact'?'on':''}">компакт</button><button data-d="normal" class="${UI.density==='normal'?'on':''}">обычно</button><button data-d="spacious" class="${UI.density==='spacious'?'on':''}">простор</button></div>
+  </div>
+  <div class="tb-row">
+   <div class="tb"><label for="tbTheme">Тема</label><select id="tbTheme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
+   <div class="tb"><label for="tbAccent">Акцент</label><select id="tbAccent"><option value="indigo">Индиго</option><option value="magenta">Маджента</option><option value="emerald">Изумруд</option><option value="amber">Янтарь</option></select></div>
+   <button class="btn small" id="tbPdf">📄 Печать / PDF</button>
+   <button class="btn ghost small" id="tbCopy">📋 Сводка</button>
+   <button class="btn ghost small" id="tbReset">⟲ Сбросить вид</button>
+   <button class="btn ghost small" id="tbRestart">↺ Пройти заново</button>
+  </div></div>`;
+
+ const combo=comboText();
+ const procSection=`<section class="rsec" id="sec-proc" ${D(1)}>
+  <h3>Сценарный профиль: шесть процессов</h3>
+  <p class="tip">Каждый процесс — способ проживать время. Показатели 0–100: насколько паттерн определяет вашу жизнь сейчас. ${cl.d}</p>
+  <div class="chartwrap" id="chartWrap"></div>
+  <div class="card tint" style="border-left:5px solid ${top.hue}">
+   <h4><span class="pill" style="background:${top.hue}">${fmt(R.display[R.rankDisp[0]])}</span>${scName(R.rankDisp[0])} · ${scMyth(R.rankDisp[0])}</h4>
+   <p><strong>Миф.</strong> ${top.story}</p><p><strong>Как звучит в жизни.</strong> ${top.life}</p>
+   <p><strong>Признаки.</strong> ${top.signs}</p>
+   <p><strong>Драйвер по карте Калера.</strong> ${top.driverText} — ${R.confirmed?'подтверждается вашим профилем драйверов, что усиливает достоверность вывода.':'в профиле драйверов выражен слабее ожидаемого: процесс, вероятно, поддерживается другим механизмом.'}</p>
+   ${R.rankDisp[0]==='almost'?`<p><strong>Тип Сизифа.</strong> ${R.almostMixed?'Смешанный: и срыв на финише, и мгновенное обесценивание достигнутого.':(R.almostType==='almost1'?'Тип 1 — «снова и снова»: камень срывается у вершины.':'Тип 2 — «вершина за вершиной»: камень докатан, но вершина не замечена.')}</p>`:''}
+  </div>
+  <div class="card" style="border-left:5px solid ${sec2.hue}">
+   <h4><span class="pill" style="background:${sec2.hue}">${fmt(R.display[R.rankDisp[1]])}</span>Второй процесс: ${scName(R.rankDisp[1])} · ${scMyth(R.rankDisp[1])}</h4>
+   <p>${sec2.motto}</p><p>${sec2.life}</p>
+   ${combo?`<p style="background:var(--paper-3);border-radius:10px;padding:11px 13px"><strong>Ваша комбинация звучит так:</strong> <em>${combo}</em></p>`:''}
+  </div></section>`;
+
+ const drvSection=`<section class="rsec" id="sec-drv" ${D(2)}>
+  <h3>Драйверы: ваши условия «Я ОК, если…»</h3>
+  <p class="tip">Драйвер включается первым в стрессе и длится доли секунды. Он вырос на условных позитивных поглаживаниях детства.</p>
+  <div class="rows" id="drvRows"></div>
+  <div class="card tint" style="border-left:5px solid ${DR[R.drvRank[0]].hue};margin-top:12px">
+   <h4>${DR[R.drvRank[0]].name} · ${fmt(R.drv[R.drvRank[0]])}</h4>
+   <p>${DR[R.drvRank[0]].cond}</p><p>${DR[R.drvRank[0]].text}</p>
+   <p><strong>Практика выхода:</strong> ${DR[R.drvRank[0]].exit}</p>
+   <p class="allow">Разрешение: ${DR[R.drvRank[0]].permission}</p></div></section>`;
+
+ const injCards=R.injRank.slice(0,3).map(k=>{const j=INJ[k],s=R.inj[k];
+  const c=s>=70?'#dc2626':s>=52?'#d97706':'#8b86ad';
+  return `<div class="card" style="border-left:5px solid ${c};margin-top:12px">
+   <h4><span class="pill" style="background:${c}">${fmt(s)}</span>${j.name}</h4>
+   <p><em>${j.meta}</em></p>
+   <h5 style="color:${tone(c)}">Три маркера в жизни</h5><ul>${j.marks.map(m=>`<li>${m}</li>`).join('')}</ul>
+   <h5 style="color:${tone(c)}">Откуда это</h5><p>${j.from}</p>
+   <h5 style="color:${tone(c)}">Цена, которую вы платите</h5><p>${j.price}</p>
+   <h5 style="color:var(--emerald-deep)">Разрешение</h5><p class="allow">${j.permission}</p>
+   <h5 style="color:var(--emerald-deep)">Практика на неделю</h5><p>${j.practice}</p></div>`;}).join('');
+ const injSection=`<section class="rsec" id="sec-inj" ${D(3)}>
+  <h3>Инъюнкции: глубинные запреты</h3>
+  <p class="tip">Довербальные послания из Ребёнка родителя. Ощущаются не как мысли, а как телесный дискомфорт при попытке поступить иначе. Ниже — развёрнутый разбор трёх ведущих.</p>
+  <div class="rows" id="injRows"></div>${injCards}</section>`;
+
+ const chain=[
+  {n:1,t:'Драйвер',c:'#4f46e5',s:`${DR[R.drvRank[0]].name}: «${DR[R.drvRank[0]].cond}». Вы мобилизуетесь.`},
+  {n:2,t:'Стоппер',c:'#0891b2',s:`Условие не выполнено → включается «${INJ[R.injRank[0]].name}». Позиция Я−Ты+, чувство: ${RACK[R.rkKey].name.toLowerCase()}.`},
+  {n:3,t:'Обвинитель',c:'#dc2626',s:'«Это их вина» — Я+Ты−. Ответственность выносится наружу, рэкетное чувство получает оправдание.'},
+  {n:4,t:'Разочарованный',c:'#5b21b6',s:'«Всё бессмысленно» — Я−Ты−. Сценарий подтверждён, собрана ещё одна «марка».'}];
+ const posSection=`<section class="rsec" id="sec-pos" ${D(4)}>
+  <h3>Жизненная позиция, рэкет и минискрипт</h3>
+  <p class="tip">ОК-коррал Франклина Эрнста: четыре базовые позиции. Единственная полностью опирающаяся на реальность — Я+ Ты+.</p>
+  <div class="corral">${POS_ORDER.map(k=>{const p=POS[k],on=k===R.posKey;
+   return `<div class="cq ${on?'on':''}" style="border-left-color:${p.hue}"><b style="color:${tone(p.hue)}">${p.name}</b>
+   <span>${p.title}</span><div class="v" style="color:${tone(p.hue)}">${fmt(R.pos[k])}</div>
+   ${on?`<p style="font-size:12.8px;margin-top:8px;color:var(--ink-2)">${p.text}</p>`:''}</div>`;}).join('')}</div>
+  <div class="card tint" style="border-left:5px solid ${RACK[R.rkKey].hue};margin-top:14px">
+   <h4>Привычное (рэкетное) чувство: ${RACK[R.rkKey].name} · ${fmt(R.rk[R.rkKey])}</h4>
+   <p>${RACK[R.rkKey].text}</p><p><strong>Что под ним:</strong> ${RACK[R.rkKey].auth}</p>
+   <p style="font-size:13px;color:var(--muted)">Рэкетное чувство не завершает ситуацию — поэтому игра повторяется. Подлинное чувство ситуацию закрывает.</p></div>
+  <div class="card" style="border-left:5px solid #7c3aed;margin-top:14px">
+   <h4>Ваш минискрипт Калера</h4>
+   <p style="font-size:13px;color:var(--muted)">За секунды проигрывается весь сценарий — и подкрепляется. Выход возможен из любой позиции.</p>
+   <div class="chain">${chain.map(c=>`<div class="cn" style="background:linear-gradient(135deg,${c.c},${c.c}cc)"><div class="n">${c.n}</div><div><b>${c.t}</b><span>${c.s}</span></div></div>`).join('')}</div></div>
+  <div class="card tint" style="border-left:5px solid ${v.c};margin-top:14px">
+   <h4 style="color:${tone(v.c)}">${v.t} · индекс достижения ${fmt(R.vec)}</h4><p>${v.d}</p>
+   <p style="font-size:12.6px;color:var(--muted)">Индекс построен на двух критериях Берна: доводите ли вы до конца собственные решения и знаете ли, что делать при срыве плана.</p></div></section>`;
+
+ const pairsSection=R.pairs.length?`<section class="rsec" id="sec-pairs" ${D(5)}>
+  <h3>Сценарные связки вашего профиля</h3>
+  <p class="tip">Там, где инъюнкция, драйвер и процесс сходятся, сценарий держится особенно крепко. Это точки приложения силы.</p>
+  ${R.pairs.map(p=>`<div class="card" style="border-left:5px solid #7c3aed">
+   <h4>${INJ[p.i].name} + ${DR[p.d].name}</h4><p>${p.t}</p>
+   <p style="font-size:12.4px;color:var(--muted)">Инъюнкция ${fmt(p.injScore)} · драйвер ${fmt(p.drvScore)}</p></div>`).join('')}</section>`:'';
+
+ const allowRows=[...R.injRank.slice(0,3).map(k=>[INJ[k].name,INJ[k].permission]),
+  ...R.drvRank.slice(0,2).map(k=>[DR[k].name,DR[k].permission]),[scName(R.rankDisp[0]),top.permission]];
+ const allowSection=`<section class="rsec" id="sec-allow" ${D(6)}>
+  <h3>Ваши персональные разрешения</h3>
+  <p class="tip">Разрешение — не приказ, а лицензия: вы можете воспользоваться ею, когда захотите. Без «если» и «но».</p>
+  <table class="tbl"><thead><tr><th>Вместо…</th><th>Разрешение</th></tr></thead>
+  <tbody>${allowRows.map(r=>`<tr><td>${r[0]}</td><td class="allow">${r[1]}</td></tr>`).join('')}</tbody></table></section>`;
+
+ const exitSection=`<section class="rsec" id="sec-exit" ${D(7)}>
+  <h3>Выход из сценария</h3>
+  <p class="tip">Процесс ломается проще всего: осознать паттерн и один раз поступить вопреки под контролем Взрослого. Каждый такой раз ослабляет паттерн для будущего.</p>
+  <div class="card tint" style="border-left:5px solid ${top.hue}">
+   <h4>Ломка вашего процесса «${scName(R.rankDisp[0])}»</h4>
+   <div class="steps">${top.exit.map(e=>`<div class="step"><div><b>${e}</b></div></div>`).join('')}</div></div>
+  <div class="card"><h4>Общий план работы со сценарием</h4><div class="steps">
+   <div class="step"><div><b>Осознание · 1–2 недели</b><span>Дневник сценарных моментов: что произошло → что почувствовал → что сделал → какой паттерн сработал. Цель — замечать, а не менять.</span></div></div>
+   <div class="step"><div><b>Деконтаминация · 2–4 недели</b><span>Вопрос Взрослого к каждой ведущей инъюнкции: «Это правда обо мне сейчас — или эхо детства?»</span></div></div>
+   <div class="step"><div><b>Разрешения · постоянно</b><span>Читайте свои разрешения вслух утром. Сильный дискомфорт — знак, что драйвер прикрывает более серьёзное решение.</span></div></div>
+   <div class="step"><div><b>Новое решение · 1–3 месяца</b><span>«Раньше я решил, что… Теперь, как взрослый, я решаю, что…» Ранние решения обратимы — это ядро ТА.</span></div></div>
+   <div class="step"><div><b>Замена поглаживаний · постоянно</b><span>Сценарий давал интенсивные поглаживания. Найдите новые источники, иначе Ребёнок вернёт старый способ.</span></div></div>
+  </div></div>
+  <div class="card"><h4>Контракт на изменение</h4>
+   <p style="font-size:13px;color:var(--muted)">По Стайнеру: позитивно, осуществимо, наблюдаемо, безопасно, из Взрослого в союзе со Свободным Ребёнком.</p>
+   <div class="contract">
+    <div class="field"><label for="ctA">Что я начинаю делать</label><input id="ctA" placeholder="Я разрешаю себе отдыхать до завершения списка"></div>
+    <div class="field"><label for="ctB">Конкретное действие и когда</label><input id="ctB" placeholder="Каждый день в 19:00 — 20 минут без задач"></div>
+    <div class="field"><label for="ctC">Как поймём, что получилось</label><input id="ctC" placeholder="К концу недели 5 из 7 запланированных вечеров"></div>
+    <div class="field"><label for="ctD">Поддержка и план при срыве</label><input id="ctD" placeholder="Партнёр; при срыве не ругаю себя, а анализирую триггер"></div>
+   </div>
+   <div class="btnrow" style="margin-top:12px"><button class="btn" id="ctBuild">Собрать контракт</button>
+   <button class="btn ghost" id="ctCopy">📋 Копировать</button></div>
+   <div class="cout" id="ctOut" style="display:none"></div></div>
+  <div class="card tint"><h4>Три составляющие автономии</h4>
+   <p><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</p>
+   <p><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</p>
+   <p><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</p>
+   <div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div></div></section>`;
+
+ const launchSection=`<section class="rsec" id="sec-launch" ${D(8)}><div class="launch">
+  <h3>🚀 Запуск: первая неделя после профиля</h3>
+  <p class="lead">Три шага, которые превращают отчёт в реальные изменения. Не «начать новую жизнь», а сделать три маленьких движения в сторону от паттерна.</p>
+  <div class="steps">
+   <div class="step"><div><b>День 1–2. Перечитать раздел о ведущем процессе</b><span>Найти в памяти три случая за последнюю неделю, где он сработал. Записать: что произошло → что почувствовали → что сделали → какой паттерн.</span></div></div>
+   <div class="step"><div><b>День 3–5. Выбрать один шаг из «Ломки процесса»</b><span>Делать его каждый день. Не «всё изменить», а один конкретный паттерн.</span></div></div>
+   <div class="step"><div><b>День 6–7. Заключить контракт с собой</b><span>Использовать форму выше. Пересмотреть через месяц: что сработало, что нет, что изменить.</span></div></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:14px">Если возникает сильное сопротивление — это сигнал, что драйвер прикрывает более глубокое решение. Имеет смысл обратиться к сертифицированному ТА-терапевту.</p>
+ </div></section>`;
+
+ const theorySection=`<section class="rsec" id="sec-theory" ${D(9)}>
+  <h3>Справка: шесть сценарных процессов</h3>
+  <p class="tip">Краткая карта всех мифов — чтобы узнавать свой паттерн в моменте и вспоминать выход.</p>
+  <div class="myths">${SC_ORDER.map(k=>mythCard(k,true)).join('')}</div></section>`;
+
+ const dreamSection=`<section class="rsec" id="sec-dream" ${D(10)}>
+  <h3>ТА-анализ ваших снов</h3>
+  <p class="tip">Сновидение — ближайший доступный путь к сценарному протоколу. Скопируйте промпт, загрузите его вместе с PDF-отчётом в ИИ-агента и опишите сон.</p>
+  <div class="prompt"><button class="copy" id="dreamCopy">📋 Копировать</button>${escapeHTML(DREAM_PROMPT)}</div></section>`;
+
+ const exportBar=`<div class="export">
+  <button class="btn" id="exPdf">📄 Печать / PDF</button>
+  <button class="btn ghost" id="exShare">📤 Поделиться</button>
+  <button class="btn ghost" id="exTxt">⬇︎ Текстовый файл</button>
+  <button class="btn ghost" id="exHome">📖 Вернуться к теории</button></div>`;
+
+ $('resHost').innerHTML=hero+toolbar+procSection+drvSection+injSection+posSection+pairsSection+allowSection+exitSection+launchSection+theorySection+dreamSection+exportBar;
+ paintChart();paintRows();wireResults();
+}
+function paintChart(){
+ const w=$('chartWrap');if(!w)return;
+ const legend=`<div class="legend">${SC_DISPLAY.map(k=>{const s=scOf(k);
+  return `<span class="lg"><i style="background:${s.hue}"></i>${scMyth(k)} · ${scName(k)}</span>`;}).join('')}</div>`;
+ w.innerHTML=(UI.chart==='radar'?radarSVG():'<div class="rows" id="procRows"></div>')+legend;
+}
+function sortKeys(keys,kind){
+ const val=k=>kind==='proc'?RESULT.display[k]:kind==='drv'?RESULT.drv[k]:RESULT.inj[k];
+ const nm=k=>kind==='proc'?scName(k):kind==='drv'?DR[k].name:INJ[k].name;
+ const arr=keys.slice();
+ if(UI.sort==='name')arr.sort((a,b)=>nm(a).localeCompare(nm(b),'ru'));
+ else if(UI.sort==='group')arr.sort((a,b)=>((val(a)>=UI.threshold?0:1)-(val(b)>=UI.threshold?0:1))||val(b)-val(a));
+ else arr.sort((a,b)=>val(b)-val(a));
+ return arr;
+}
+function paintRows(){
+ const put=(id,keys,kind)=>{const el=$(id);if(!el)return;
+  el.innerHTML=sortKeys(keys,kind).map((k,i)=>rowHTML(kind,k,kind==='proc'?RESULT.display[k]:kind==='drv'?RESULT.drv[k]:RESULT.inj[k],UI.sort==='score'?i+1:0)).join('');
+  animateBars(el);};
+ put('procRows',SC_DISPLAY,'proc');put('drvRows',DR_ORDER,'drv');put('injRows',INJ_ORDER,'inj');
+}
+function wireResults(){
+ $('tbSort').value=UI.sort;$('tbTheme').value=UI.theme;$('tbAccent').value=UI.accent;
+ $('tbSort').addEventListener('change',e=>{UI.sort=e.target.value;paintRows();save();});
+ $('tbTh').addEventListener('input',e=>{UI.threshold=+e.target.value;$('tbThV').textContent=UI.threshold;paintRows();save();});
+ $('tbChart').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  UI.chart=b.dataset.c;$('tbChart').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  paintChart();paintRows();save();}));
+ $('tbFormat').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  UI.format=b.dataset.f;save();renderResults();}));
+ $('tbSig').addEventListener('change',e=>{UI.onlySig=e.target.checked;paintRows();save();});
+ $('tbTips').addEventListener('change',e=>{UI.tips=e.target.checked;
+  document.querySelectorAll('#resHost .tip').forEach(t=>t.style.display=UI.tips?'':'none');save();});
+ $('tbGrid').addEventListener('change',e=>{UI.grid=e.target.checked?'on':'off';applyUI();paintChart();paintRows();save();});
+ $('tbAnim').addEventListener('change',e=>{UI.anim=e.target.checked?'on':'off';applyUI();save();});
+ $('tbScale').addEventListener('input',e=>{UI.scale=+e.target.value;$('tbScaleV').textContent=UI.scale+'%';applyUI();save();});
+ $('tbDensity').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  UI.density=b.dataset.d;$('tbDensity').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyUI();save();}));
+ $('tbTheme').addEventListener('change',e=>{UI.theme=e.target.value;applyUI();save();renderResults();});
+ $('tbAccent').addEventListener('change',e=>{UI.accent=e.target.value;applyUI();save();});
+ $('tbPdf').addEventListener('click',()=>window.print());
+ $('exPdf').addEventListener('click',()=>window.print());
+ $('tbCopy').addEventListener('click',()=>copyText(summaryText(),'Сводка скопирована'));
+ $('tbReset').addEventListener('click',()=>{
+  Object.assign(UI,{sort:'score',threshold:55,chart:'bars',onlySig:false,tips:true,scale:100,density:'normal',format:'percent',grid:'on',anim:'on'});
+  applyUI();save();renderResults();toast('Вид сброшен к исходному');});
+ $('tbRestart').addEventListener('click',()=>{
+  if(confirm('Начать заново? Ответы будут удалены, доступ сохранится.')){
+   wipeProgress();$('stRes').disabled=true;refreshStart();go('home');toast('Готово — можно начинать заново');}});
+ $('exShare').addEventListener('click',()=>{
+  if(navigator.share)navigator.share({title:'Мой сценарный профиль',text:summaryText()}).catch(()=>{});
+  else downloadTxt();});
+ $('exTxt').addEventListener('click',downloadTxt);
+ $('exHome').addEventListener('click',()=>go('home'));
+ $('dreamCopy').addEventListener('click',function(){copyText(DREAM_PROMPT,'Промпт скопирован',this);});
+ $('ctBuild').addEventListener('click',()=>{
+  const g=id=>$(id).value.trim()||'—';
+  const txt=`КОНТРАКТ НА ИЗМЕНЕНИЕ (ТА)
+Дата: ${new Date().toLocaleDateString('ru-RU')}
+Сценарный процесс: ${scName(RESULT.rankDisp[0])} (${scMyth(RESULT.rankDisp[0])})
+Разрешение: ${scOf(RESULT.rankDisp[0]).permission}
+
+1. Что я начинаю делать: ${g('ctA')}
+2. Конкретное действие и когда: ${g('ctB')}
+3. Как поймём, что получилось: ${g('ctC')}
+4. Поддержка и план при срыве: ${g('ctD')}
+
+Проверка: позитивно ✓ · зависит от меня ✓ · наблюдаемо ✓ · безопасно ✓ · из Взрослого ✓`;
+  const o=$('ctOut');o.textContent=txt;o.style.display='block';o.dataset.txt=txt;toast('Контракт собран');});
+ $('ctCopy').addEventListener('click',()=>{
+  const o=$('ctOut');if(!o.dataset.txt){toast('Сначала нажмите «Собрать контракт»');return;}
+  copyText(o.dataset.txt,'Контракт скопирован');});
+ if(!UI.tips)document.querySelectorAll('#resHost .tip').forEach(t=>t.style.display='none');
+}
+function escapeHTML(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function copyText(t,msg,btn){
+ const done=()=>{toast(msg);if(btn){const old=btn.textContent;btn.textContent='✅ Скопировано';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok');},2200);}};
+ const fallback=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Выделите текст вручную');}
+  document.body.removeChild(ta);};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fallback);
+ else fallback();
+}
+function summaryText(){
+ const R=RESULT,top=scOf(R.rankDisp[0]);
+ let t=`СЦЕНАРНЫЙ ПРОФИЛЬ · транзактный анализ\nДата: ${R.date.toLocaleString('ru-RU')}\n\n`;
+ t+=`ВЕДУЩИЙ ПРОЦЕСС: ${scName(R.rankDisp[0])} (${scMyth(R.rankDisp[0])}) — ${R.display[R.rankDisp[0]]}/100\n${top.motto}\n`;
+ t+=`Второй процесс: ${scName(R.rankDisp[1])} (${scMyth(R.rankDisp[1])}) — ${R.display[R.rankDisp[1]]}/100\n`;
+ t+=`Профиль ${R.clarity}; ${R.confirmed?'подтверждён драйвером':'драйвер расходится'}; ${VECTORS[R.vector].t}\n\n--- ПРОЦЕССЫ ---\n`;
+ SC_DISPLAY.slice().sort((a,b)=>R.display[b]-R.display[a]).forEach(k=>t+=`${scMyth(k)} · ${scName(k)}: ${R.display[k]}/100\n`);
+ t+='\n--- ДРАЙВЕРЫ ---\n';R.drvRank.forEach(k=>t+=`${DR[k].name}: ${R.drv[k]}/100\n`);
+ t+='\n--- ИНЪЮНКЦИИ ---\n';R.injRank.forEach(k=>t+=`${INJ[k].name}: ${R.inj[k]}/100\n`);
+ t+=`\nПозиция: ${POS[R.posKey].name} (${POS[R.posKey].title})\nРэкетное чувство: ${RACK[R.rkKey].name}\n`;
+ t+=`\nРАЗРЕШЕНИЕ: ${top.permission}\n\nВЫХОД ИЗ ПРОЦЕССА:\n`;
+ top.exit.forEach((e,i)=>t+=`${i+1}. ${e}\n`);
+ t+='\n--- ТРИ ВЕДУЩИЕ ИНЪЮНКЦИИ: ПРАКТИКА ---\n';
+ R.injRank.slice(0,3).forEach(k=>t+=`\n${INJ[k].name}\nРазрешение: ${INJ[k].permission}\nПрактика: ${INJ[k].practice}\n`);
+ t+='\nИнструмент самопознания, не заменяет психотерапию.\n';
+ return t;
+}
+function downloadTxt(){
+ const b=new Blob([summaryText()],{type:'text/plain;charset=utf-8'});
+ const u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download='Сценарный_профиль_'+new Date().toISOString().slice(0,10)+'.txt';
+ document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('Файл сохранён');
+}
+const DREAM_PROMPT=`Активируй режим «ТА-Аналитик Снов». Ты — эксперт по транзактному анализу Эрика Берна. Анализируй мои сны строго через призму ТА: без мистики, сонников и фрейдизма.
+
+ПРАВИЛА:
+1. Структурный анализ: распредели персонажей и объекты сна по эго-состояниям (Родитель / Взрослый / Ребёнок), уточни модификации (Критикующий / Заботливый Родитель, Адаптивный / Свободный Ребёнок).
+2. Поиск сценария: определи сценарный процесс (Пока не / После / Никогда / Всегда / Почти тип 1 или 2 / Открытый конец), инъюнкции Гулдингов и драйверы Калера.
+3. Игры и выгоды: найди формулу игры (крючок + клёв = отклик → переключение → смятение → расплата), переключения в треугольнике Карпмана и какие поглаживания получает герой.
+4. Формат: не давай готовых диагнозов. Задавай сократические вопросы, чтобы я сам осознал паттерн. Пересказ может быть неточным — фокусируйся на эмоциях и динамике.
+5. Завершение: предложи конкретный контракт на изменение наяву — позитивный, осуществимый, наблюдаемый, безопасный.
+
+КОНТЕКСТ: я загружу результаты теста сценарного профиля. Если загружу — используй их как основной источник. Мой запрос: связь между снами и реальной жизнью (работа, отношения, страхи).
+
+Ответь только: «Режим активирован. Я готов анализировать ваши сны по Берну. Расскажите свой сон, и мы начнём с поиска эго-состояний ваших персонажей.»`;
+
+/* ═══════════ ОПЛАТА ═══════════ */
+function unlock(days,label){
+ PAY.expires=Date.now()+days*864e5;PAY.discount=100;save();
+ toast('✓ '+label);
+ if(S.done){runAnalysis();return;}
+ if(S.b===FREE_BLOCKS-1){showPause(S.b);return;}
+ renderQ();go('quiz');
+}
+function wirePay(){
+ document.querySelectorAll('#v-pay .pay-opt').forEach(o=>o.addEventListener('click',()=>{
+  PAY.plan=o.dataset.plan;save();
+  $('payMsg').textContent=`Тариф «${o.querySelector('b').textContent}». Демо-режим: реальное списание не производится, доступ откроется сразу.`;
+  $('payModal').classList.add('on');}));
+ document.querySelectorAll('#payModal .pay-opt').forEach(o=>o.addEventListener('click',()=>{
+  PAY.method=o.dataset.method;save();
+  $('payModal').classList.remove('on');
+  unlock(PAY.plan==='pro'?365:30,'Оплата принята (демо). Доступ открыт');}));
+ $('btnPayCancel').addEventListener('click',()=>$('payModal').classList.remove('on'));
+ $('payModal').addEventListener('click',e=>{if(e.target===$('payModal'))$('payModal').classList.remove('on');});
+ $('btnPayBack').addEventListener('click',()=>{renderQ();go('quiz');});
+ $('btnPayDemo').addEventListener('click',()=>{PAY.plan='demo';unlock(3,'Демо-доступ активирован на 3 дня');});
+ $('btnPayNow').addEventListener('click',()=>{PAY.plan='full';save();
+  $('payMsg').textContent='Тариф «Полный доступ». Демо-режим: списание не производится.';
+  $('payModal').classList.add('on');});
+ $('btnApplyCode').addEventListener('click',()=>{
+  const code=$('payCode').value.trim().toUpperCase();
+  if(!code){toast('Введите код');return;}
+  if(ACCESS[code]!==undefined){PAY.code=code;unlock(365,'Код доступа принят · полный доступ');return;}
+  if(PROMO[code]!==undefined){
+   PAY.code=code;PAY.discount=PROMO[code];
+   if(PROMO[code]>=100){unlock(365,'Промокод принят · полный доступ');}
+   else{save();toast(`Скидка ${PROMO[code]}% применена — нажмите «Оплатить»`);}
+   return;}
+  toast('Код не найден');});
+ $('payCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('btnApplyCode').click();}});
+}
+
+/* ═══════════ СТАРТ ═══════════ */
+function refreshStart(){
+ const s=load(),has=s&&Object.keys(s.S.answers||{}).length&&!s.S.done;
+ const bs=$('btnStart'),br=$('btnResume');
+ if(has){bs.textContent='Начать сначала';br.style.display='';
+  br.textContent=`Продолжить · блок ${s.S.b+1}, ${Object.keys(s.S.answers).length} ответов`;}
+ else{bs.textContent='Начать новый тест';br.style.display='none';}
+ $('btnHaveCode').style.display=isPaid()?'none':'';
+ if(s&&s.S.done)$('stRes').disabled=false;
+}
+function startFresh(){
+ wipeProgress();S.started=Date.now();save();
+ $('stRes').disabled=true;renderQ();go('quiz');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const saved=load();
+ if(saved){if(saved.UI)Object.assign(UI,saved.UI);if(saved.PAY)Object.assign(PAY,saved.PAY);}
+ applyUI();buildTheory();wirePay();
+ $('theoryHead').addEventListener('click',function(){
+  this.classList.toggle('open');$('theoryBody').classList.toggle('open');});
+ document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.view;
+  if(v==='quiz'){
+   const s=load();
+   if(s&&!s.S.done){S=s.S;if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();renderQ();go('quiz');}
+   else if(s&&s.S.done){S=s.S;if(!RESULT)RESULT=compute();renderResults();go('results');}
+   else startFresh();
+   return;}
+  if(v==='results'){
+   if(!RESULT){const s=load();if(s&&s.S.done){S=s.S;RESULT=compute();renderResults();}else return;}
+   go('results');return;}
+  refreshStart();go('home');}));
+ $('btnStart').addEventListener('click',()=>{
+  const s=load();
+  if(s&&Object.keys(s.S.answers||{}).length&&!s.S.done&&!confirm('Начать заново? Текущий прогресс будет удалён.'))return;
+  startFresh();});
+ $('btnResume').addEventListener('click',()=>{
+  const s=load();if(!s)return;S=s.S;
+  if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
+  renderQ();go('quiz');});
+ $('btnHaveCode').addEventListener('click',()=>go('pay'));
+ $('btnHome').addEventListener('click',()=>{save();refreshStart();go('home');});
+ $('btnContinue').addEventListener('click',()=>{
+  S.b=Math.min(S.b+1,5);S.i=0;
+  if(BLOCKS[S.b].id==='adaptive')buildAdaptive();
+  save();renderQ();go('quiz');});
+ $('btnPauseHome').addEventListener('click',()=>{
+  S.b=Math.min(S.b+1,5);S.i=0;
+  if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
+  save();refreshStart();go('home');toast('Прогресс сохранён — вернётесь, когда будете готовы');});
+ if(saved&&saved.S.done){S=saved.S;RESULT=compute();renderResults();}
+ refreshStart();
+ let raf=null;
+ window.addEventListener('scroll',()=>{
+  if(raf||UI.anim!=='on')return;
+  raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',window.scrollY);raf=null;});
+ },{passive:true});
+});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+</script>
+</body>
+</html>
