@@ -1,10 +1,9 @@
-const CACHE = 'ta-script-v5';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'ta-testprog-v8';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './404.html'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE)
-      .then(c => c.addAll(ASSETS))
+    caches.open(CACHE).then(c => c.addAll(ASSETS))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -21,12 +20,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/api/')) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then(r => { caches.open(CACHE).then(c => c.put('./index.html', r.clone())); return r; })
+        .then(r => {
+          const copy = r.clone();
+          caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+          return r;
+        })
         .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
     );
     return;
@@ -34,11 +39,13 @@ self.addEventListener('fetch', e => {
 
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(r => {
-      if (r && r.status === 200) {
+      if (r && r.status === 200 && r.type === 'basic') {
         const copy = r.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       }
       return r;
-    }).catch(() => new Response('', { status: 504 })))
+    }).catch(() => new Response('', { status: 504, statusText: 'offline' })))
   );
 });
+
+self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
