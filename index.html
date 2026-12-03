@@ -404,6 +404,47 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .cout{background:#f6f4ff!important;color:#222!important}
   @page{margin:14mm}
 }
+/* ── Приватность и подвал ── */
+.privacy{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);
+  padding:22px 22px 20px;margin-top:14px;position:relative;overflow:hidden}
+.privacy::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--emerald),var(--teal))}
+.priv-head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
+.priv-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:var(--chip-bg);border:1px solid var(--chip-bd)}
+.priv-t{font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:600;color:var(--ink);line-height:1.2}
+.priv-s{font-size:12.2px;color:var(--emerald-deep);font-weight:600;margin-top:2px}
+.priv-lead{font-size:13.8px;color:var(--ink-2);margin-bottom:15px;max-width:72ch}
+.priv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:9px;margin-bottom:15px}
+.priv-item{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:.25s}
+.priv-item:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
+.priv-item i{font-style:normal;font-size:16px;line-height:1.25;flex:none}
+.priv-item b{display:block;font-size:13.2px;color:var(--ink);margin-bottom:3px}
+.priv-item span{font-size:12.3px;color:var(--muted);line-height:1.55}
+.priv-note{background:var(--note-bg);border:1px solid var(--note-bd);color:var(--note-fg);
+  border-radius:11px;padding:11px 14px;font-size:12.6px;line-height:1.6;margin-top:13px}
+.priv-note b{color:var(--note-b)}
+.footer{border-top:1px solid var(--line);background:var(--paper-2);padding:24px 34px 28px}
+.foot-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.foot-brand{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.foot-mini{font-size:12.2px;color:var(--muted);margin-top:5px;max-width:48ch;line-height:1.65}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px}
+.foot-btn{font-family:inherit;font-size:12.4px;font-weight:600;color:var(--ink-2);cursor:pointer;
+  background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:8px 13px;transition:.2s}
+.foot-btn:hover{background:var(--paper-3);border-color:var(--violet);color:var(--stage-on)}
+.foot-legal{margin-top:17px;padding-top:15px;border-top:1px dashed var(--line-2);
+  font-size:11.7px;color:var(--faint);line-height:1.8}
+.foot-legal b{color:var(--muted);font-weight:600}
+.foot-legal a{color:var(--stage-on);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.foot-legal a:hover{border-bottom-color:var(--stage-on)}
+@media (max-width:760px){
+  .footer{padding:20px 18px 24px}
+  .privacy{padding:18px 16px 16px}
+  .foot-links{width:100%}
+  .foot-btn{flex:1 1 auto}
+}
+@media print{.privacy .btnrow,.foot-links{display:none!important}.footer{background:#fff!important}}
 </style>
 </head>
 <body data-theme="light" data-accent="indigo" data-density="normal" data-grid="on" data-anim="on">
@@ -440,7 +481,90 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <button class="btn ghost full" id="btnResume" style="display:none">Продолжить прерванный тест</button>
         <button class="btn ghost full" id="btnHaveCode">🔑 У меня есть код доступа</button>
       </div>
-      <p class="hintline">Отвечайте первым импульсом. Здесь нет правильных ответов — есть только ваш рисунок жизни.</p>
+        <p class="hintline">Отвечайте первым импульсом. Здесь нет правильных ответов — есть только ваш рисунок жизни.</p>
+      </div>
+
+      <div class="privacy" id="privacyCard">
+        <div class="priv-head">
+          <div class="priv-ic">🔒</div>
+          <div>
+            <div class="priv-t">Ваши ответы не покидают это устройство</div>
+            <div class="priv-s">Мы не собираем персональные данные — их просто некуда отправить</div>
+          </div>
+        </div>
+        <p class="priv-lead">В транзактном анализе есть принцип <strong>открытой коммуникации</strong>: никаких тайных диагнозов и скрытых договорённостей. Мы применили его к данным. Ниже — не обещание, а описание того, как устроен сайт: это можно проверить в инструментах браузера.</p>
+        <div class="priv-grid">
+          <div class="priv-item"><i>📍</i><div><b>Ответы живут в браузере</b><span>92 ответа, настройки вида и текст контракта записываются в localStorage вашего устройства. Ни один ответ не отправляется в сеть.</span></div></div>
+          <div class="priv-item"><i>🚫</i><div><b>Ни cookies, ни счётчиков</b><span>Нет Яндекс Метрики, Google Analytics, пикселей соцсетей и рекламных трекеров. Шрифты системные, иконки внутри страницы — внешних запросов нет.</span></div></div>
+          <div class="priv-item"><i>🙤</i><div><b>Без имени и контактов</b><span>Мы не спрашиваем ФИО, e-mail, телефон, дату рождения и город. Полей для них в коде не существует.</span></div></div>
+          <div class="priv-item"><i>💳</i><div><b>Карта — только на стороне ЮKassa</b><span>Реквизиты вводятся на защищённой странице платёжного оператора. Сайт их не видит, не получает и не хранит.</span></div></div>
+          <div class="priv-item"><i>🔑</i><div><b>Код доступа проверяется локально</b><span>В исходнике лежит не код, а его необратимый отпечаток SHA-256. Сверка происходит в вашем браузере, без обращения к серверу.</span></div></div>
+          <div class="priv-item"><i>🧹</i><div><b>Удаление в одно нажатие</b><span>Кнопка ниже стирает ответы, профиль, настройки, код доступа и офлайн-копию сайта. Восстановить их будет нельзя — даже нам.</span></div></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost small" id="btnExportData">⬇︎ Скачать мои данные (JSON)</button>
+          <button class="btn ghost small" id="btnEraseData">🧹 Стереть всё с этого устройства</button>
+        </div>
+        <div class="priv-note"><b>Честная оговорка.</b> Сам сайт данных не собирает, но два участника процесса их всё же видят: хостинг GitHub Pages ведёт обычные технические логи соединений (IP-адрес, время), а ЮKassa как самостоятельный оператор обрабатывает платёжные данные по своим правилам. Если вы напишете нам за кодом доступа, мы увидим ваш контакт в почте или мессенджере и используем его только чтобы выдать код и ответить на вопрос.</div>
+      </div>
+
+      <div class="acc" style="margin-top:14px">
+        <button class="acc-head" id="privacyHead"><span>📄 Политика обработки данных — подробно</span><span class="chev">▼</span></button>
+        <div class="acc-body" id="privacyBody"><div class="acc-inner"><div class="prose">
+          <h5>Что именно хранится и где</h5>
+          <p>Всё перечисленное ниже находится в <strong>localStorage</strong> вашего браузера и доступно только этой странице:</p>
+          <ul>
+            <li><code>ta_script_profile_v6</code> — ответы на вопросы, номер текущего блока, настройки отображения отчёта, текст вашего контракта, срок действия доступа;</li>
+            <li><code>ta_access_v1</code> — код доступа, если он был активирован;</li>
+            <li><code>ta_pending_pay</code> — временный номер платежа в sessionStorage, исчезает при закрытии вкладки;</li>
+            <li>офлайн-копия страницы в кэше Service Worker — чтобы опросник работал без интернета.</li>
+          </ul>
+          <h5>Чего мы не делаем</h5>
+          <p>Не создаём профиль пользователя, не связываем ответы с личностью, не передаём их третьим лицам, не используем для обучения моделей, не показываем рекламу, не строим поведенческие сегменты. Технически это невозможно: у сайта нет базы данных и нет сервера, который принимал бы ответы.</p>
+          <h5>Кто видит технические данные</h5>
+          <ul>
+            <li><strong>GitHub Pages</strong> — хостинг. Как любой веб-сервер, фиксирует IP-адрес и время запроса в служебных логах. Мы к этим логам доступа не имеем и их не запрашиваем.</li>
+            <li><strong>ЮKassa (ООО НКО «ЮМани»)</strong> — платёжный оператор и самостоятельный оператор персональных данных. Обрабатывает платёж по своей политике. Нам приходит только факт оплаты; ни номер карты, ни ФИО плательщика сайт не получает.</li>
+          </ul>
+          <h5>Правовая рамка</h5>
+          <p>Сайт не осуществляет сбор, запись, систематизацию, хранение и извлечение персональных данных посетителей на своей стороне, поэтому не выступает оператором персональных данных в смысле Федерального закона № 152-ФЗ в части прохождения опросника. Обработка платёжных данных осуществляется платёжным оператором на основании его договора с плательщиком.</p>
+          <p>Если вы обращаетесь к нам за кодом доступа, вы сами передаёте контакт. Он используется исключительно для исполнения договора — выдачи доступа и ответа на обращение — и не применяется для рассылок.</p>
+          <h5>Ваши возможности</h5>
+          <ul>
+            <li><strong>Посмотреть</strong> — нажмите «Скачать мои данные»: получите файл со всем, что хранит сайт.</li>
+            <li><strong>Удалить</strong> — нажмите «Стереть всё». Данные удаляются безвозвратно, копии на сервере не существует.</li>
+            <li><strong>Отозвать</strong> — просто очистите данные сайта в настройках браузера. Эффект тот же.</li>
+          </ul>
+          <h5>Возраст и назначение</h5>
+          <p>Материал рассчитан на совершеннолетних. Это инструмент самопознания и рефлексии, а не медицинская услуга, не психотерапия и не клиническая диагностика. Результат не является диагнозом и не заменяет консультацию специалиста.</p>
+          <div class="note"><b>Если вы на общем компьютере</b> — после прохождения нажмите «Стереть всё с этого устройства». Иначе следующий пользователь этого браузера увидит ваш профиль.</div>
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" id="termsHead"><span>⚖️ Условия, оплата и возвраты</span><span class="chev">▼</span></button>
+        <div class="acc-body" id="termsBody"><div class="acc-inner"><div class="prose">
+          <h5>Что вы покупаете</h5>
+          <p>Доступ к развёрнутой интерпретации результатов опросника: разбор двенадцати инъюнкций, персональные разрешения, конструктор контракта на изменение, печать и выгрузка отчёта. Это информационно-просветительская услуга в цифровой форме, а не медицинская помощь и не психотерапия.</p>
+          <h5>Как проходит оплата</h5>
+          <ol>
+            <li>Вы нажимаете на тариф — открывается защищённая платёжная страница ЮKassa.</li>
+            <li>После оплаты вы получаете код доступа: он приходит в адрес возврата или на контакт, который вы указали при обращении.</li>
+            <li>Код вводится в поле «Промокод или код доступа» и активирует доступ на этом устройстве на 365 дней.</li>
+          </ol>
+          <h5>Чек</h5>
+          <p>Продавец применяет специальный налоговый режим «Налог на профессиональный доход». Чек формируется в приложении «Мой налог» и направляется покупателю. Если чек не пришёл — напишите нам, пришлём повторно.</p>
+          <h5>Возвраты</h5>
+          <p>Если доступ не активировался или услуга не оказана — напишите нам в течение 14 дней, и мы вернём полную сумму тем же способом, которым была оплата. Если код уже активирован и отчёт открыт, услуга считается оказанной; при технических проблемах мы разберёмся индивидуально.</p>
+          <h5>Ограничения</h5>
+          <ul>
+            <li>Код доступа действует на том устройстве и в том браузере, где активирован. При очистке данных браузера доступ придётся активировать повторно тем же кодом.</li>
+            <li>Передавать код третьим лицам не следует: он не привязан к личности и сработает у любого, кто его введёт.</li>
+            <li>Результаты опросника не могут служить основанием для медицинских, кадровых или юридических решений.</li>
+          </ul>
+          <div class="note"><b>Реквизиты продавца</b> указаны в подвале страницы. По вопросам оплаты, доступа и возвратов пишите на контакт оттуда — отвечаем в течение одного рабочего дня.</div>
+        </div></div></div>
+      </div>
     </div>
   </div></section>
 
@@ -500,6 +624,26 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   </div></div></section>
 
   <section class="view" id="v-results"><div class="pad" id="resHost"></div></section>
+  <footer class="footer">
+    <div class="foot-row">
+      <div>
+        <div class="foot-brand">🎭 Сценарный профиль</div>
+        <div class="foot-mini">Опросник по транзактному анализу Эрика Берна, Р. и М. Гулдингов, Т. Калера. Инструмент самопознания, не медицинская услуга. 18+</div>
+      </div>
+      <div class="foot-links">
+        <button class="foot-btn" id="footPrivacy">🔒 Данные</button>
+        <button class="foot-btn" id="footTerms">⚖️ Условия и возвраты</button>
+        <button class="foot-btn" id="footExport">⬇︎ Мои данные</button>
+        <button class="foot-btn" id="footErase">🧹 Стереть всё</button>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <b>Продавец:</b> <span id="sgName">—</span> · <b>Статус:</b> <span id="sgStatus">—</span> · <b>ИНН:</b> <span id="sgInn">—</span><br>
+      <b>Связь:</b> <span id="sgContact">—</span> · <b>Приём платежей:</b> ЮKassa, ООО НКО «ЮМани»<br>
+      <b>Данные:</b> ответы хранятся только в вашем браузере, cookies и аналитика не используются. <a href="#" id="footPrivacy2">Подробнее</a><br>
+      © <span id="sgYear">2026</span> · Все тексты интерпретаций основаны на классических 12 инъюнкциях Гулдингов и шести сценарных процессах Берна.
+    </div>
+  </footer>
 </main>
 
 <div class="toast" id="toast"></div>
