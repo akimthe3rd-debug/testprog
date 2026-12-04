@@ -1826,5 +1826,250 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 </script>
+<!-- ══════════ ПРИВАТНОСТЬ · самодостаточный блок ══════════ -->
+<style>
+.tap-wrap{--tp:var(--paper,#fff);--tp2:var(--paper-2,#faf8ff);--tp3:var(--paper-3,#f4f1fd);
+  --ti:var(--ink,#1a1730);--ti2:var(--ink-2,#3d3660);--tm:var(--muted,#6b6591);--tf:var(--faint,#948fb5);
+  --tl:var(--line,#e6e1f5);--tl2:var(--line-2,#d6cff0);--tg:var(--emerald,#059669);--tgd:var(--emerald-deep,#065f46);
+  font-family:inherit}
+.tap-card{border:1px solid var(--tl);border-radius:16px;background:var(--tp);padding:22px 22px 20px;
+  margin-top:16px;position:relative;overflow:hidden}
+.tap-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#059669,#0891b2)}
+.tap-head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
+.tap-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.35)}
+.tap-t{font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:600;color:var(--ti);line-height:1.2}
+.tap-s{font-size:12.2px;color:var(--tgd);font-weight:600;margin-top:2px}
+.tap-lead{font-size:13.8px;color:var(--ti2);margin-bottom:15px;max-width:72ch;line-height:1.65}
+.tap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:9px;margin-bottom:15px}
+.tap-item{display:flex;gap:10px;align-items:flex-start;background:var(--tp2);border:1px solid var(--tl);
+  border-radius:11px;padding:12px 13px;transition:.25s}
+.tap-item:hover{border-color:var(--tl2)}
+.tap-item i{font-style:normal;font-size:16px;line-height:1.25;flex:none}
+.tap-item b{display:block;font-size:13.2px;color:var(--ti);margin-bottom:3px}
+.tap-item span{font-size:12.3px;color:var(--tm);line-height:1.55}
+.tap-audit{background:var(--tp3);border:1px solid var(--tl);border-radius:11px;padding:12px 14px;margin-bottom:14px}
+.tap-audit-t{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tf);margin-bottom:8px}
+.tap-audit-row{display:flex;gap:8px;align-items:flex-start;font-size:12.6px;color:var(--ti2);margin-bottom:5px;line-height:1.5}
+.tap-audit-row:last-child{margin-bottom:0}
+.tap-audit-row em{font-style:normal;flex:none}
+.tap-btns{display:flex;gap:9px;flex-wrap:wrap}
+.tap-btn{font-family:inherit;font-size:12.8px;font-weight:600;color:var(--ti2);cursor:pointer;
+  background:var(--tp3);border:1px solid var(--tl2);border-radius:10px;padding:10px 15px;transition:.2s}
+.tap-btn:hover{border-color:#7c3aed;color:#7c3aed}
+.tap-note{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.32);color:#92400e;
+  border-radius:11px;padding:11px 14px;font-size:12.6px;line-height:1.6;margin-top:13px}
+body[data-theme="dark"] .tap-note{color:#fcd34d}
+.tap-note b{color:#78350f}
+body[data-theme="dark"] .tap-note b{color:#fde68a}
+.tap-acc{border:1px solid var(--tl);border-radius:16px;overflow:hidden;background:var(--tp);margin-top:12px}
+.tap-acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;
+  background:var(--tp3);border:0;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;
+  color:var(--ti);text-align:left}
+.tap-acc-h .ch{transition:transform .35s;color:#ec4899;font-size:13px;flex:none}
+.tap-acc-h.on .ch{transform:rotate(180deg)}
+.tap-acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.tap-acc-b.on{grid-template-rows:1fr}
+.tap-acc-i{overflow:hidden}
+.tap-prose{padding:8px 22px 20px;font-size:14px;color:var(--ti2);line-height:1.65}
+.tap-prose h5{font-size:13.4px;font-weight:700;color:#5b21b6;margin:15px 0 6px}
+body[data-theme="dark"] .tap-prose h5{color:#ddd6fe}
+.tap-prose p{margin-bottom:9px}
+.tap-prose ul,.tap-prose ol{margin:0 0 11px 20px}
+.tap-prose li{margin-bottom:5px}
+.tap-prose code{background:var(--tp3);border-radius:5px;padding:1px 5px;font-size:12.4px}
+.tap-prose strong{color:var(--ti)}
+.tap-foot{border-top:1px solid var(--tl);background:var(--tp2);padding:24px 34px 28px}
+.tap-foot-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.tap-brand{font-family:Georgia,serif;font-size:15.5px;font-weight:600;color:var(--ti)}
+.tap-mini{font-size:12.2px;color:var(--tm);margin-top:5px;max-width:48ch;line-height:1.65}
+.tap-legal{margin-top:17px;padding-top:15px;border-top:1px dashed var(--tl2);font-size:11.7px;color:var(--tf);line-height:1.8}
+.tap-legal b{color:var(--tm);font-weight:600}
+.tap-legal a{color:#7c3aed;text-decoration:none;border-bottom:1px solid var(--tl2);cursor:pointer}
+body[data-theme="dark"] .tap-legal a{color:#c4b5fd}
+@media (max-width:760px){.tap-foot{padding:20px 18px 24px}.tap-card{padding:18px 16px 16px}.tap-btn{flex:1 1 auto}}
+@media print{.tap-btns,.tap-foot .tap-btns{display:none!important}.tap-acc-b{grid-template-rows:1fr!important}.tap-foot{background:#fff!important}}
+</style>
+<script>
+(function(){
+'use strict';
+
+/* ── ЗАПОЛНИТЕ СВОИМИ ДАННЫМИ ── */
+var SELLER={
+  name:'Фамилия Имя Отчество',
+  inn:'000000000000',
+  status:'самозанятый (НПД)',
+  email:'ваша-почта@example.ru',
+  telegram:'@ваш_ник'
+};
+
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+function taKeys(){try{return Object.keys(localStorage).filter(function(k){return k.indexOf('ta_')===0;});}catch(e){return [];}}
+function note(msg){
+  var t=document.getElementById('toast');
+  if(t){t.textContent=msg;t.classList.add('on');clearTimeout(t._tap);t._tap=setTimeout(function(){t.classList.remove('on');},2800);}
+  else alert(msg);
+}
+
+function audit(){
+  var ext=[],nodes=document.querySelectorAll('script[src],link[rel="stylesheet"],iframe,img[src^="http"]');
+  for(var i=0;i<nodes.length;i++){
+    var u=nodes[i].src||nodes[i].href||'';
+    if(u&&u.indexOf(location.origin)!==0&&u.indexOf('data:')!==0)ext.push(u.replace(/^https?:\/\//,'').split('/')[0]);
+  }
+  var uniq=ext.filter(function(v,i,a){return a.indexOf(v)===i;});
+  var ck='';try{ck=document.cookie||'';}catch(e){}
+  var n=taKeys().length;
+  return [
+    {ok:uniq.length===0,txt:uniq.length===0
+      ?'Внешних запросов: 0 — страница не обращается к сторонним сайтам'
+      :'Внимание: найдены внешние ресурсы — '+uniq.join(', ')},
+    {ok:!ck,txt:ck?'Cookies обнаружены: '+ck.split(';').length+' шт.':'Cookies не установлены'},
+    {ok:true,txt:'Записей в вашем браузере: '+n+' (ключи '+ (n?taKeys().join(', '):'отсутствуют') +')'},
+    {ok:true,txt:'Полей для ФИО, e-mail и телефона на странице: '+document.querySelectorAll('input[type=email],input[type=tel],input[name*=name i]').length}
+  ];
+}
+function paintAudit(){
+  var box=document.getElementById('tapAudit');if(!box)return;
+  box.innerHTML='<div class="tap-audit-t">Проверка в реальном времени</div>'+audit().map(function(r){
+    return '<div class="tap-audit-row"><em>'+(r.ok?'✅':'⚠️')+'</em><span>'+esc(r.txt)+'</span></div>';
+  }).join('');
+}
+
+function exportData(){
+  var dump={exported:new Date().toISOString(),
+    note:'Всё, что этот сайт хранил в вашем браузере. Копии на сервере не существует.',storage:{}};
+  taKeys().forEach(function(k){var v=localStorage.getItem(k);
+    try{dump.storage[k]=JSON.parse(v);}catch(e){dump.storage[k]=v;}});
+  var b=new Blob([JSON.stringify(dump,null,2)],{type:'application/json;charset=utf-8'});
+  var u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='Мои_данные_ТА_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  note('Файл сохранён — это всё, что хранил сайт');
+}
+function eraseAll(){
+  if(!confirm('Стереть всё с этого устройства?\n\nБудут удалены: ответы на вопросы, сценарный профиль, настройки отчёта, текст контракта, код доступа и офлайн-копия сайта.\n\nВосстановить их будет нельзя — копии на сервере не существует.'))return;
+  try{taKeys().forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  try{sessionStorage.clear();}catch(e){}
+  var done=function(){location.reload();};
+  var jobs=[];
+  try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
+  try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));}catch(e){}
+  if(jobs.length)Promise.all(jobs).then(done).catch(done);else done();
+}
+
+var CARD='<div class="tap-wrap"><div class="tap-card" id="tapCard">'+
+'<div class="tap-head"><div class="tap-ic">🔒</div><div>'+
+'<div class="tap-t">Ваши ответы не покидают это устройство</div>'+
+'<div class="tap-s">Мы не собираем персональные данные — их просто некуда отправить</div></div></div>'+
+'<p class="tap-lead">В транзактном анализе есть принцип <strong>открытой коммуникации</strong>: никаких тайных диагнозов и скрытых договорённостей. Мы применили его к данным. Ниже — не обещание, а описание того, как устроен сайт, и живая проверка, которую вы можете повторить сами.</p>'+
+'<div class="tap-grid">'+
+'<div class="tap-item"><i>📍</i><div><b>Ответы живут в браузере</b><span>Ответы, настройки вида и текст контракта записываются в localStorage вашего устройства. Ни один ответ не отправляется в сеть.</span></div></div>'+
+'<div class="tap-item"><i>🚫</i><div><b>Ни счётчиков, ни пикселей</b><span>Нет Яндекс Метрики, Google Analytics и рекламных трекеров. Проверка ниже показывает, обращается ли страница к сторонним сайтам.</span></div></div>'+
+'<div class="tap-item"><i>🙤</i><div><b>Без имени и контактов</b><span>Мы не спрашиваем ФИО, e-mail, телефон, дату рождения и город. Полей для них на странице нет.</span></div></div>'+
+'<div class="tap-item"><i>💳</i><div><b>Карта — только на стороне ЮKassa</b><span>Реквизиты вводятся на защищённой странице платёжного оператора. Сайт их не видит, не получает и не хранит.</span></div></div>'+
+'<div class="tap-item"><i>🔑</i><div><b>Код доступа проверяется локально</b><span>В исходнике лежит не код, а его необратимый отпечаток SHA-256. Сверка идёт в вашем браузере.</span></div></div>'+
+'<div class="tap-item"><i>🧹</i><div><b>Удаление в одно нажатие</b><span>Кнопка ниже стирает ответы, профиль, настройки, код доступа и офлайн-копию сайта. Восстановить их будет нельзя — даже нам.</span></div></div>'+
+'</div>'+
+'<div class="tap-audit" id="tapAudit"></div>'+
+'<div class="tap-btns">'+
+'<button class="tap-btn" id="tapRecheck">🔄 Проверить ещё раз</button>'+
+'<button class="tap-btn" id="tapExport">⬇︎ Скачать мои данные (JSON)</button>'+
+'<button class="tap-btn" id="tapErase">🧹 Стереть всё с этого устройства</button>'+
+'</div>'+
+'<div class="tap-note"><b>Честная оговорка.</b> Сам сайт данных не собирает, но два участника процесса их всё же видят: хостинг GitHub Pages ведёт обычные технические логи соединений (IP-адрес, время), а ЮKassa как самостоятельный оператор обрабатывает платёжные данные по своим правилам. Если вы напишете нам за кодом доступа, мы увидим ваш контакт в почте или мессенджере и используем его только чтобы выдать код и ответить на вопрос.</div>'+
+'</div>';
+
+var POLICY='<div class="tap-acc"><button class="tap-acc-h" id="tapPolH"><span>📄 Политика обработки данных — подробно</span><span class="ch">▼</span></button>'+
+'<div class="tap-acc-b" id="tapPolB"><div class="tap-acc-i"><div class="tap-prose">'+
+'<h5>Что именно хранится и где</h5><p>Всё перечисленное находится в <strong>localStorage</strong> вашего браузера и доступно только этой странице:</p>'+
+'<ul><li><code>ta_script_profile_…</code> — ответы на вопросы, номер текущего блока, настройки отображения отчёта, текст вашего контракта, срок действия доступа;</li>'+
+'<li><code>ta_access_v1</code> — код доступа, если он был активирован;</li>'+
+'<li><code>ta_pending_pay</code> — временный номер платежа в sessionStorage, исчезает при закрытии вкладки;</li>'+
+'<li>офлайн-копия страницы в кэше Service Worker — чтобы опросник работал без интернета.</li></ul>'+
+'<h5>Чего мы не делаем</h5><p>Не создаём профиль пользователя, не связываем ответы с личностью, не передаём их третьим лицам, не используем для обучения моделей, не показываем рекламу, не строим поведенческие сегменты. Технически это невозможно: у сайта нет базы данных и нет сервера, который принимал бы ответы.</p>'+
+'<h5>Кто видит технические данные</h5><ul>'+
+'<li><strong>GitHub Pages</strong> — хостинг. Как любой веб-сервер, фиксирует IP-адрес и время запроса в служебных логах. Мы к этим логам доступа не имеем и их не запрашиваем.</li>'+
+'<li><strong>ЮKassa (ООО НКО «ЮМани»)</strong> — платёжный оператор и самостоятельный оператор персональных данных. Обрабатывает платёж по своей политике. Нам приходит только факт оплаты; ни номер карты, ни ФИО плательщика сайт не получает.</li></ul>'+
+'<h5>Правовая рамка</h5><p>Сайт не осуществляет сбор, запись, систематизацию, хранение и извлечение персональных данных посетителей на своей стороне, поэтому не выступает оператором персональных данных в смысле Федерального закона № 152-ФЗ в части прохождения опросника. Обработка платёжных данных осуществляется платёжным оператором на основании его договора с плательщиком.</p>'+
+'<p>Если вы обращаетесь к нам за кодом доступа, вы сами передаёте контакт. Он используется исключительно для исполнения договора — выдачи доступа и ответа на обращение — и не применяется для рассылок.</p>'+
+'<h5>Ваши возможности</h5><ul>'+
+'<li><strong>Посмотреть</strong> — «Скачать мои данные»: файл со всем, что хранит сайт.</li>'+
+'<li><strong>Удалить</strong> — «Стереть всё». Данные удаляются безвозвратно, копии на сервере не существует.</li>'+
+'<li><strong>Отозвать</strong> — очистите данные сайта в настройках браузера. Эффект тот же.</li></ul>'+
+'<h5>Возраст и назначение</h5><p>Материал рассчитан на совершеннолетних. Это инструмент самопознания и рефлексии, а не медицинская услуга, не психотерапия и не клиническая диагностика. Результат не является диагнозом и не заменяет консультацию специалиста.</p>'+
+'<div class="tap-note"><b>Если вы на общем компьютере</b> — после прохождения нажмите «Стереть всё с этого устройства». Иначе следующий пользователь этого браузера увидит ваш профиль.</div>'+
+'</div></div></div></div>';
+
+var TERMS='<div class="tap-acc"><button class="tap-acc-h" id="tapTerH"><span>⚖️ Условия, оплата и возвраты</span><span class="ch">▼</span></button>'+
+'<div class="tap-acc-b" id="tapTerB"><div class="tap-acc-i"><div class="tap-prose">'+
+'<h5>Что вы покупаете</h5><p>Доступ к развёрнутой интерпретации результатов опросника: разбор двенадцати инъюнкций, персональные разрешения, конструктор контракта на изменение, печать и выгрузка отчёта. Это информационно-просветительская услуга в цифровой форме, а не медицинская помощь и не психотерапия.</p>'+
+'<h5>Как проходит оплата</h5><ol>'+
+'<li>Вы нажимаете на тариф — открывается защищённая платёжная страница ЮKassa.</li>'+
+'<li>После оплаты вы получаете код доступа: он приходит в адрес возврата или на контакт, который вы указали при обращении.</li>'+
+'<li>Код вводится в поле «Промокод или код доступа» и активирует доступ на этом устройстве.</li></ol>'+
+'<h5>Чек</h5><p>Продавец применяет специальный налоговый режим «Налог на профессиональный доход». Чек формируется в приложении «Мой налог» и направляется покупателю. Если чек не пришёл — напишите нам, пришлём повторно.</p>'+
+'<h5>Возвраты</h5><p>Если доступ не активировался или услуга не оказана — напишите нам в течение 14 дней, и мы вернём полную сумму тем же способом, которым была оплата. Если код уже активирован и отчёт открыт, услуга считается оказанной; при технических проблемах разберёмся индивидуально.</p>'+
+'<h5>Ограничения</h5><ul>'+
+'<li>Код доступа действует на том устройстве и в том браузере, где активирован. При очистке данных браузера доступ активируется повторно тем же кодом.</li>'+
+'<li>Передавать код третьим лицам не следует: он не привязан к личности и сработает у любого, кто его введёт.</li>'+
+'<li>Результаты опросника не могут служить основанием для медицинских, кадровых или юридических решений.</li></ul>'+
+'<div class="tap-note"><b>Реквизиты продавца</b> указаны ниже. По вопросам оплаты, доступа и возвратов пишите на контакт оттуда — отвечаем в течение одного рабочего дня.</div>'+
+'</div></div></div></div></div>';
+
+function footer(){
+  var c=[];if(SELLER.email)c.push(SELLER.email);if(SELLER.telegram)c.push(SELLER.telegram);
+  return '<footer class="tap-wrap tap-foot"><div class="tap-foot-row"><div>'+
+  '<div class="tap-brand">🎭 Сценарный профиль</div>'+
+  '<div class="tap-mini">Опросник по транзактному анализу Эрика Берна, Р. и М. Гулдингов, Т. Калера. Инструмент самопознания, не медицинская услуга. 18+</div></div>'+
+  '<div class="tap-btns">'+
+  '<button class="tap-btn" id="tapFootPol">🔒 Данные</button>'+
+  '<button class="tap-btn" id="tapFootTer">⚖️ Условия и возвраты</button>'+
+  '<button class="tap-btn" id="tapFootExp">⬇︎ Мои данные</button>'+
+  '<button class="tap-btn" id="tapFootEra">🧹 Стереть всё</button></div></div>'+
+  '<div class="tap-legal"><b>Продавец:</b> '+esc(SELLER.name)+' · <b>Статус:</b> '+esc(SELLER.status)+' · <b>ИНН:</b> '+esc(SELLER.inn)+'<br>'+
+  '<b>Связь:</b> '+esc(c.join(' · ')||'—')+' · <b>Приём платежей:</b> ЮKassa, ООО НКО «ЮМани»<br>'+
+  '<b>Данные:</b> ответы хранятся только в вашем браузере, cookies и аналитика не используются. <a id="tapFootPol2">Подробнее</a><br>'+
+  '© '+new Date().getFullYear()+' · Интерпретации основаны на классических 12 инъюнкциях Гулдингов и шести сценарных процессах Берна.</div></footer>';
+}
+
+function openAcc(h,b){
+  var home=document.getElementById('v-home');
+  if(home&&!home.classList.contains('on')){
+    var st=document.getElementById('stHome');if(st)st.click();
+  }
+  var H=document.getElementById(h),B=document.getElementById(b);
+  if(H&&B&&!H.classList.contains('on')){H.classList.add('on');B.classList.add('on');}
+  setTimeout(function(){if(H)H.scrollIntoView({behavior:'smooth',block:'center'});},150);
+}
+
+function init(){
+  if(document.getElementById('tapCard'))return;
+  var host=document.querySelector('#v-home .pad')||document.getElementById('v-home');
+  if(!host)return;
+  var box=document.createElement('div');
+  box.innerHTML=CARD+POLICY+TERMS;
+  host.appendChild(box);
+  var shell=document.querySelector('.shell')||document.querySelector('main')||document.body;
+  var f=document.createElement('div');f.innerHTML=footer();shell.appendChild(f);
+
+  [['tapPolH','tapPolB'],['tapTerH','tapTerB']].forEach(function(p){
+    var H=document.getElementById(p[0]),B=document.getElementById(p[1]);
+    if(H&&B)H.addEventListener('click',function(){H.classList.toggle('on');B.classList.toggle('on');});
+  });
+  var on=function(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',function(ev){ev.preventDefault();fn();});};
+  on('tapRecheck',function(){paintAudit();note('Проверка обновлена');});
+  on('tapExport',exportData);on('tapFootExp',exportData);
+  on('tapErase',eraseAll);on('tapFootEra',eraseAll);
+  on('tapFootPol',function(){openAcc('tapPolH','tapPolB');});
+  on('tapFootPol2',function(){openAcc('tapPolH','tapPolB');});
+  on('tapFootTer',function(){openAcc('tapTerH','tapTerB');});
+  paintAudit();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 </html>
