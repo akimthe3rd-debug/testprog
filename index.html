@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Сценарный профиль · Транзактный анализ</title>
-<meta name="description" content="Диагностика жизненного сценария по Эрику Берну: шесть сценарных процессов, драйверы Калера, 12 инъюнкций Гулдингов. 92 вопроса, работает офлайн.">
+<meta name="description" content="Диагностика жизненного сценария по Эрику Берну: шесть сценарных процессов, драйверы Калера, 12 инъюнкций Гулдингов. 92 вопроса, работает офлайн, данные не покидают устройство.">
 <meta name="theme-color" content="#2b1b58">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c3aed'/><text x='50' y='72' font-size='58' text-anchor='middle'>🎭</text></svg>">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --indigo:#4f46e5;--indigo-2:#6366f1;--indigo-deep:#312e81;
@@ -22,7 +22,6 @@
   --ink:#1a1730;--ink-2:#3d3660;--muted:#6b6591;--faint:#948fb5;
   --paper:#fff;--paper-2:#faf8ff;--paper-3:#f4f1fd;
   --line:#e6e1f5;--line-2:#d6cff0;
-  --ok:#059669;--warn:#d97706;--bad:#dc2626;--info:#0891b2;
   --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 42%,#ec4899 100%);
   --stage-on:#7c3aed;
   --quote-bg:#fdf2f8;--sel-a:#fdf2f8;--sel-b:#faf5ff;
@@ -73,8 +72,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica N
   radial-gradient(100% 80% at 92% 8%,#a3286f 0%,transparent 52%),
   radial-gradient(120% 100% at 50% 110%,#17123a 0%,transparent 60%),
   linear-gradient(160deg,#3b2483 0%,#4a2472 45%,#5c1f56 100%)}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.42;z-index:-2;pointer-events:none;mix-blend-mode:screen;
-  transform:translateY(calc(var(--sy)*-.04px))}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.42;z-index:-2;pointer-events:none;
+  mix-blend-mode:screen;translate:0 calc(var(--sy)*-.04px)}
 .b1{width:52vw;height:52vw;left:-14vw;top:-12vw;background:radial-gradient(circle,#6d5cff,transparent 68%);animation:drift1 26s ease-in-out infinite}
 .b2{width:44vw;height:44vw;right:-12vw;top:14vh;background:radial-gradient(circle,#ff5fa8,transparent 68%);animation:drift2 32s ease-in-out infinite}
 .b3{width:40vw;height:40vw;left:24vw;bottom:-16vw;background:radial-gradient(circle,#12b6d8,transparent 70%);opacity:.3;animation:drift3 38s ease-in-out infinite}
@@ -138,6 +137,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica N
 .prose h5{font-size:13.6px;font-weight:700;color:var(--violet-deep);margin:15px 0 6px}
 .prose p{margin-bottom:10px}.prose ul,.prose ol{margin:0 0 12px 20px}.prose li{margin-bottom:6px}
 .prose strong{color:var(--ink);font-weight:600}.prose em{color:var(--magenta-deep);font-style:italic}
+.prose code{background:var(--paper-3);border-radius:5px;padding:1px 5px;font-size:12.6px}
 .quote{border-left:3px solid var(--magenta);background:var(--quote-bg);padding:11px 15px;border-radius:0 10px 10px 0;
   margin:12px 0;font-size:13.8px;color:var(--ink-2);font-style:italic}
 .note{background:var(--note-bg);border:1px solid var(--note-bd);border-radius:11px;padding:12px 15px;font-size:13.4px;color:var(--note-fg);margin:14px 0}
@@ -346,7 +346,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;background:rgba(15,10,35,.76);backdrop-filter:blur(5px);display:none;place-items:center;z-index:300;padding:20px}
 .modal.on{display:grid}
-.mbox{background:var(--paper);border-radius:20px;padding:28px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.mbox{background:var(--paper);border-radius:20px;padding:28px;max-width:470px;width:100%;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
 .mbox h3{font-family:Georgia,serif;font-size:1.5rem;margin-bottom:8px;color:var(--ink)}
 .mbox p{font-size:13.6px;color:var(--muted);margin-bottom:16px}
 .pay-grid{display:grid;gap:10px;margin:14px 0}
@@ -362,6 +362,35 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .launch{border:1px solid var(--line);border-radius:16px;background:var(--paper-2);padding:22px}
 .launch h3{font-family:Georgia,serif;font-size:1.4rem;margin-bottom:6px;color:var(--ink);display:flex;gap:9px;align-items:center}
 .launch .lead{color:var(--muted);font-size:13.8px;margin-bottom:14px}
+.privacy{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:22px 22px 20px;margin-top:16px;position:relative;overflow:hidden}
+.privacy::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--emerald),var(--teal))}
+.priv-head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
+.priv-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--chip-bg);border:1px solid var(--chip-bd)}
+.priv-t{font-family:Georgia,serif;font-size:1.28rem;font-weight:600;color:var(--ink);line-height:1.2}
+.priv-s{font-size:12.2px;color:var(--emerald-deep);font-weight:600;margin-top:2px}
+.priv-lead{font-size:13.8px;color:var(--ink-2);margin-bottom:15px;max-width:72ch}
+.priv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:9px;margin-bottom:15px}
+.priv-item{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:.25s}
+.priv-item:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
+.priv-item i{font-style:normal;font-size:16px;line-height:1.25;flex:none}
+.priv-item b{display:block;font-size:13.2px;color:var(--ink);margin-bottom:3px}
+.priv-item span{font-size:12.3px;color:var(--muted);line-height:1.55}
+.audit{background:var(--paper-3);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:14px}
+.audit-t{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.audit-row{display:flex;gap:8px;align-items:flex-start;font-size:12.6px;color:var(--ink-2);margin-bottom:5px;line-height:1.5}
+.audit-row:last-child{margin-bottom:0}
+.audit-row em{font-style:normal;flex:none}
+.footer{border-top:1px solid var(--line);background:var(--paper-2);padding:24px 34px 28px}
+.foot-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.foot-brand{font-family:Georgia,serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.foot-mini{font-size:12.2px;color:var(--muted);margin-top:5px;max-width:48ch;line-height:1.65}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px}
+.foot-btn{font-family:inherit;font-size:12.4px;font-weight:600;color:var(--ink-2);cursor:pointer;background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:8px 13px;transition:.2s}
+.foot-btn:hover{background:var(--paper-3);border-color:var(--violet);color:var(--stage-on)}
+.foot-legal{margin-top:17px;padding-top:15px;border-top:1px dashed var(--line-2);font-size:11.7px;color:var(--faint);line-height:1.8}
+.foot-legal b{color:var(--muted);font-weight:600}
+.foot-legal a{color:var(--stage-on);text-decoration:none;border-bottom:1px solid var(--line-2);cursor:pointer}
+.foot-legal a:hover{border-bottom-color:var(--stage-on)}
 .printhead{display:none}
 @media (max-width:760px){
   body{padding:12px 8px 44px}
@@ -380,6 +409,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .diagram{max-width:100%}
   input[type=range]{width:92px}
   .bm-d{display:none}
+  .footer{padding:20px 18px 24px}
+  .privacy{padding:18px 16px 16px}
+  .foot-links{width:100%}
+  .foot-btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -387,7 +420,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 }
 @media print{
   body{background:#fff;padding:0;color:#000;font-size:10.5pt}
-  .bg,.blob,.grain,.stagebar,.toolbar,.qtop,.btn,.export,.masthead,.toast,.modal,.copy,.myth-strip{display:none!important}
+  .bg,.blob,.grain,.stagebar,.toolbar,.qtop,.btn,.export,.masthead,.toast,.modal,.copy,.myth-strip,.foot-links,.priv-grid,.audit{display:none!important}
   .shell{box-shadow:none;border:0;max-width:100%;background:#fff;border-radius:0}
   .pad{padding:0}
   .view{display:none!important}.view.on{display:block!important}
@@ -400,51 +433,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .hero,.hero *{color:#1a1730!important}
   .badge{background:#ede9fe!important;border-color:#ddd6fe!important}
   .fill,.row-ic,.pill,.cn,.myth-emb,.hero-emb{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .prompt{max-height:none;background:#f6f4ff!important;color:#222!important;border:1px solid #ddd}
-  .cout{background:#f6f4ff!important;color:#222!important}
+  .prompt,.cout{background:#f6f4ff!important;color:#222!important;border:1px solid #ddd;max-height:none}
+  .acc-body{grid-template-rows:1fr!important}
+  .footer{background:#fff!important}
   @page{margin:14mm}
 }
-/* ── Приватность и подвал ── */
-.privacy{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);
-  padding:22px 22px 20px;margin-top:14px;position:relative;overflow:hidden}
-.privacy::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(180deg,var(--emerald),var(--teal))}
-.priv-head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
-.priv-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px;
-  background:var(--chip-bg);border:1px solid var(--chip-bd)}
-.priv-t{font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:600;color:var(--ink);line-height:1.2}
-.priv-s{font-size:12.2px;color:var(--emerald-deep);font-weight:600;margin-top:2px}
-.priv-lead{font-size:13.8px;color:var(--ink-2);margin-bottom:15px;max-width:72ch}
-.priv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:9px;margin-bottom:15px}
-.priv-item{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);
-  border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:.25s}
-.priv-item:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
-.priv-item i{font-style:normal;font-size:16px;line-height:1.25;flex:none}
-.priv-item b{display:block;font-size:13.2px;color:var(--ink);margin-bottom:3px}
-.priv-item span{font-size:12.3px;color:var(--muted);line-height:1.55}
-.priv-note{background:var(--note-bg);border:1px solid var(--note-bd);color:var(--note-fg);
-  border-radius:11px;padding:11px 14px;font-size:12.6px;line-height:1.6;margin-top:13px}
-.priv-note b{color:var(--note-b)}
-.footer{border-top:1px solid var(--line);background:var(--paper-2);padding:24px 34px 28px}
-.foot-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
-.foot-brand{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;font-weight:600;color:var(--ink)}
-.foot-mini{font-size:12.2px;color:var(--muted);margin-top:5px;max-width:48ch;line-height:1.65}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px}
-.foot-btn{font-family:inherit;font-size:12.4px;font-weight:600;color:var(--ink-2);cursor:pointer;
-  background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:8px 13px;transition:.2s}
-.foot-btn:hover{background:var(--paper-3);border-color:var(--violet);color:var(--stage-on)}
-.foot-legal{margin-top:17px;padding-top:15px;border-top:1px dashed var(--line-2);
-  font-size:11.7px;color:var(--faint);line-height:1.8}
-.foot-legal b{color:var(--muted);font-weight:600}
-.foot-legal a{color:var(--stage-on);text-decoration:none;border-bottom:1px solid var(--line-2)}
-.foot-legal a:hover{border-bottom-color:var(--stage-on)}
-@media (max-width:760px){
-  .footer{padding:20px 18px 24px}
-  .privacy{padding:18px 16px 16px}
-  .foot-links{width:100%}
-  .foot-btn{flex:1 1 auto}
-}
-@media print{.privacy .btnrow,.foot-links{display:none!important}.footer{background:#fff!important}}
 </style>
 </head>
 <body data-theme="light" data-accent="indigo" data-density="normal" data-grid="on" data-anim="on">
@@ -469,6 +462,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <button class="acc-head" id="theoryHead"><span>📖 Теория: от эго-состояний до сценарных мифов</span><span class="chev">▼</span></button>
       <div class="acc-body" id="theoryBody"><div class="acc-inner" id="theoryInner"></div></div>
     </div>
+
     <div class="startcard">
       <div class="metarow">
         <div class="meta">📝 92 вопроса</div><div class="meta">🧩 6 блоков</div>
@@ -481,90 +475,91 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <button class="btn ghost full" id="btnResume" style="display:none">Продолжить прерванный тест</button>
         <button class="btn ghost full" id="btnHaveCode">🔑 У меня есть код доступа</button>
       </div>
-        <p class="hintline">Отвечайте первым импульсом. Здесь нет правильных ответов — есть только ваш рисунок жизни.</p>
-      </div>
+      <p class="hintline">Отвечайте первым импульсом. Здесь нет правильных ответов — есть только ваш рисунок жизни.</p>
+    </div>
 
-      <div class="privacy" id="privacyCard">
-        <div class="priv-head">
-          <div class="priv-ic">🔒</div>
-          <div>
-            <div class="priv-t">Ваши ответы не покидают это устройство</div>
-            <div class="priv-s">Мы не собираем персональные данные — их просто некуда отправить</div>
-          </div>
+    <div class="privacy" id="privacyCard">
+      <div class="priv-head">
+        <div class="priv-ic">🔒</div>
+        <div>
+          <div class="priv-t">Ваши ответы не покидают это устройство</div>
+          <div class="priv-s">Мы не собираем персональные данные — их просто некуда отправить</div>
         </div>
-        <p class="priv-lead">В транзактном анализе есть принцип <strong>открытой коммуникации</strong>: никаких тайных диагнозов и скрытых договорённостей. Мы применили его к данным. Ниже — не обещание, а описание того, как устроен сайт: это можно проверить в инструментах браузера.</p>
-        <div class="priv-grid">
-          <div class="priv-item"><i>📍</i><div><b>Ответы живут в браузере</b><span>92 ответа, настройки вида и текст контракта записываются в localStorage вашего устройства. Ни один ответ не отправляется в сеть.</span></div></div>
-          <div class="priv-item"><i>🚫</i><div><b>Ни cookies, ни счётчиков</b><span>Нет Яндекс Метрики, Google Analytics, пикселей соцсетей и рекламных трекеров. Шрифты системные, иконки внутри страницы — внешних запросов нет.</span></div></div>
-          <div class="priv-item"><i>🙤</i><div><b>Без имени и контактов</b><span>Мы не спрашиваем ФИО, e-mail, телефон, дату рождения и город. Полей для них в коде не существует.</span></div></div>
-          <div class="priv-item"><i>💳</i><div><b>Карта — только на стороне ЮKassa</b><span>Реквизиты вводятся на защищённой странице платёжного оператора. Сайт их не видит, не получает и не хранит.</span></div></div>
-          <div class="priv-item"><i>🔑</i><div><b>Код доступа проверяется локально</b><span>В исходнике лежит не код, а его необратимый отпечаток SHA-256. Сверка происходит в вашем браузере, без обращения к серверу.</span></div></div>
-          <div class="priv-item"><i>🧹</i><div><b>Удаление в одно нажатие</b><span>Кнопка ниже стирает ответы, профиль, настройки, код доступа и офлайн-копию сайта. Восстановить их будет нельзя — даже нам.</span></div></div>
-        </div>
-        <div class="btnrow">
-          <button class="btn ghost small" id="btnExportData">⬇︎ Скачать мои данные (JSON)</button>
-          <button class="btn ghost small" id="btnEraseData">🧹 Стереть всё с этого устройства</button>
-        </div>
-        <div class="priv-note"><b>Честная оговорка.</b> Сам сайт данных не собирает, но два участника процесса их всё же видят: хостинг GitHub Pages ведёт обычные технические логи соединений (IP-адрес, время), а ЮKassa как самостоятельный оператор обрабатывает платёжные данные по своим правилам. Если вы напишете нам за кодом доступа, мы увидим ваш контакт в почте или мессенджере и используем его только чтобы выдать код и ответить на вопрос.</div>
       </div>
+      <p class="priv-lead">В транзактном анализе есть принцип <strong>открытой коммуникации</strong>: никаких тайных диагнозов и скрытых договорённостей. Мы применили его к данным. Ниже — не обещание, а описание того, как устроен сайт, и живая проверка, которую вы можете повторить сами.</p>
+      <div class="priv-grid">
+        <div class="priv-item"><i>📍</i><div><b>Ответы живут в браузере</b><span>92 ответа, настройки вида и текст контракта записываются в localStorage вашего устройства. Ни один ответ не отправляется в сеть.</span></div></div>
+        <div class="priv-item"><i>🚫</i><div><b>Ни счётчиков, ни пикселей</b><span>Нет Яндекс Метрики, Google Analytics и рекламных трекеров. Шрифты системные, иконки внутри страницы — внешних запросов нет.</span></div></div>
+        <div class="priv-item"><i>🙤</i><div><b>Без имени и контактов</b><span>Мы не спрашиваем ФИО, e-mail, телефон, дату рождения и город. Полей для них на странице не существует.</span></div></div>
+        <div class="priv-item"><i>💳</i><div><b>Карта — только на стороне ЮKassa</b><span>Реквизиты вводятся на защищённой странице платёжного оператора. Сайт их не видит, не получает и не хранит.</span></div></div>
+        <div class="priv-item"><i>🔑</i><div><b>Код доступа проверяется локально</b><span>В исходнике лежит не код, а его необратимый отпечаток SHA-256. Сверка происходит в вашем браузере, без обращения к серверу.</span></div></div>
+        <div class="priv-item"><i>🧹</i><div><b>Удаление в одно нажатие</b><span>Кнопка ниже стирает ответы, профиль, настройки, код доступа и офлайн-копию сайта. Восстановить их будет нельзя — даже нам.</span></div></div>
+      </div>
+      <div class="audit" id="auditBox"></div>
+      <div class="btnrow">
+        <button class="btn ghost small" id="btnRecheck">🔄 Проверить ещё раз</button>
+        <button class="btn ghost small" id="btnExportData">⬇︎ Скачать мои данные (JSON)</button>
+        <button class="btn ghost small" id="btnEraseData">🧹 Стереть всё с этого устройства</button>
+      </div>
+      <div class="note"><b>Честная оговорка.</b> Сам сайт данных не собирает, но два участника процесса их всё же видят: хостинг GitHub Pages ведёт обычные технические логи соединений (IP-адрес, время), а ЮKassa как самостоятельный оператор обрабатывает платёжные данные по своим правилам. Если вы напишете нам за кодом доступа, мы увидим ваш контакт в почте или мессенджере и используем его только чтобы выдать код и ответить на вопрос.</div>
+    </div>
 
-      <div class="acc" style="margin-top:14px">
-        <button class="acc-head" id="privacyHead"><span>📄 Политика обработки данных — подробно</span><span class="chev">▼</span></button>
-        <div class="acc-body" id="privacyBody"><div class="acc-inner"><div class="prose">
-          <h5>Что именно хранится и где</h5>
-          <p>Всё перечисленное ниже находится в <strong>localStorage</strong> вашего браузера и доступно только этой странице:</p>
-          <ul>
-            <li><code>ta_script_profile_v6</code> — ответы на вопросы, номер текущего блока, настройки отображения отчёта, текст вашего контракта, срок действия доступа;</li>
-            <li><code>ta_access_v1</code> — код доступа, если он был активирован;</li>
-            <li><code>ta_pending_pay</code> — временный номер платежа в sessionStorage, исчезает при закрытии вкладки;</li>
-            <li>офлайн-копия страницы в кэше Service Worker — чтобы опросник работал без интернета.</li>
-          </ul>
-          <h5>Чего мы не делаем</h5>
-          <p>Не создаём профиль пользователя, не связываем ответы с личностью, не передаём их третьим лицам, не используем для обучения моделей, не показываем рекламу, не строим поведенческие сегменты. Технически это невозможно: у сайта нет базы данных и нет сервера, который принимал бы ответы.</p>
-          <h5>Кто видит технические данные</h5>
-          <ul>
-            <li><strong>GitHub Pages</strong> — хостинг. Как любой веб-сервер, фиксирует IP-адрес и время запроса в служебных логах. Мы к этим логам доступа не имеем и их не запрашиваем.</li>
-            <li><strong>ЮKassa (ООО НКО «ЮМани»)</strong> — платёжный оператор и самостоятельный оператор персональных данных. Обрабатывает платёж по своей политике. Нам приходит только факт оплаты; ни номер карты, ни ФИО плательщика сайт не получает.</li>
-          </ul>
-          <h5>Правовая рамка</h5>
-          <p>Сайт не осуществляет сбор, запись, систематизацию, хранение и извлечение персональных данных посетителей на своей стороне, поэтому не выступает оператором персональных данных в смысле Федерального закона № 152-ФЗ в части прохождения опросника. Обработка платёжных данных осуществляется платёжным оператором на основании его договора с плательщиком.</p>
-          <p>Если вы обращаетесь к нам за кодом доступа, вы сами передаёте контакт. Он используется исключительно для исполнения договора — выдачи доступа и ответа на обращение — и не применяется для рассылок.</p>
-          <h5>Ваши возможности</h5>
-          <ul>
-            <li><strong>Посмотреть</strong> — нажмите «Скачать мои данные»: получите файл со всем, что хранит сайт.</li>
-            <li><strong>Удалить</strong> — нажмите «Стереть всё». Данные удаляются безвозвратно, копии на сервере не существует.</li>
-            <li><strong>Отозвать</strong> — просто очистите данные сайта в настройках браузера. Эффект тот же.</li>
-          </ul>
-          <h5>Возраст и назначение</h5>
-          <p>Материал рассчитан на совершеннолетних. Это инструмент самопознания и рефлексии, а не медицинская услуга, не психотерапия и не клиническая диагностика. Результат не является диагнозом и не заменяет консультацию специалиста.</p>
-          <div class="note"><b>Если вы на общем компьютере</b> — после прохождения нажмите «Стереть всё с этого устройства». Иначе следующий пользователь этого браузера увидит ваш профиль.</div>
-        </div></div></div>
-      </div>
+    <div class="acc">
+      <button class="acc-head" id="privacyHead"><span>📄 Политика обработки данных — подробно</span><span class="chev">▼</span></button>
+      <div class="acc-body" id="privacyBody"><div class="acc-inner"><div class="prose">
+        <h5>Что именно хранится и где</h5>
+        <p>Всё перечисленное ниже находится в <strong>localStorage</strong> вашего браузера и доступно только этой странице:</p>
+        <ul>
+          <li><code>ta_script_profile_v7</code> — ответы на вопросы, номер текущего блока, настройки отображения отчёта, текст вашего контракта, срок действия доступа;</li>
+          <li><code>ta_access_v1</code> — подписанный токен доступа, если он был выдан сервером;</li>
+          <li><code>ta_pending_pay</code> — временный номер платежа в sessionStorage, исчезает при закрытии вкладки;</li>
+          <li>офлайн-копия страницы в кэше Service Worker — чтобы опросник работал без интернета.</li>
+        </ul>
+        <h5>Чего мы не делаем</h5>
+        <p>Не создаём профиль пользователя, не связываем ответы с личностью, не передаём их третьим лицам, не используем для обучения моделей, не показываем рекламу, не строим поведенческие сегменты. Технически это невозможно: у сайта нет базы данных и нет сервера, который принимал бы ответы.</p>
+        <h5>Кто видит технические данные</h5>
+        <ul>
+          <li><strong>GitHub Pages</strong> — хостинг. Как любой веб-сервер, фиксирует IP-адрес и время запроса в служебных логах. Мы к этим логам доступа не имеем и их не запрашиваем.</li>
+          <li><strong>ЮKassa (ООО НКО «ЮМани»)</strong> — платёжный оператор и самостоятельный оператор персональных данных. Обрабатывает платёж по своей политике. Нам приходит только факт оплаты; ни номер карты, ни ФИО плательщика сайт не получает.</li>
+        </ul>
+        <h5>Правовая рамка</h5>
+        <p>Сайт не осуществляет сбор, запись, систематизацию, хранение и извлечение персональных данных посетителей на своей стороне, поэтому не выступает оператором персональных данных в смысле Федерального закона № 152-ФЗ в части прохождения опросника. Обработка платёжных данных осуществляется платёжным оператором на основании его договора с плательщиком.</p>
+        <p>Если вы обращаетесь к нам за кодом доступа, вы сами передаёте контакт. Он используется исключительно для исполнения договора — выдачи доступа и ответа на обращение — и не применяется для рассылок.</p>
+        <h5>Ваши возможности</h5>
+        <ul>
+          <li><strong>Посмотреть</strong> — нажмите «Скачать мои данные»: получите файл со всем, что хранит сайт.</li>
+          <li><strong>Удалить</strong> — нажмите «Стереть всё». Данные удаляются безвозвратно, копии на сервере не существует.</li>
+          <li><strong>Отозвать</strong> — просто очистите данные сайта в настройках браузера. Эффект тот же.</li>
+        </ul>
+        <h5>Возраст и назначение</h5>
+        <p>Материал рассчитан на совершеннолетних. Это инструмент самопознания и рефлексии, а не медицинская услуга, не психотерапия и не клиническая диагностика. Результат не является диагнозом и не заменяет консультацию специалиста.</p>
+        <div class="note"><b>Если вы на общем компьютере</b> — после прохождения нажмите «Стереть всё с этого устройства». Иначе следующий пользователь этого браузера увидит ваш профиль.</div>
+      </div></div></div>
+    </div>
 
-      <div class="acc">
-        <button class="acc-head" id="termsHead"><span>⚖️ Условия, оплата и возвраты</span><span class="chev">▼</span></button>
-        <div class="acc-body" id="termsBody"><div class="acc-inner"><div class="prose">
-          <h5>Что вы покупаете</h5>
-          <p>Доступ к развёрнутой интерпретации результатов опросника: разбор двенадцати инъюнкций, персональные разрешения, конструктор контракта на изменение, печать и выгрузка отчёта. Это информационно-просветительская услуга в цифровой форме, а не медицинская помощь и не психотерапия.</p>
-          <h5>Как проходит оплата</h5>
-          <ol>
-            <li>Вы нажимаете на тариф — открывается защищённая платёжная страница ЮKassa.</li>
-            <li>После оплаты вы получаете код доступа: он приходит в адрес возврата или на контакт, который вы указали при обращении.</li>
-            <li>Код вводится в поле «Промокод или код доступа» и активирует доступ на этом устройстве на 365 дней.</li>
-          </ol>
-          <h5>Чек</h5>
-          <p>Продавец применяет специальный налоговый режим «Налог на профессиональный доход». Чек формируется в приложении «Мой налог» и направляется покупателю. Если чек не пришёл — напишите нам, пришлём повторно.</p>
-          <h5>Возвраты</h5>
-          <p>Если доступ не активировался или услуга не оказана — напишите нам в течение 14 дней, и мы вернём полную сумму тем же способом, которым была оплата. Если код уже активирован и отчёт открыт, услуга считается оказанной; при технических проблемах мы разберёмся индивидуально.</p>
-          <h5>Ограничения</h5>
-          <ul>
-            <li>Код доступа действует на том устройстве и в том браузере, где активирован. При очистке данных браузера доступ придётся активировать повторно тем же кодом.</li>
-            <li>Передавать код третьим лицам не следует: он не привязан к личности и сработает у любого, кто его введёт.</li>
-            <li>Результаты опросника не могут служить основанием для медицинских, кадровых или юридических решений.</li>
-          </ul>
-          <div class="note"><b>Реквизиты продавца</b> указаны в подвале страницы. По вопросам оплаты, доступа и возвратов пишите на контакт оттуда — отвечаем в течение одного рабочего дня.</div>
-        </div></div></div>
-      </div>
+    <div class="acc">
+      <button class="acc-head" id="termsHead"><span>⚖️ Условия, оплата и возвраты</span><span class="chev">▼</span></button>
+      <div class="acc-body" id="termsBody"><div class="acc-inner"><div class="prose">
+        <h5>Что вы покупаете</h5>
+        <p>Доступ к развёрнутой интерпретации результатов опросника: разбор двенадцати инъюнкций, персональные разрешения, конструктор контракта на изменение, печать и выгрузка отчёта. Это информационно-просветительская услуга в цифровой форме, а не медицинская помощь и не психотерапия.</p>
+        <h5>Как проходит оплата</h5>
+        <ol>
+          <li>Вы нажимаете на тариф — открывается защищённая платёжная страница ЮKassa.</li>
+          <li>После оплаты вы получаете код доступа: он приходит в адрес возврата или на контакт, который вы указали при обращении.</li>
+          <li>Код вводится в поле «Промокод или код доступа» и активирует доступ на этом устройстве на 365 дней.</li>
+        </ol>
+        <h5>Чек</h5>
+        <p>Продавец применяет специальный налоговый режим «Налог на профессиональный доход». Чек формируется в приложении «Мой налог» и направляется покупателю. Если чек не пришёл — напишите нам, пришлём повторно.</p>
+        <h5>Возвраты</h5>
+        <p>Если доступ не активировался или услуга не оказана — напишите нам в течение 14 дней, и мы вернём полную сумму тем же способом, которым была оплата. Если код уже активирован и отчёт открыт, услуга считается оказанной; при технических проблемах мы разберёмся индивидуально.</p>
+        <h5>Ограничения</h5>
+        <ul>
+          <li>Код доступа действует на том устройстве и в том браузере, где активирован. При очистке данных браузера доступ придётся активировать повторно тем же кодом.</li>
+          <li>Передавать код третьим лицам не следует: он не привязан к личности и сработает у любого, кто его введёт.</li>
+          <li>Результаты опросника не могут служить основанием для медицинских, кадровых или юридических решений.</li>
+        </ul>
+        <div class="note"><b>Реквизиты продавца</b> указаны в подвале страницы. По вопросам оплаты, доступа и возвратов пишите на контакт оттуда — отвечаем в течение одного рабочего дня.</div>
+      </div></div></div>
     </div>
   </div></section>
 
@@ -595,15 +590,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   </div></div></section>
 
   <section class="view" id="v-pay"><div class="pad">
-    <div class="mbox" style="max-width:540px;margin:0 auto">
+    <div class="mbox" style="max-width:560px;margin:0 auto">
       <h3>🔓 Открыть полный профиль</h3>
-      <p>Блоки «Течение времени» и «Что вами движет» бесплатны — вы уже прошли их. Дальше: 12 инъюнкций с развёрнутым разбором, ОК-коррал, минискрипт, персональные разрешения, контракт на изменение и PDF-отчёт.</p>
-      <div class="pay-grid">
-        <button class="pay-opt" data-plan="full"><span><b>Полный доступ</b><small>Все 92 вопроса · разбор · печать / PDF</small></span><span class="price">490 ₽</span></button>
-        <button class="pay-opt" data-plan="pro"><span><b>Про + консультация</b><small>Всё выше + 30 мин разбора с ТА-терапевтом</small></span><span class="price">2 900 ₽</span></button>
-      </div>
+      <p id="payLead"></p>
+      <div class="pay-grid" id="payPlans"></div>
       <label for="payCode" style="font-size:12px;font-weight:700;color:var(--violet-deep);display:block;margin:16px 0 6px">ПРОМОКОД ИЛИ КОД ДОСТУПА</label>
-      <input type="text" class="code-input" id="payCode" placeholder="TA2026 · WINNER-2026" maxlength="24" autocomplete="off">
+      <input type="text" class="code-input" id="payCode" placeholder="TA-XXXX-XXXX" maxlength="24" autocomplete="off">
       <div class="btnrow" style="margin-top:10px">
         <button class="btn ghost" id="btnApplyCode" style="flex:1">Применить код</button>
         <button class="btn ghost" id="btnPayDemo" style="flex:1">Демо · 3 дня</button>
@@ -612,7 +604,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <button class="btn ghost" id="btnPayBack" style="flex:1">← Назад</button>
         <button class="btn" id="btnPayNow" style="flex:1">Оплатить →</button>
       </div>
-      <p style="font-size:11.6px;color:var(--muted);margin-top:14px;text-align:center">Инструмент самопознания, не заменяет психотерапию.</p>
+      <p style="font-size:11.6px;color:var(--muted);margin-top:14px;text-align:center">Инструмент самопознания, не заменяет психотерапию. Реквизиты продавца и условия возврата — в подвале страницы.</p>
     </div>
   </div></section>
 
@@ -624,6 +616,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   </div></div></section>
 
   <section class="view" id="v-results"><div class="pad" id="resHost"></div></section>
+
   <footer class="footer">
     <div class="foot-row">
       <div>
@@ -640,27 +633,65 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <div class="foot-legal">
       <b>Продавец:</b> <span id="sgName">—</span> · <b>Статус:</b> <span id="sgStatus">—</span> · <b>ИНН:</b> <span id="sgInn">—</span><br>
       <b>Связь:</b> <span id="sgContact">—</span> · <b>Приём платежей:</b> ЮKassa, ООО НКО «ЮМани»<br>
-      <b>Данные:</b> ответы хранятся только в вашем браузере, cookies и аналитика не используются. <a href="#" id="footPrivacy2">Подробнее</a><br>
-      © <span id="sgYear">2026</span> · Все тексты интерпретаций основаны на классических 12 инъюнкциях Гулдингов и шести сценарных процессах Берна.
+      <b>Данные:</b> ответы хранятся только в вашем браузере, cookies и аналитика не используются. <a id="footPrivacy2">Подробнее</a><br>
+      © <span id="sgYear">2026</span> · Интерпретации основаны на классических 12 инъюнкциях Гулдингов и шести сценарных процессах Берна.
     </div>
   </footer>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="payModal"><div class="mbox">
   <h3>💳 Способ оплаты</h3>
-  <p id="payMsg">Демо-режим: реальное списание не производится, доступ откроется сразу.</p>
+  <p id="payMsg">Выберите способ оплаты.</p>
   <div class="pay-grid">
     <button class="pay-opt" data-method="sbp"><span><b>СБП</b><small>Система быстрых платежей</small></span></button>
-    <button class="pay-opt" data-method="card"><span><b>Карта</b><small>МИР · Visa · MasterCard</small></span></button>
-    <button class="pay-opt" data-method="crypto"><span><b>Криптовалюта</b><small>USDT · BTC · ETH</small></span></button>
+    <button class="pay-opt" data-method="card"><span><b>Банковская карта</b><small>МИР · Visa · MasterCard</small></span></button>
+    <button class="pay-opt" data-method="yoomoney"><span><b>ЮMoney</b><small>Кошелёк или привязанная карта</small></span></button>
   </div>
   <button class="btn ghost full" id="btnPayCancel" style="margin-top:12px">Отмена</button>
 </div></div>
 
 <script>
 "use strict";
-/* ═══════════ ИКОНКИ ═══════════ */
+/* ══════════════ КОНФИГУРАЦИЯ ══════════════ */
+const CFG={
+  /* ЗАПОЛНИТЕ СВОИМИ ДАННЫМИ — подвал заполнится сам */
+  SELLER:{
+    name:'Фамилия Имя Отчество',
+    inn:'000000000000',
+    status:'самозанятый (НПД)',
+    email:'ваша-почта@example.ru',
+    telegram:'@ваш_ник'
+  },
+  /* ССЫЛКИ НА ОПЛАТУ ИЗ КАБИНЕТА ЮKassa */
+  PAY_LINKS:{tripwire:'',full:'',pro:''},
+  /* ОТПЕЧАТКИ SHA-256 КОДОВ ДОСТУПА (сами коды здесь не хранятся) */
+  CODE_HASHES:[
+    '76a3f7f40b5fff79c23cb81d3c305a76e1dc5c00724e4f4eec085de4b02e1aac',
+    '4e1f3847f4507b6edec159bc3c2eb4238ef132e92208eabb96e740b1e3ea8b0a',
+    '3f732481a8f36c665c7252926cccd2b1af5b8327ff253c53520bb47cdf80f6ab',
+    'b7038523373dcac5ed2dadcf3049f6afb8563afc5bead9abcf53677c18c7cadd',
+    '34655cb885ad003ba2af4e965dbf4be96bffa06ef07dfc540459bfb5b5044405',
+    '2daee23a6a474caf628e91d05dc581a455d3211984d027087eb70801ad590d21',
+    '80f52f9653b95d2d3eb608f522206f13031da4397e431af511eecdbc5b8a37ad',
+    '2ceea56be7b1dc7d4ac39250be733f841072974b25801ddbc56fbb5e37235a71',
+    'b6e8464b4276a6a3e1fcc36ff0641df4ee27358fa23a65d023fbe7f3aa48fc66',
+    '6454d7aa4ae6c4fee729b744fcae8099889715fe8c5aaddf1ad33052652fff8a'
+  ],
+  API_BASE:'',
+  SITE_URL:'https://akimthe3rd-debug.github.io/testprog/',
+  PAYWALL:'result',
+  FREE_BLOCKS:2,
+  DEMO_DAYS:3,
+  ACCESS_DAYS:365,
+  PLANS:{
+    tripwire:{amount:'490.00',title:'Полный профиль',note:'Все 92 вопроса · разбор · печать / PDF'},
+    full:{amount:'1490.00',title:'Расширенный разбор',note:'Всё выше + разбор всех 12 инъюнкций'},
+    pro:{amount:'4900.00',title:'Профиль + консультация',note:'Всё выше + 30 минут с ТА-терапевтом'}
+  }
+};
+
+/* ══════════════ ИКОНКИ ══════════════ */
 const ICONS={
 hourglass:'<path d="M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
 sword:'<path d="M12 2v7M12 9l-3.2 3.2h6.4L12 9zM12 12.2V22M9 19h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="2" r="1" fill="currentColor"/>',
@@ -676,7 +707,7 @@ target:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke
 ban:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.2 6.2l11.6 11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'};
 const svg=(k,cls)=>'<svg viewBox="0 0 24 24" '+(cls?'class="'+cls+'"':'')+' aria-hidden="true">'+ICONS[k]+'</svg>';
 
-/* ═══════════ СЦЕНАРНЫЕ ПРОЦЕССЫ ═══════════ */
+/* ══════════════ СЦЕНАРНЫЕ ПРОЦЕССЫ ══════════════ */
 const SC={
 until:{name:'Пока не',myth:'Геракл',icon:'hourglass',hue:'#f59e0b',deep:'#b45309',
  motto:'«Я не могу радоваться, пока не закончу работу»',
@@ -738,7 +769,7 @@ const SC_ORDER=['until','after','never','always','almost1','almost2','open'];
 const SC_DISPLAY=['until','after','never','always','almost','open'];
 const fam=k=>(k==='almost1'||k==='almost2')?'almost':k;
 
-/* ═══════════ ДРАЙВЕРЫ КАЛЕРА ═══════════ */
+/* ══════════════ ДРАЙВЕРЫ КАЛЕРА ══════════════ */
 const DR={
 'be-perfect':{name:'Будь совершенным',icon:'target',hue:'#4f46e5',deep:'#3730a3',
  cond:'«Я ОК, только если всё сделано безупречно»',
@@ -767,7 +798,7 @@ const DR={
  permission:'Делай, а не старайся. Результат важнее усилия.'}};
 const DR_ORDER=['be-perfect','be-strong','please-others','be-quick','try-hard'];
 
-/* ═══════════ 12 КАНОНИЧЕСКИХ ИНЪЮНКЦИЙ ГУЛДИНГОВ ═══════════ */
+/* ══════════════ 12 КАНОНИЧЕСКИХ ИНЪЮНКЦИЙ ГУЛДИНГОВ ══════════════ */
 const INJ={
 'not-live':{name:'Не живи',permission:'Живи. Ты имеешь право занимать место в этом мире.',
  text:'Ощущение бессмысленности и «лишности», обесценивание собственной жизни.',
@@ -786,7 +817,7 @@ const INJ={
 'not-be-child':{name:'Не будь ребёнком',permission:'Будь ребёнком. Спонтанность и игра тебе разрешены.',
  text:'Запрет на лёгкость и игру, вина за отдых, хроническая серьёзность.',
  meta:'«Взрослые так не делают» звучит раньше, чем вы успеваете засмеяться. Отдых бывает только «продуктивным»: умные книги, языки, правильная медитация.',
- marks:['Вина за «бесполезное» время: сериалы, игры, бесцельные прогулки.','Трудность дурачиться и танцевать — даже наедине с собой.','Серьёзное лицо по умолчанию; улыбка需要一个 повод.'],
+ marks:['Вина за «бесполезное» время: сериалы, игры, бесцельные прогулки.','Трудность дурачиться и танцевать — даже наедине с собой.','Серьёзное лицо по умолчанию; улыбка появляется, только когда есть повод.'],
  from:'Родитель, сам не имевший права на детство. «Ты уже большой», «Хватит валять дурака». Часто — старший ребёнок, рано ставший «маленьким взрослым».',
  price:'Внутри живёт уставший ребёнок, которого некому утешить. Тело зажато, отношения функциональны, радость по расписанию — и потому не настоящая.',
  practice:'Неделя «Один бесполезный час». 60 минут в день на абсолютно бесполезное: каракули, башня из подушек, облака, пение без слов. Без цели, без результата, без отчёта.'},
@@ -855,7 +886,7 @@ const INJ={
  practice:'Неделя «Одно „мы“». Каждый день одно действие, где вы говорите «мы»: «мы решили», «нам нравится». Про любую группу, где вы есть. К концу недели список «Я принадлежу…» из 3–5 пунктов.'}};
 const INJ_ORDER=['not-live','not-be-yourself','not-be-child','not-grow','not-succeed','not-do','not-be-close','not-feel','not-matter','not-think','not-be-well','not-belong'];
 
-/* ═══════════ ПОЗИЦИИ И РЭКЕТ ═══════════ */
+/* ══════════════ ПОЗИЦИИ И РЭКЕТ ══════════════ */
 const POS={
 ok:{name:'Я+ Ты+',title:'Сотрудничество',hue:'#059669',text:'«Мы оба в порядке — давай решим задачу». Единственная позиция, целиком опирающаяся на реальность. Из неё строятся сценарии Победителя.'},
 dep:{name:'Я− Ты+',title:'Уход / депрессивная',hue:'#0891b2',text:'«Со мной что-то не так, другие лучше». Отсюда легче уйти, чем предъявить себя. Питает «Никогда» и «Почти».'},
@@ -869,8 +900,8 @@ guilt:{name:'Вина',hue:'#7c3aed',text:'Замена ответственно
 fear:{name:'Тревога и растерянность',hue:'#f59e0b',text:'Замена ясности. Много внутренней активности, ноль шагов наружу.',auth:'Под растерянностью обычно непрожитая печаль или страх потери. Назовите, чего именно боитесь лишиться.'}};
 const RACK_ORDER=['anger','hurt','guilt','fear'];
 
-/* ═══════════ ВОПРОСЫ: 21+15+26+14+8+8 = 92 ═══════════ */
-const L=(id,cat,text)=>({id,type:'scale',cat,text});
+/* ══════════════ ВОПРОСЫ: 21+15+26+14+8+8 = 92 ══════════════ */
+const L=(id,cat,text)=>({id:id,type:'scale',cat:cat,text:text});
 const BLOCKS=[
 {id:'process',title:'Течение времени',sub:'Сценарный процесс',desc:'Как вы проживаете ожидание, радость и завершение',
  insight:'Первый блок измерил не характер, а форму времени: где вы ставите точку, где откладываете радость и где камень срывается у вершины.',
@@ -1035,44 +1066,62 @@ drivers:{
  'try-hard':[L('rth1','try-hard','Я делаю трудно то, что можно сделать просто.'),L('rth2','try-hard','Лёгкий результат кажется мне ненастоящим.')]}};
 
 const SCALE=[{v:1,t:'Совсем не про меня'},{v:2,t:'Скорее нет'},{v:3,t:'Когда как'},{v:4,t:'Скорее да'},{v:5,t:'Точно про меня'}];
-const STORE='ta_script_profile_v5';
-const FREE_BLOCKS=2;
+const STORE='ta_script_profile_v7';
+const LEGACY=['ta_script_profile_v6','ta_script_profile_v5','ta_script_profile_v4','ta_script_profile_v3'];
+const TOKEN_KEY='ta_access_v1';
+const PENDING_KEY='ta_pending_pay';
 
+/* ══════════════ СОСТОЯНИЕ ══════════════ */
 let S={b:0,i:0,answers:{},adaptive:[],done:false,started:null};
 let RESULT=null;
 let UI={sort:'score',threshold:55,chart:'bars',onlySig:false,tips:true,theme:'light',accent:'indigo',scale:100,density:'normal',format:'percent',grid:'on',anim:'on'};
-let PAY={plan:null,method:null,code:null,discount:0,expires:0};
-const PROMO={TA2026:100,BERNE:50,STEWART:30,JOYNS:30,KALER:20,GULDING:20};
-const ACCESS={'WINNER-2026':100,'FROG-PRINCE':100,'OK-OK':100,'I-U-PLUS':100};
+let PAY={plan:'tripwire',method:null,expires:0,kind:null};
+let SRV={plans:CFG.PLANS,ready:false};
+let CONTRACT={a:'',b:'',c:'',d:'',txt:''};
 
-/* ═══════════ СОСТОЯНИЕ ═══════════ */
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem(STORE,JSON.stringify({S,PAY,UI}));}catch(e){}}
-function load(){try{const r=localStorage.getItem(STORE);if(!r)return null;const p=JSON.parse(r);
- if(p&&p.S&&typeof p.S.b==='number'&&p.S.answers)return p;}catch(e){}return null;}
-function wipeProgress(){S={b:0,i:0,answers:{},adaptive:[],done:false,started:null};RESULT=null;save();}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({S:S,PAY:PAY,UI:UI,CONTRACT:CONTRACT}));}catch(e){}}
+function parseStore(raw){try{const p=JSON.parse(raw);if(p&&p.S&&typeof p.S.b==='number'&&p.S.answers)return p;}catch(e){}return null;}
+function load(){
+ try{
+  const cur=localStorage.getItem(STORE);
+  if(cur){const p=parseStore(cur);if(p)return p;}
+  for(let i=0;i<LEGACY.length;i++){
+   const raw=localStorage.getItem(LEGACY[i]);
+   if(!raw)continue;
+   const p=parseStore(raw);
+   if(p){try{localStorage.setItem(STORE,raw);}catch(e){}return p;}
+  }
+ }catch(e){}
+ return null;
+}
+function resetProgress(){
+ S={b:0,i:0,answers:{},adaptive:[],done:false,started:null};
+ RESULT=null;CONTRACT={a:'',b:'',c:'',d:'',txt:''};save();
+}
 const totalQ=()=>BLOCKS.reduce((s,b)=>s+(b.id==='adaptive'?(S.adaptive.length||8):b.items.length),0);
 const itemsOf=b=>BLOCKS[b].id==='adaptive'?S.adaptive:BLOCKS[b].items;
 const answeredCount=()=>Object.keys(S.answers).length;
 const isPaid=()=>PAY.expires>Date.now();
+const accessLabel=()=>!isPaid()?'нет':(PAY.kind==='demo'?'демо':'полный');
 
 function tone(hex){
  if(UI.theme!=='dark')return hex;
- const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,f=.42;
- const m=v=>Math.round(v+(255-v)*f);
+ const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,f=.42,m=v=>Math.round(v+(255-v)*f);
  return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 const fmt=v=>UI.format==='percent'?v+'/100':String(v);
-
+function escapeHTML(s){const d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');
- clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600);}
+ clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800);}
 const VIEWS={home:'v-home',quiz:'v-quiz',pause:'v-pause',pay:'v-pay',analyzing:'v-analyzing',results:'v-results'};
 function go(name){
- Object.values(VIEWS).forEach(id=>$(id).classList.remove('on'));
+ Object.keys(VIEWS).forEach(k=>$(VIEWS[k]).classList.remove('on'));
  $(VIEWS[name]).classList.add('on');
  const map={home:'stHome',quiz:'stQuiz',pause:'stQuiz',pay:'stQuiz',analyzing:'stQuiz',results:'stRes'};
  ['stHome','stQuiz','stRes'].forEach(id=>$(id).classList.toggle('on',id===map[name]));
  window.scrollTo({top:0,behavior:UI.anim==='on'?'smooth':'auto'});
+ if(name==='home')paintAudit();
 }
 function applyUI(){
  document.body.dataset.theme=UI.theme;document.body.dataset.accent=UI.accent;
@@ -1080,126 +1129,46 @@ function applyUI(){
  document.documentElement.style.setProperty('--scale',UI.scale/100);
 }
 
-/* ═══════════ ТЕОРИЯ ═══════════ */
+/* ══════════════ ТЕОРИЯ ══════════════ */
 function mythCard(k,compact){
  const s=SC[k];
- return `<article class="myth" style="border-left-color:${s.hue}">
-  <div class="myth-top"><div class="myth-emb" style="background:linear-gradient(140deg,${s.hue},${s.deep})">${svg(s.icon)}</div>
-  <div><div class="myth-sub">${s.myth}</div><div class="myth-name">${s.name}</div></div></div>
-  <div class="myth-motto">${s.motto}</div>
-  <dl><div><dt>Миф</dt><dd>${s.story}</dd></div>
-  ${compact?'':`<div><dt>Как звучит в жизни</dt><dd>${s.life}</dd></div><div><dt>Признаки</dt><dd>${s.signs}</dd></div>`}
-  <div><dt>Выход из паттерна</dt><dd>${s.exit[0]}</dd></div></dl>
-  <div class="tagrow"><span class="tag">Драйвер: ${s.driverText}</span>
-  <span class="tag" style="background:${s.hue}22;color:${tone(s.deep)};border-color:${s.hue}55">${s.permission}</span></div></article>`;
+ return '<article class="myth" style="border-left-color:'+s.hue+'">'+
+  '<div class="myth-top"><div class="myth-emb" style="background:linear-gradient(140deg,'+s.hue+','+s.deep+')">'+svg(s.icon)+'</div>'+
+  '<div><div class="myth-sub">'+s.myth+'</div><div class="myth-name">'+s.name+'</div></div></div>'+
+  '<div class="myth-motto">'+s.motto+'</div><dl><div><dt>Миф</dt><dd>'+s.story+'</dd></div>'+
+  (compact?'':'<div><dt>Как звучит в жизни</dt><dd>'+s.life+'</dd></div><div><dt>Признаки</dt><dd>'+s.signs+'</dd></div>')+
+  '<div><dt>Выход из паттерна</dt><dd>'+s.exit[0]+'</dd></div></dl>'+
+  '<div class="tagrow"><span class="tag">Драйвер: '+s.driverText+'</span>'+
+  '<span class="tag" style="background:'+s.hue+'22;color:'+tone(s.deep)+';border-color:'+s.hue+'55">'+s.permission+'</span></div></article>';
 }
 function buildTheory(){
  const subs=[
- ['Что такое транзактный анализ',`<p>ТА — теория личности и метод психотерапии Эрика Берна. Философская основа проста и радикальна: <strong>все люди — ОК</strong>; каждый способен думать; каждый сам определяет свою судьбу, и принятые решения <em>могут быть изменены</em>.</p>
-  <p>Отсюда два принципа: <strong>контрактный метод</strong> (договариваемся, что меняем и как поймём, что получилось) и <strong>открытая коммуникация</strong> (никаких тайных диагнозов).</p>
-  <div class="quote">«Сценарий жизни — бессознательный план, составленный в детстве, подкреплённый родителями, оправданный ходом событий и достигающий кульминации в избранной альтернативе.» — Эрик Берн</div>`],
- ['Модель эго-состояний (Р–В–Д)',`<p>Личность состоит из трёх состояний Я. Каждое — связный набор мыслей, чувств и поведения, а не «роль».</p>
-  <ul><li><strong>Родитель</strong> — заимствованное у родительских фигур: правила, оценки, забота.</li>
-  <li><strong>Взрослый</strong> — реакция «здесь и сейчас» всем потенциалом взрослого человека.</li>
-  <li><strong>Ребёнок</strong> — архаичное: то, что вы чувствовали и делали в детстве.</li></ul>
-  <div class="diagram"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
-  <line x1="150" y1="118" x2="150" y2="146" stroke="#a78bfa" stroke-width="3"/><line x1="150" y1="238" x2="150" y2="266" stroke="#a78bfa" stroke-width="3"/>
-  <circle cx="150" cy="66" r="52" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="3"/>
-  <text x="150" y="62" text-anchor="middle" fill="#818cf8" font-weight="700" font-size="15">РОДИТЕЛЬ</text><text x="150" y="80" text-anchor="middle" fill="#a5b4fc" font-size="10.5">заимствовано</text>
-  <circle cx="150" cy="192" r="52" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="3"/>
-  <text x="150" y="188" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="15">ВЗРОСЛЫЙ</text><text x="150" y="206" text-anchor="middle" fill="#ddd6fe" font-size="10.5">здесь и сейчас</text>
-  <circle cx="150" cy="318" r="52" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="3"/>
-  <text x="150" y="314" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="15">РЕБЁНОК</text><text x="150" y="332" text-anchor="middle" fill="#fbcfe8" font-size="10.5">архаичное</text></svg>
-  <div class="cap">Рис. 1. Структурная модель первого порядка</div></div>
-  <p>Внутри Родителя — <strong>Контролирующий</strong> и <strong>Заботливый</strong>, внутри Ребёнка — <strong>Адаптивный</strong> и <strong>Свободный</strong>. У каждого есть позитивная и негативная форма.</p>`],
- ['Поглаживания и голод по структуре',`<p><strong>Поглаживание</strong> — единица признания. Младенцу нужны прикосновения; взрослый заменяет их символами: улыбкой, кивком, комплиментом, даже оскорблением.</p>
-  <h5>Три голода</h5><ul><li><strong>Стимульный</strong> — потребность в стимуляции.</li><li><strong>По признанию</strong> — чтобы тебя заметили.</li><li><strong>Структурный</strong> — заполнить время.</li></ul>
-  <div class="note"><b>Ключевой закон:</b> любое поглаживание лучше его отсутствия. Ребёнок, не получающий тёплых, научается добывать болезненные — и продолжает взрослым.</div>
-  <p>На <em>условных позитивных</em> поглаживаниях вырастают <strong>драйверы</strong>: «Я ОК не просто так, а на условии».</p>
-  <h5>Шесть способов структурировать время</h5><p>Уход → ритуалы → времяпрепровождение → деятельность → <strong>игры</strong> → <strong>близость</strong>. Интенсивность поглаживаний и риск растут слева направо.</p>`],
- ['Инъюнкции: 12 глубинных запретов',`<p>Инъюнкции — <strong>довербальные запрещающие послания</strong>, ядро сценария. По Р. и М. Гулдингам их двенадцать:</p>
-  <div class="grid-inj">${INJ_ORDER.map(k=>`<div class="inj-pill">${INJ[k].name}</div>`).join('')}</div>
-  <h5>Кем формируются</h5><p>Из <strong>Ребёнка родителя</strong> в <strong>Ребёнка ребёнка</strong> — не из зрелой части, а из его собственных детских страхов, обид и зависти.</p>
-  <h5>Когда и как</h5><p>В довербальный период, до 2–3 лет (закрепление до 6–8). Невербально: тон, мимика, напряжение тела, атмосфера. Ребёнок считывает их <em>Маленьким Профессором</em>.</p>
-  <div class="note"><b>Про «Не доверяй»:</b> у Стюарта и Джойнса это не самостоятельная инъюнкция, а вариант «Не приближайся». Поэтому в опроснике она измеряется внутри этой шкалы.</div>
-  <h5>Как ощущаются сейчас</h5><p>Не как слова, а как <strong>телесный дискомфорт</strong> при попытке поступить вопреки. Поэтому рациональные уговоры бессильны — нужно <strong>разрешение</strong>.</p>`],
- ['Драйверы: пять условий «Я ОК, если…»',`<p>Таиби Калер обнаружил пять наборов поведения, включающихся <strong>перед</strong> входом в сценарий и длящихся от полусекунды до семи секунд.</p>
-  <ul>${DR_ORDER.map(k=>`<li><strong>${DR[k].name}</strong> — ${DR[k].cond}</li>`).join('')}</ul>
-  <h5>Минискрипт</h5><div class="formula">
-  <span class="fnode" style="background:#4f46e5">1 · Драйвер</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#0891b2">2 · Стоппер</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#dc2626">3 · Обвинитель</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#5b21b6">4 · Разочарованный</span></div>
-  <p>Пока драйвер выполняется — я «ОК на условии». Когда не выходит, включается инъюнкция, затем обвинение других или бесплодность. За секунды проигрывается весь сценарий.</p>
-  <h5>Пять разрешений</h5><ul>${DR_ORDER.map(k=>`<li>${DR[k].name} → <em>${DR[k].permission}</em></li>`).join('')}</ul>`],
- ['Сценарная матрица',`<p>Диаграмма Клода Стайнера: кто что передаёт. Три потока идут параллельно из поколения в поколение.</p>
-  <div class="diagram"><svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker></defs>
-  <rect x="16" y="14" width="205" height="76" rx="9" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="1.6"/>
-  <text x="118" y="44" text-anchor="middle" fill="#a5b4fc" font-weight="700" font-size="14">Родитель родителя</text><text x="118" y="64" text-anchor="middle" fill="#c7d2fe" font-size="11">контрприказания · драйверы</text>
-  <rect x="278" y="14" width="205" height="76" rx="9" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="1.6"/>
-  <text x="380" y="44" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="14">Ребёнок родителя</text><text x="380" y="64" text-anchor="middle" fill="#fbcfe8" font-size="11">инъюнкции · разрешения</text>
-  <line x1="118" y1="90" x2="118" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/><line x1="380" y1="90" x2="380" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/>
-  <rect x="16" y="152" width="205" height="80" rx="9" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/>
-  <text x="118" y="184" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="14">Родитель ребёнка</text><text x="118" y="204" text-anchor="middle" fill="#ddd6fe" font-size="11">контрсценарий: «делай так»</text>
-  <rect x="278" y="152" width="205" height="80" rx="9" fill="#ea580c" fill-opacity=".16" stroke="#fb923c" stroke-width="1.6"/>
-  <text x="380" y="184" text-anchor="middle" fill="#fdba74" font-weight="700" font-size="14">Ребёнок ребёнка</text><text x="380" y="204" text-anchor="middle" fill="#fed7aa" font-size="11">сценарий: «не делай»</text></svg>
-  <div class="cap">Рис. 2. Сценарная матрица (по К. Стайнеру)</div></div>
-  <p>Третий поток — <strong>программа</strong> от Взрослого родителя: «вот как надо работать, скрывать чувства, болеть». Она даёт технику исполнения сценария.</p>
-  <p><strong>Антисценарий</strong> — перевёрнутая карта: человек делает ровно наоборот, но остаётся столь же запрограммированным. Свобода не в бунте, а в собственном решении.</p>`],
- ['Сценарные процессы: шесть мифов',`<p>Содержание сценария у каждого своё. А <strong>процесс</strong> — то, <em>как</em> сценарий проживается во времени, — сводится к шести паттернам. Берн проиллюстрировал каждый греческим мифом.</p>
-  <div class="note"><b>Зачем знать:</b> процесс — самый быстрый вход в сценарий. Зная свой миф, вы знаете, где ставить точку, чтобы паттерн ослаб.</div>
-  <div class="myths">${SC_ORDER.map(k=>mythCard(k)).join('')}</div>
-  <h4>Победитель, Непобедитель, Побеждённый</h4>
-  <p>Берн определяет это <em>не</em> по деньгам и статусу, а по тому, достиг ли человек <strong>поставленной им самим цели</strong>. Победитель знает, что будет делать, если проиграет, и имеет несколько путей.</p>
-  <div class="quote">«Победитель знает, что будет делать, если проиграет, но не говорит об этом. Побеждённый не знает, но только и делает, что говорит о победе.» — Эрик Берн</div>`],
- ['Игры и треугольник Карпмана',`<p><strong>Игра</strong> — повторяющаяся серия скрытых транзакций, ведущая к предсказуемой расплате в виде рэкетного чувства.</p>
-  <h5>Формула игры</h5><div class="formula">
-  <span class="fnode" style="background:#4f46e5">Крючок</span><span class="farrow">+</span>
-  <span class="fnode" style="background:#7c3aed">Клёв</span><span class="farrow">=</span>
-  <span class="fnode" style="background:#0891b2">Отклик</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#ea580c">Переключение</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#dc2626">Смятение</span><span class="farrow">→</span>
-  <span class="fnode" style="background:#5b21b6">Расплата</span></div>
-  <div class="diagram"><svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
-  <polygon points="200,44 62,196 338,196" fill="none" stroke="#a78bfa" stroke-width="2.6"/>
-  <circle cx="200" cy="44" r="30" fill="#059669" fill-opacity=".18" stroke="#34d399" stroke-width="2.6"/><text x="200" y="48" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">СПАСАТЕЛЬ</text>
-  <circle cx="62" cy="196" r="30" fill="#0891b2" fill-opacity=".18" stroke="#22d3ee" stroke-width="2.6"/><text x="62" y="200" text-anchor="middle" fill="#67e8f9" font-weight="700" font-size="12">ЖЕРТВА</text>
-  <circle cx="338" cy="196" r="30" fill="#dc2626" fill-opacity=".18" stroke="#f87171" stroke-width="2.6"/><text x="338" y="192" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ПРЕСЛЕДО-</text><text x="338" y="205" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ВАТЕЛЬ</text></svg>
-  <div class="cap">Рис. 3. Роли и переключения (С. Карпман)</div></div>
-  <p>Все три роли неаутентичны: Преследователь игнорирует ценность другого, Спасатель — его способность думать, Жертва — собственные способности.</p>
-  <h5>Как выйти</h5><ul><li>Распознать крючок и ответить из Взрослого: «Что конкретно ты хочешь?»</li>
-  <li>Отказаться от расплаты: вместо привычной обиды — заметить игру.</li>
-  <li>В точке смятения сказать о подлинном чувстве вместо рэкетного.</li>
-  <li>Заменить поглаживания — иначе Ребёнок вернёт игру.</li></ul>`],
- ['Как выйти из сценария',`<p>Цель ТА — не «улучшение» (лягушке комфортнее в болоте), а <strong>излечение</strong>: превращение лягушки в принца или принцессу. Берн называл это <strong>автономией</strong>.</p>
-  <h4>Три составляющие автономии</h4><ul><li><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</li>
-  <li><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</li>
-  <li><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</li></ul>
-  <h4>Три «П» изменения (Пэт Кроссман)</h4><ul><li><strong>Разрешение</strong> — послание, противоположное инъюнкции.</li>
-  <li><strong>Защита</strong> — кто-то достаточно сильный рядом, пока Ребёнок пробует новое.</li>
-  <li><strong>Сила</strong> — уверенность, что новый способ выдержит давление старого Родителя.</li></ul>
-  <div class="note"><b>Правило разрешения:</b> оно не работает с «если» и «но». «Можешь отдыхать, <em>если</em> всё сделаешь» — прежний сценарий в новой упаковке.</div>
-  <h4>Контракт</h4><p>Формулируется <strong>позитивно</strong> (что буду делать), <strong>осуществимо</strong> (зависит от меня), <strong>наблюдаемо</strong>, <strong>безопасно</strong> — из Взрослого в союзе со Свободным Ребёнком.</p>
-  <div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div>`]];
- $('theoryInner').innerHTML=subs.map((s,i)=>`<div class="sub">
-  <button class="sub-head"><span class="sub-num">${i+1}</span><span>${s[0]}</span><span class="chev">▼</span></button>
-  <div class="sub-body"><div class="sub-inner"><div class="prose">${s[1]}</div></div></div></div>`).join('')
-  +`<div class="note" style="margin:16px 20px 20px"><b>Важно:</b> опросник — инструмент самопознания и рефлексии, а не клинический диагноз. Он не заменяет работу с квалифицированным психотерапевтом.</div>`;
+ ['Что такое транзактный анализ','<p>ТА — теория личности и метод психотерапии Эрика Берна. Философская основа проста и радикальна: <strong>все люди — ОК</strong>; каждый способен думать; каждый сам определяет свою судьбу, и принятые решения <em>могут быть изменены</em>.</p><p>Отсюда два принципа: <strong>контрактный метод</strong> и <strong>открытая коммуникация</strong> — никаких тайных диагнозов.</p><div class="quote">«Сценарий жизни — бессознательный план, составленный в детстве, подкреплённый родителями, оправданный ходом событий и достигающий кульминации в избранной альтернативе.» — Эрик Берн</div>'],
+ ['Модель эго-состояний (Р–В–Д)','<p>Личность состоит из трёх состояний Я. Каждое — связный набор мыслей, чувств и поведения, а не «роль».</p><ul><li><strong>Родитель</strong> — заимствованное у родительских фигур: правила, оценки, забота.</li><li><strong>Взрослый</strong> — реакция «здесь и сейчас» всем потенциалом взрослого человека.</li><li><strong>Ребёнок</strong> — архаичное: то, что вы чувствовали и делали в детстве.</li></ul><div class="diagram"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="118" x2="150" y2="146" stroke="#a78bfa" stroke-width="3"/><line x1="150" y1="238" x2="150" y2="266" stroke="#a78bfa" stroke-width="3"/><circle cx="150" cy="66" r="52" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="3"/><text x="150" y="62" text-anchor="middle" fill="#818cf8" font-weight="700" font-size="15">РОДИТЕЛЬ</text><text x="150" y="80" text-anchor="middle" fill="#a5b4fc" font-size="10.5">заимствовано</text><circle cx="150" cy="192" r="52" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="3"/><text x="150" y="188" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="15">ВЗРОСЛЫЙ</text><text x="150" y="206" text-anchor="middle" fill="#ddd6fe" font-size="10.5">здесь и сейчас</text><circle cx="150" cy="318" r="52" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="3"/><text x="150" y="314" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="15">РЕБЁНОК</text><text x="150" y="332" text-anchor="middle" fill="#fbcfe8" font-size="10.5">архаичное</text></svg><div class="cap">Рис. 1. Структурная модель первого порядка</div></div><p>Внутри Родителя — <strong>Контролирующий</strong> и <strong>Заботливый</strong>, внутри Ребёнка — <strong>Адаптивный</strong> и <strong>Свободный</strong>. У каждого есть позитивная и негативная форма.</p>'],
+ ['Поглаживания и голод по структуре','<p><strong>Поглаживание</strong> — единица признания. Младенцу нужны прикосновения; взрослый заменяет их символами: улыбкой, кивком, комплиментом, даже оскорблением.</p><h5>Три голода</h5><ul><li><strong>Стимульный</strong> — потребность в стимуляции.</li><li><strong>По признанию</strong> — чтобы тебя заметили.</li><li><strong>Структурный</strong> — заполнить время.</li></ul><div class="note"><b>Ключевой закон:</b> любое поглаживание лучше его отсутствия. Ребёнок, не получающий тёплых, научается добывать болезненные — и продолжает взрослым.</div><p>На <em>условных позитивных</em> поглаживаниях вырастают <strong>драйверы</strong>: «Я ОК не просто так, а на условии».</p><h5>Шесть способов структурировать время</h5><p>Уход → ритуалы → времяпрепровождение → деятельность → <strong>игры</strong> → <strong>близость</strong>. Интенсивность поглаживаний и риск растут слева направо.</p>'],
+ ['Инъюнкции: 12 глубинных запретов','<p>Инъюнкции — <strong>довербальные запрещающие послания</strong>, ядро сценария. По Р. и М. Гулдингам их двенадцать:</p><div class="grid-inj">'+INJ_ORDER.map(k=>'<div class="inj-pill">'+INJ[k].name+'</div>').join('')+'</div><h5>Кем формируются</h5><p>Из <strong>Ребёнка родителя</strong> в <strong>Ребёнка ребёнка</strong> — не из зрелой части, а из его собственных детских страхов, обид и зависти.</p><h5>Когда и как</h5><p>В довербальный период, до 2–3 лет (закрепление до 6–8). Невербально: тон, мимика, напряжение тела, атмосфера. Ребёнок считывает их <em>Маленьким Профессором</em>.</p><div class="note"><b>Про «Не доверяй»:</b> у Стюарта и Джойнса это не самостоятельная инъюнкция, а вариант «Не приближайся». Поэтому в опроснике она измеряется внутри этой шкалы.</div><h5>Как ощущаются сейчас</h5><p>Не как слова, а как <strong>телесный дискомфорт</strong> при попытке поступить вопреки. Поэтому рациональные уговоры бессильны — нужно <strong>разрешение</strong>.</p>'],
+ ['Драйверы: пять условий «Я ОК, если…»','<p>Таиби Калер обнаружил пять наборов поведения, включающихся <strong>перед</strong> входом в сценарий и длящихся от полусекунды до семи секунд.</p><ul>'+DR_ORDER.map(k=>'<li><strong>'+DR[k].name+'</strong> — '+DR[k].cond+'</li>').join('')+'</ul><h5>Минискрипт</h5><div class="formula"><span class="fnode" style="background:#4f46e5">1 · Драйвер</span><span class="farrow">→</span><span class="fnode" style="background:#0891b2">2 · Стоппер</span><span class="farrow">→</span><span class="fnode" style="background:#dc2626">3 · Обвинитель</span><span class="farrow">→</span><span class="fnode" style="background:#5b21b6">4 · Разочарованный</span></div><p>Пока драйвер выполняется — я «ОК на условии». Когда не выходит, включается инъюнкция, затем обвинение других или бесплодность. За секунды проигрывается весь сценарий.</p><h5>Пять разрешений</h5><ul>'+DR_ORDER.map(k=>'<li>'+DR[k].name+' → <em>'+DR[k].permission+'</em></li>').join('')+'</ul>'],
+ ['Сценарная матрица','<p>Диаграмма Клода Стайнера: кто что передаёт. Три потока идут параллельно из поколения в поколение.</p><div class="diagram"><svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker></defs><rect x="16" y="14" width="205" height="76" rx="9" fill="#4f46e5" fill-opacity=".16" stroke="#6366f1" stroke-width="1.6"/><text x="118" y="44" text-anchor="middle" fill="#a5b4fc" font-weight="700" font-size="14">Родитель родителя</text><text x="118" y="64" text-anchor="middle" fill="#c7d2fe" font-size="11">контрприказания · драйверы</text><rect x="278" y="14" width="205" height="76" rx="9" fill="#ec4899" fill-opacity=".16" stroke="#f472b6" stroke-width="1.6"/><text x="380" y="44" text-anchor="middle" fill="#f9a8d4" font-weight="700" font-size="14">Ребёнок родителя</text><text x="380" y="64" text-anchor="middle" fill="#fbcfe8" font-size="11">инъюнкции · разрешения</text><line x1="118" y1="90" x2="118" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/><line x1="380" y1="90" x2="380" y2="148" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar)"/><rect x="16" y="152" width="205" height="80" rx="9" fill="#7c3aed" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/><text x="118" y="184" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="14">Родитель ребёнка</text><text x="118" y="204" text-anchor="middle" fill="#ddd6fe" font-size="11">контрсценарий: «делай так»</text><rect x="278" y="152" width="205" height="80" rx="9" fill="#ea580c" fill-opacity=".16" stroke="#fb923c" stroke-width="1.6"/><text x="380" y="184" text-anchor="middle" fill="#fdba74" font-weight="700" font-size="14">Ребёнок ребёнка</text><text x="380" y="204" text-anchor="middle" fill="#fed7aa" font-size="11">сценарий: «не делай»</text></svg><div class="cap">Рис. 2. Сценарная матрица (по К. Стайнеру)</div></div><p>Третий поток — <strong>программа</strong> от Взрослого родителя: «вот как надо работать, скрывать чувства, болеть». Она даёт технику исполнения сценария.</p><p><strong>Антисценарий</strong> — перевёрнутая карта: человек делает ровно наоборот, но остаётся столь же запрограммированным. Свобода не в бунте, а в собственном решении.</p>'],
+ ['Сценарные процессы: шесть мифов','<p>Содержание сценария у каждого своё. А <strong>процесс</strong> — то, <em>как</em> сценарий проживается во времени, — сводится к шести паттернам. Берн проиллюстрировал каждый греческим мифом.</p><div class="note"><b>Зачем знать:</b> процесс — самый быстрый вход в сценарий. Зная свой миф, вы знаете, где ставить точку, чтобы паттерн ослаб.</div><div class="myths">'+SC_ORDER.map(k=>mythCard(k)).join('')+'</div><h4>Победитель, Непобедитель, Побеждённый</h4><p>Берн определяет это <em>не</em> по деньгам и статусу, а по тому, достиг ли человек <strong>поставленной им самим цели</strong>. Победитель знает, что будет делать, если проиграет, и имеет несколько путей.</p><div class="quote">«Победитель знает, что будет делать, если проиграет, но не говорит об этом. Побеждённый не знает, но только и делает, что говорит о победе.» — Эрик Берн</div>'],
+ ['Игры и треугольник Карпмана','<p><strong>Игра</strong> — повторяющаяся серия скрытых транзакций, ведущая к предсказуемой расплате в виде рэкетного чувства.</p><h5>Формула игры</h5><div class="formula"><span class="fnode" style="background:#4f46e5">Крючок</span><span class="farrow">+</span><span class="fnode" style="background:#7c3aed">Клёв</span><span class="farrow">=</span><span class="fnode" style="background:#0891b2">Отклик</span><span class="farrow">→</span><span class="fnode" style="background:#ea580c">Переключение</span><span class="farrow">→</span><span class="fnode" style="background:#dc2626">Смятение</span><span class="farrow">→</span><span class="fnode" style="background:#5b21b6">Расплата</span></div><div class="diagram"><svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><polygon points="200,44 62,196 338,196" fill="none" stroke="#a78bfa" stroke-width="2.6"/><circle cx="200" cy="44" r="30" fill="#059669" fill-opacity=".18" stroke="#34d399" stroke-width="2.6"/><text x="200" y="48" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">СПАСАТЕЛЬ</text><circle cx="62" cy="196" r="30" fill="#0891b2" fill-opacity=".18" stroke="#22d3ee" stroke-width="2.6"/><text x="62" y="200" text-anchor="middle" fill="#67e8f9" font-weight="700" font-size="12">ЖЕРТВА</text><circle cx="338" cy="196" r="30" fill="#dc2626" fill-opacity=".18" stroke="#f87171" stroke-width="2.6"/><text x="338" y="192" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ПРЕСЛЕДО-</text><text x="338" y="205" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ВАТЕЛЬ</text></svg><div class="cap">Рис. 3. Роли и переключения (С. Карпман)</div></div><p>Все три роли неаутентичны: Преследователь игнорирует ценность другого, Спасатель — его способность думать, Жертва — собственные способности.</p><h5>Как выйти</h5><ul><li>Распознать крючок и ответить из Взрослого: «Что конкретно ты хочешь?»</li><li>Отказаться от расплаты: вместо привычной обиды — заметить игру.</li><li>В точке смятения сказать о подлинном чувстве вместо рэкетного.</li><li>Заменить поглаживания — иначе Ребёнок вернёт игру.</li></ul>'],
+ ['Как выйти из сценария','<p>Цель ТА — не «улучшение» (лягушке комфортнее в болоте), а <strong>излечение</strong>: превращение лягушки в принца или принцессу. Берн называл это <strong>автономией</strong>.</p><h4>Три составляющие автономии</h4><ul><li><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</li><li><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</li><li><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</li></ul><h4>Три «П» изменения (Пэт Кроссман)</h4><ul><li><strong>Разрешение</strong> — послание, противоположное инъюнкции.</li><li><strong>Защита</strong> — кто-то достаточно сильный рядом, пока Ребёнок пробует новое.</li><li><strong>Сила</strong> — уверенность, что новый способ выдержит давление старого Родителя.</li></ul><div class="note"><b>Правило разрешения:</b> оно не работает с «если» и «но». «Можешь отдыхать, <em>если</em> всё сделаешь» — прежний сценарий в новой упаковке.</div><h4>Контракт</h4><p>Формулируется <strong>позитивно</strong>, <strong>осуществимо</strong>, <strong>наблюдаемо</strong>, <strong>безопасно</strong> — из Взрослого в союзе со Свободным Ребёнком.</p><div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div>']];
+ $('theoryInner').innerHTML=subs.map((s,i)=>'<div class="sub"><button class="sub-head"><span class="sub-num">'+(i+1)+'</span><span>'+s[0]+'</span><span class="chev">▼</span></button><div class="sub-body"><div class="sub-inner"><div class="prose">'+s[1]+'</div></div></div></div>').join('')
+  +'<div class="note" style="margin:16px 20px 20px"><b>Важно:</b> опросник — инструмент самопознания и рефлексии, а не клинический диагноз. Он не заменяет работу с квалифицированным психотерапевтом.</div>';
  $('theoryInner').querySelectorAll('.sub-head').forEach(h=>h.addEventListener('click',()=>{
   h.classList.toggle('open');h.nextElementSibling.classList.toggle('open');}));
  $('mythStrip').innerHTML=SC_DISPLAY.map(k=>{const s=k==='almost'?SC.almost1:SC[k];
-  return `<span class="myth-chip">${svg(s.icon)}${s.myth}</span>`;}).join('');
- $('blockMap').innerHTML=BLOCKS.map((b,i)=>`<div class="bm"><div class="bm-n">${i+1}</div>
-  <div><div class="bm-t">${b.title}</div><div class="bm-d">${b.desc}</div></div>
-  <div class="bm-c">${b.id==='adaptive'?8:b.items.length} вопр.${i<FREE_BLOCKS?' · бесплатно':''}</div></div>`).join('');
+  return '<span class="myth-chip">'+svg(s.icon)+s.myth+'</span>';}).join('');
+ $('blockMap').innerHTML=BLOCKS.map((b,i)=>{
+  const n=b.id==='adaptive'?8:b.items.length;
+  const free=CFG.PAYWALL==='block2'&&i<CFG.FREE_BLOCKS;
+  return '<div class="bm"><div class="bm-n">'+(i+1)+'</div><div><div class="bm-t">'+b.title+'</div><div class="bm-d">'+b.desc+'</div></div><div class="bm-c">'+n+' вопр.'+(free?' · бесплатно':'')+'</div></div>';}).join('');
 }
 
-/* ═══════════ АДАПТИВНЫЙ БЛОК ═══════════ */
+/* ══════════════ АДАПТИВНЫЙ БЛОК ══════════════ */
 function avgByCat(items){
  const sum={},n={};
  items.forEach(q=>{const v=S.answers[q.id];if(v){sum[q.cat]=(sum[q.cat]||0)+v;n[q.cat]=(n[q.cat]||0)+1;}});
- const o={};Object.keys(sum).forEach(k=>o[k]=sum[k]/n[k]);
+ const o={};Object.keys(sum).forEach(k=>{o[k]=sum[k]/n[k];});
  return new Proxy(o,{get:(t,k)=>k in t?t[k]:1});
 }
 function prelimProcess(){
@@ -1207,7 +1176,7 @@ function prelimProcess(){
  BLOCKS[0].items.forEach(q=>{const v=S.answers[q.id];if(v){sum[q.cat]=(sum[q.cat]||0)+v;n[q.cat]=(n[q.cat]||0)+1;}});
  BLOCKS[4].items.forEach(q=>{const idx=S.answers[q.id];
   if(idx!==undefined&&q.opts[idx])Object.keys(q.opts[idx].m).forEach(k=>{sum[k]=(sum[k]||0)+4.2;n[k]=(n[k]||0)+1;});});
- const o={};SC_ORDER.forEach(k=>o[k]=n[k]?((sum[k]/n[k]-1)/4*100):0);return o;
+ const o={};SC_ORDER.forEach(k=>{o[k]=n[k]?((sum[k]/n[k]-1)/4*100):0;});return o;
 }
 function buildAdaptive(){
  const p=prelimProcess(),ij=avgByCat(BLOCKS[2].items),dr=avgByCat(BLOCKS[1].items);
@@ -1222,12 +1191,12 @@ function buildAdaptive(){
  S.adaptive=out;
 }
 
-/* ═══════════ ОПРОСНИК ═══════════ */
+/* ══════════════ ОПРОСНИК ══════════════ */
 function renderChips(){
  $('chips').innerHTML=BLOCKS.map((b,i)=>{
   const it=itemsOf(i),full=it.length&&it.every(q=>S.answers[q.id]!==undefined);
   const cls=i===S.b?'cur':(full?'done':'');
-  return `<button class="chip ${cls}" ${full&&i!==S.b?`data-jump="${i}"`:''}><i>${full&&i!==S.b?'✓':i+1}</i>${b.title}</button>`;
+  return '<button class="chip '+cls+'" '+(full&&i!==S.b?'data-jump="'+i+'"':'')+'><i>'+(full&&i!==S.b?'✓':(i+1))+'</i>'+b.title+'</button>';
  }).join('');
  $('chips').querySelectorAll('[data-jump]').forEach(c=>c.addEventListener('click',()=>{
   S.b=+c.dataset.jump;S.i=0;save();renderQ();}));
@@ -1235,31 +1204,33 @@ function renderChips(){
 function renderQ(){
  if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
  const block=BLOCKS[S.b],items=itemsOf(S.b);
- if(!items.length){buildAdaptive();return renderQ();}
+ if(!items.length)return;
  if(S.i>=items.length)S.i=items.length-1;
  if(S.i<0)S.i=0;
  const q=items[S.i],done=answeredCount(),T=totalQ();
  $('pfill').style.width=Math.round(done/T*100)+'%';
- $('pmetaL').textContent=`Блок ${S.b+1}/6 · ${block.title} · вопрос ${S.i+1} из ${items.length}`;
+ $('pmetaL').textContent='Блок '+(S.b+1)+'/6 · '+block.title+' · вопрос '+(S.i+1)+' из '+items.length;
  $('pmetaR').textContent=Math.round(done/T*100)+'%';
  renderChips();
- const body=q.type==='choice'
-  ?`<div class="opts" role="radiogroup">${q.opts.map((o,i)=>`<div class="opt choice ${S.answers[q.id]===i?'sel':''}" data-choice="${i}" role="radio" tabindex="0" aria-checked="${S.answers[q.id]===i}"><div class="dot"></div><div>${o.t}</div><div class="k">${i+1}</div></div>`).join('')}</div>`
-  :`<div class="opts" role="radiogroup">${SCALE.map(o=>`<div class="opt ${S.answers[q.id]===o.v?'sel':''}" data-val="${o.v}" role="radio" tabindex="0" aria-checked="${S.answers[q.id]===o.v}"><div class="dot"></div><div>${o.t}</div><div class="k">${o.v}</div></div>`).join('')}</div>`;
+ const opts=q.type==='choice'
+  ?q.opts.map((o,i)=>'<div class="opt choice '+(S.answers[q.id]===i?'sel':'')+'" data-choice="'+i+'" role="radio" tabindex="0" aria-checked="'+(S.answers[q.id]===i)+'"><div class="dot"></div><div>'+o.t+'</div><div class="k">'+(i+1)+'</div></div>').join('')
+  :SCALE.map(o=>'<div class="opt '+(S.answers[q.id]===o.v?'sel':'')+'" data-val="'+o.v+'" role="radio" tabindex="0" aria-checked="'+(S.answers[q.id]===o.v)+'"><div class="dot"></div><div>'+o.t+'</div><div class="k">'+o.v+'</div></div>').join('');
  const last=S.i===items.length-1;
- $('qhost').innerHTML=`<div class="qcard">
-  <div class="qhead"><span class="qbadge">${block.sub}</span><span class="qtheme">${block.desc}</span></div>
-  <div class="qtext">${q.text}</div>${body}
-  <div class="qnav">${(S.b>0||S.i>0)?'<button class="btn ghost" id="qPrev">← Назад</button>':'<span></span>'}
-  <button class="btn" id="qNext" ${S.answers[q.id]===undefined?'disabled':''}>${last?(S.b===5?'Завершить и получить профиль ✓':'Завершить блок ✓'):'Далее →'}</button></div>
-  <p class="hintline">${q.type==='choice'?'Выберите вариант, ближайший к реальному поведению. Клавиши 1–3.':'Отвечайте первым импульсом. Клавиши 1–5, Enter — далее.'}</p></div>`;
+ const nextLabel=last?(S.b===5?'Завершить и получить профиль ✓':'Завершить блок ✓'):'Далее →';
+ $('qhost').innerHTML='<div class="qcard"><div class="qhead"><span class="qbadge">'+block.sub+'</span><span class="qtheme">'+block.desc+'</span></div>'+
+  '<div class="qtext">'+q.text+'</div><div class="opts" role="radiogroup">'+opts+'</div>'+
+  '<div class="qnav">'+((S.b>0||S.i>0)?'<button class="btn ghost" id="qPrev">← Назад</button>':'<span></span>')+
+  '<button class="btn" id="qNext" '+(S.answers[q.id]===undefined?'disabled':'')+'>'+nextLabel+'</button></div>'+
+  '<p class="hintline">'+(q.type==='choice'?'Выберите вариант, ближайший к реальному поведению. Клавиши 1–3.':'Отвечайте первым импульсом. Клавиши 1–5, Enter — далее.')+'</p></div>';
  const pick=el=>{
   const val=el.dataset.choice!==undefined?+el.dataset.choice:+el.dataset.val;
   S.answers[q.id]=val;save();
   $('qhost').querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');o.setAttribute('aria-checked','false');});
   el.classList.add('sel');el.setAttribute('aria-checked','true');
   $('qNext').disabled=false;
-  const d=answeredCount();$('pfill').style.width=Math.round(d/T*100)+'%';$('pmetaR').textContent=Math.round(d/T*100)+'%';
+  const d=answeredCount();
+  $('pfill').style.width=Math.round(d/T*100)+'%';
+  $('pmetaR').textContent=Math.round(d/T*100)+'%';
  };
  $('qhost').querySelectorAll('.opt').forEach(el=>{
   el.addEventListener('click',()=>pick(el));
@@ -1272,28 +1243,24 @@ function renderQ(){
  $('qNext').addEventListener('click',()=>{
   if(S.i<items.length-1){S.i++;save();renderQ();}else finishBlock();});
 }
-document.addEventListener('keydown',e=>{
- if(!$('v-quiz').classList.contains('on'))return;
- if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
- const opts=[...document.querySelectorAll('#qhost .opt')];
- if(/^[1-5]$/.test(e.key)&&opts[+e.key-1]){e.preventDefault();opts[+e.key-1].click();}
- if(e.key==='Enter'){const n=$('qNext');if(n&&!n.disabled){e.preventDefault();n.click();}}
- if(e.key==='ArrowLeft'){const p=$('qPrev');if(p){e.preventDefault();p.click();}}
-});
 function showPause(b){
  const bl=BLOCKS[b],it=itemsOf(b);
- $('pauseTitle').textContent=`Блок ${b+1} завершён · ${bl.title}`;
+ $('pauseTitle').textContent='Блок '+(b+1)+' завершён · '+bl.title;
  $('pauseLead').textContent=bl.insight;
  $('pauseQuote').innerHTML=bl.quote;
- $('pauseStats').innerHTML=`<div class="pstat"><b>${it.length}</b> ответов в блоке</div>
-  <div class="pstat"><b>${answeredCount()}</b> из ${totalQ()} всего</div>
-  <div class="pstat">осталось <b>${6-b-1}</b> блок(а)</div>`;
- $('btnContinue').textContent=b===4?'Далее: уточнение профиля →':`Далее: ${BLOCKS[b+1].title} →`;
+ $('pauseStats').innerHTML='<div class="pstat"><b>'+it.length+'</b> ответов в блоке</div>'+
+  '<div class="pstat"><b>'+answeredCount()+'</b> из '+totalQ()+' всего</div>'+
+  '<div class="pstat">осталось <b>'+(6-b-1)+'</b> блок(а)</div>';
+ $('btnContinue').textContent=b===4?'Далее: уточнение профиля →':'Далее: '+BLOCKS[b+1].title+' →';
  go('pause');
 }
 function finishBlock(){
- if(S.b===FREE_BLOCKS-1&&!isPaid()){save();go('pay');return;}
- if(S.b===5){S.done=true;save();runAnalysis();return;}
+ if(CFG.PAYWALL==='block2'&&S.b===CFG.FREE_BLOCKS-1&&!isPaid()){save();openPay();return;}
+ if(S.b===5){
+  S.done=true;save();
+  if(CFG.PAYWALL==='result'&&!isPaid()){openPay();return;}
+  runAnalysis();return;
+ }
  save();showPause(S.b);
 }
 function runAnalysis(){
@@ -1307,26 +1274,26 @@ function runAnalysis(){
  tick();
 }
 
-/* ═══════════ РАСЧЁТ ═══════════ */
+/* ══════════════ РАСЧЁТ ══════════════ */
 function pool(items,extra){
  const sum={},n={},add=(c,v)=>{sum[c]=(sum[c]||0)+v;n[c]=(n[c]||0)+1;};
  items.forEach(q=>{if(S.answers[q.id]!==undefined)add(q.cat,S.answers[q.id]);});
  (extra||[]).forEach(q=>{if(S.answers[q.id]!==undefined)add(q.cat,S.answers[q.id]);});
- return {sum,n};
+ return {sum:sum,n:n};
 }
 function compute(){
- const aP=S.adaptive.filter(q=>SC_ORDER.includes(q.cat));
- const aI=S.adaptive.filter(q=>INJ_ORDER.includes(q.cat));
- const aD=S.adaptive.filter(q=>DR_ORDER.includes(q.cat));
+ const aP=S.adaptive.filter(q=>SC_ORDER.indexOf(q.cat)>=0);
+ const aI=S.adaptive.filter(q=>INJ_ORDER.indexOf(q.cat)>=0);
+ const aD=S.adaptive.filter(q=>DR_ORDER.indexOf(q.cat)>=0);
  const pp=pool(BLOCKS[0].items,aP);
  BLOCKS[4].items.forEach(q=>{const idx=S.answers[q.id];
   if(idx!==undefined&&q.opts[idx])Object.keys(q.opts[idx].m).forEach(k=>{pp.sum[k]=(pp.sum[k]||0)+4.2;pp.n[k]=(pp.n[k]||0)+1;});});
- const norm=(p,keys)=>{const o={};keys.forEach(k=>o[k]=p.n[k]?Math.round((p.sum[k]/p.n[k]-1)/4*100):0);return o;};
+ const norm=(p,keys)=>{const o={};keys.forEach(k=>{o[k]=p.n[k]?Math.round((p.sum[k]/p.n[k]-1)/4*100):0;});return o;};
  const proc=norm(pp,SC_ORDER);
  const drv=norm(pool(BLOCKS[1].items,aD),DR_ORDER);
  const inj=norm(pool(BLOCKS[2].items,aI),INJ_ORDER);
- const pos=norm(pool(BLOCKS[3].items.filter(q=>POS_ORDER.includes(q.cat))),POS_ORDER);
- const rk=norm(pool(BLOCKS[3].items.filter(q=>RACK_ORDER.includes(q.cat))),RACK_ORDER);
+ const pos=norm(pool(BLOCKS[3].items.filter(q=>POS_ORDER.indexOf(q.cat)>=0)),POS_ORDER);
+ const rk=norm(pool(BLOCKS[3].items.filter(q=>RACK_ORDER.indexOf(q.cat)>=0)),RACK_ORDER);
  const vp=pool(BLOCKS[3].items.filter(q=>q.cat==='vector'));
  const vec=vp.n.vector?Math.round((vp.sum.vector/vp.n.vector-1)/4*100):0;
  const almostType=proc.almost2>proc.almost1+6?'almost2':(proc.almost1>proc.almost2+6?'almost1':(proc.almost1>=proc.almost2?'almost1':'almost2'));
@@ -1340,13 +1307,13 @@ function compute(){
  const injRank=INJ_ORDER.slice().sort((a,b)=>inj[b]-inj[a]);
  const posKey=POS_ORDER.slice().sort((a,b)=>pos[b]-pos[a])[0];
  const rkKey=RACK_ORDER.slice().sort((a,b)=>rk[b]-rk[a])[0];
- const confirmed=SC[topKey].drivers.some(d=>drvRank.slice(0,2).includes(d));
+ const confirmed=SC[topKey].drivers.some(d=>drvRank.slice(0,2).indexOf(d)>=0);
  const gap=display[rankDisp[0]]-display[rankDisp[1]];
- const clarity=(gap>=14&&confirmed)?'чёткий':(gap>=8||confirmed)?'смешанный':'размытый';
+ const clarity=(gap>=14&&confirmed)?'чёткий':((gap>=8||confirmed)?'смешанный':'размытый');
  const hard=['never','always','almost1'];
  let vector;
- if(vec>=60&&!hard.includes(topKey))vector='winner';
- else if(vec<=38||(hard.includes(topKey)&&display[rankDisp[0]]>=68))vector='loser';
+ if(vec>=60&&hard.indexOf(topKey)<0)vector='winner';
+ else if(vec<=38||(hard.indexOf(topKey)>=0&&display[rankDisp[0]]>=68))vector='loser';
  else vector='nonwinner';
  const linkMap=[
   {i:'not-succeed',d:'try-hard',p:['almost1','always'],t:'Запрет на успех защищается драйвером «Старайся»: усилие растёт, результат не берётся. Именно старание блокирует финиш.'},
@@ -1360,52 +1327,53 @@ function compute(){
   {i:'not-do',d:'be-perfect',p:['until','almost1'],t:'«Не делай» защищается перфекционизмом: «пока не идеально — не начинаю». В итоге не начинаю никогда.'},
   {i:'not-be-well',d:'please-others',p:['after','open'],t:'«Не будь здоровым» и «Радуй других»: забота уходит наружу, тело получает остатки — и болеет, чтобы наконец получить внимание.'}];
  const pairs=[];
- linkMap.forEach(l=>{if(inj[l.i]>=52&&drv[l.d]>=52&&l.p.some(p=>proc[p]>=50))pairs.push({...l,injScore:inj[l.i],drvScore:drv[l.d]});});
- return {proc,display,drv,inj,pos,rk,vec,topKey,secondKey,almostType,almostMixed,rankRaw,rankDisp,
-  drvRank,injRank,posKey,rkKey,confirmed,clarity,gap,vector,pairs,date:new Date()};
+ linkMap.forEach(l=>{
+  if(inj[l.i]>=52&&drv[l.d]>=52&&l.p.some(p=>proc[p]>=50))
+   pairs.push({i:l.i,d:l.d,t:l.t,injScore:inj[l.i],drvScore:drv[l.d]});});
+ return {proc:proc,display:display,drv:drv,inj:inj,pos:pos,rk:rk,vec:vec,topKey:topKey,secondKey:secondKey,
+  almostType:almostType,almostMixed:almostMixed,rankRaw:rankRaw,rankDisp:rankDisp,drvRank:drvRank,injRank:injRank,
+  posKey:posKey,rkKey:rkKey,confirmed:confirmed,clarity:clarity,gap:gap,vector:vector,pairs:pairs,date:new Date()};
 }
 const scOf=k=>k==='almost'?SC[RESULT.almostType]:SC[k];
 const scName=k=>k!=='almost'?SC[k].name:(RESULT.almostMixed?'Почти · смешанный':SC[RESULT.almostType].name);
 const scMyth=k=>k==='almost'?'Сизиф':SC[k].myth;
 
-/* ═══════════ ГРАФИКА ═══════════ */
+/* ══════════════ ГРАФИКА ══════════════ */
 function radarSVG(){
- const cx=310,cy=232,R=150,LR=196,keys=SC_DISPLAY;
+ const cx=310,cy=232,R=150,LR=196,keys=SC_DISPLAY,dark=UI.theme==='dark';
  const pts=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI*2/6,v=Math.max(4,RESULT.display[k])/100;
-  return {k,x:cx+Math.cos(a)*R*v,y:cy+Math.sin(a)*R*v,fx:cx+Math.cos(a)*R,fy:cy+Math.sin(a)*R,lx:cx+Math.cos(a)*LR,ly:cy+Math.sin(a)*LR};});
- const grid=UI.grid==='on';
+  return {k:k,x:cx+Math.cos(a)*R*v,y:cy+Math.sin(a)*R*v,fx:cx+Math.cos(a)*R,fy:cy+Math.sin(a)*R,lx:cx+Math.cos(a)*LR,ly:cy+Math.sin(a)*LR};});
  let rings='';
- if(grid)[.25,.5,.75,1].forEach(f=>{
+ if(UI.grid==='on')[.25,.5,.75,1].forEach(f=>{
   const p=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI*2/6;
    return (cx+Math.cos(a)*R*f).toFixed(1)+','+(cy+Math.sin(a)*R*f).toFixed(1);}).join(' ');
-  rings+=`<polygon points="${p}" fill="none" stroke="${UI.theme==='dark'?'#4a4080':'#ddd6fe'}" stroke-width="1"/>`;});
- const axes=grid?pts.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.fx.toFixed(1)}" y2="${p.fy.toFixed(1)}" stroke="${UI.theme==='dark'?'#3a3266':'#e6e1f5'}" stroke-width="1"/>`).join(''):'';
+  rings+='<polygon points="'+p+'" fill="none" stroke="'+(dark?'#4a4080':'#ddd6fe')+'" stroke-width="1"/>';});
+ const axes=UI.grid==='on'?pts.map(p=>'<line x1="'+cx+'" y1="'+cy+'" x2="'+p.fx.toFixed(1)+'" y2="'+p.fy.toFixed(1)+'" stroke="'+(dark?'#3a3266':'#e6e1f5')+'" stroke-width="1"/>').join(''):'';
  const poly=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
- const dots=pts.map(p=>{const s=scOf(p.k);return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${s.hue}" stroke="${UI.theme==='dark'?'#171331':'#fff'}" stroke-width="2.5"/>`;}).join('');
+ const dots=pts.map(p=>{const s=scOf(p.k);
+  return '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6" fill="'+s.hue+'" stroke="'+(dark?'#171331':'#fff')+'" stroke-width="2.5"/>';}).join('');
  const labels=pts.map(p=>{const s=scOf(p.k);
-  return `<text x="${p.lx.toFixed(1)}" y="${(p.ly-3).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${tone(s.deep)}">${scMyth(p.k)}</text>
-  <text x="${p.lx.toFixed(1)}" y="${(p.ly+12).toFixed(1)}" text-anchor="middle" font-size="11" fill="${UI.theme==='dark'?'#a79fc9':'#6b6591'}">${scName(p.k)} · ${RESULT.display[p.k]}</text>`;}).join('');
- return `<svg viewBox="0 0 620 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Радар сценарных процессов">
-  <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0%" stop-color="#7c3aed" stop-opacity=".42"/><stop offset="55%" stop-color="#ec4899" stop-opacity=".32"/>
-  <stop offset="100%" stop-color="#f59e0b" stop-opacity=".3"/></linearGradient></defs>
-  ${rings}${axes}<polygon points="${poly}" fill="url(#rg)" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round"/>
-  ${dots}${labels}<circle cx="${cx}" cy="${cy}" r="3.5" fill="#a78bfa"/></svg>`;
+  return '<text x="'+p.lx.toFixed(1)+'" y="'+(p.ly-3).toFixed(1)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+tone(s.deep)+'">'+scMyth(p.k)+'</text>'+
+   '<text x="'+p.lx.toFixed(1)+'" y="'+(p.ly+12).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+(dark?'#a79fc9':'#6b6591')+'">'+scName(p.k)+' · '+RESULT.display[p.k]+'</text>';}).join('');
+ return '<svg viewBox="0 0 620 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Радар сценарных процессов">'+
+  '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".42"/><stop offset="55%" stop-color="#ec4899" stop-opacity=".32"/><stop offset="100%" stop-color="#f59e0b" stop-opacity=".3"/></linearGradient></defs>'+
+  rings+axes+'<polygon points="'+poly+'" fill="url(#rg)" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round"/>'+dots+labels+
+  '<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="#a78bfa"/></svg>';
 }
 function rowHTML(kind,key,score,rank){
  let name,sub,hue,deep,icon,note;
  if(kind==='proc'){const s=scOf(key);name=scName(key);sub=scMyth(key);hue=s.hue;deep=s.deep;icon=s.icon;note=s.motto;}
  else if(kind==='drv'){const d=DR[key];name=d.name;sub='драйвер';hue=d.hue;deep=d.deep;icon=d.icon;note=d.cond;}
  else{const j=INJ[key];name=j.name;sub='инъюнкция';
-  hue=score>=70?'#dc2626':score>=52?'#d97706':'#8b86ad';
-  deep=score>=70?'#991b1b':score>=52?'#92400e':'#6b6591';icon='ban';note=j.text;}
+  hue=score>=70?'#dc2626':(score>=52?'#d97706':'#8b86ad');
+  deep=score>=70?'#991b1b':(score>=52?'#92400e':'#6b6591');icon='ban';note=j.text;}
  const sig=score>=UI.threshold,hide=UI.onlySig&&!sig?'hidden-row':'';
- return `<div class="row ${hide}"><div class="row-top">
-  <div class="row-ic" style="background:linear-gradient(140deg,${hue},${deep})">${svg(icon)}</div>
-  <div><div class="row-n">${rank?rank+'. ':''}${name}</div><div class="row-s">${sub}${sig?' · значимо':''}</div></div>
-  <div class="row-v" style="color:${tone(deep)}">${fmt(score)}</div></div>
-  <div class="track"><div class="fill" style="background:linear-gradient(90deg,${hue},${deep})" data-w="${score}"></div></div>
-  <div class="row-note">${note}</div></div>`;
+ return '<div class="row '+hide+'"><div class="row-top">'+
+  '<div class="row-ic" style="background:linear-gradient(140deg,'+hue+','+deep+')">'+svg(icon)+'</div>'+
+  '<div><div class="row-n">'+(rank?rank+'. ':'')+name+'</div><div class="row-s">'+sub+(sig?' · значимо':'')+'</div></div>'+
+  '<div class="row-v" style="color:'+tone(deep)+'">'+fmt(score)+'</div></div>'+
+  '<div class="track"><div class="fill" style="background:linear-gradient(90deg,'+hue+','+deep+')" data-w="'+score+'"></div></div>'+
+  '<div class="row-note">'+note+'</div></div>';
 }
 const animateBars=root=>requestAnimationFrame(()=>root.querySelectorAll('.fill[data-w]').forEach(f=>{f.style.width=f.dataset.w+'%';}));
 
@@ -1428,196 +1396,175 @@ function comboText(){
  return c[a+'|'+b]||c[b+'|'+a]||null;
 }
 
-/* ═══════════ РЕЗУЛЬТАТЫ ═══════════ */
-function renderResults(){
- const R=RESULT,top=scOf(R.rankDisp[0]),sec2=scOf(R.rankDisp[1]),v=VECTORS[R.vector],cl=CLARITY[R.clarity];
- const D=n=>`style="--d:${n*.06}s"`;
- const hero=`<div class="printhead"><h1>Сценарный профиль · транзактный анализ</h1>
-  <p>${R.date.toLocaleString('ru-RU')} · ведущий процесс: ${scName(R.rankDisp[0])} (${scMyth(R.rankDisp[0])}) · ${VECTORS[R.vector].t}</p></div>
-  <div class="hero" style="background:linear-gradient(130deg,${top.deep} 0%,${top.hue} 55%,#7c3aed 130%)">
-  <div class="hero-flex"><div class="hero-emb">${svg(top.icon)}</div>
-  <div style="flex:1;min-width:220px"><div class="hero-k">Ведущий сценарный процесс · ${scMyth(R.rankDisp[0])}</div>
-  <h2>${scName(R.rankDisp[0])}</h2><div class="motto">${top.motto}</div>
-  <div class="badges"><span class="badge">Профиль ${R.clarity}</span><span class="badge">${v.t}</span>
-  <span class="badge">Позиция ${POS[R.posKey].name}</span>
-  <span class="badge">${R.confirmed?'✓ подтверждён драйвером':'∼ драйвер расходится'}</span></div></div></div></div>`;
-
- const toolbar=`<div class="toolbar" id="toolbar">
-  <div class="tb-row">
-   <div class="tb"><label for="tbSort">Сортировка</label><select id="tbSort">
-    <option value="score">по силе</option><option value="group">по группам</option><option value="name">по названию</option></select></div>
-   <div class="tb"><label for="tbTh">Порог</label><input type="range" id="tbTh" min="0" max="100" step="5" value="${UI.threshold}"><span class="tbval" id="tbThV">${UI.threshold}</span></div>
-   <div class="seg" id="tbChart"><button data-c="bars" class="${UI.chart==='bars'?'on':''}">Столбцы</button><button data-c="radar" class="${UI.chart==='radar'?'on':''}">Круг</button></div>
-   <div class="seg" id="tbFormat"><button data-f="percent" class="${UI.format==='percent'?'on':''}">0–100</button><button data-f="number" class="${UI.format==='number'?'on':''}">число</button></div>
-  </div>
-  <div class="tb-row">
-   <label class="sw"><input type="checkbox" id="tbSig" ${UI.onlySig?'checked':''}><i></i>только значимые</label>
-   <label class="sw"><input type="checkbox" id="tbTips" ${UI.tips?'checked':''}><i></i>пояснения</label>
-   <label class="sw"><input type="checkbox" id="tbGrid" ${UI.grid==='on'?'checked':''}><i></i>сетка</label>
-   <label class="sw"><input type="checkbox" id="tbAnim" ${UI.anim==='on'?'checked':''}><i></i>анимации</label>
-   <div class="tb"><label for="tbScale">Масштаб</label><input type="range" id="tbScale" min="80" max="130" step="5" value="${UI.scale}"><span class="tbval" id="tbScaleV">${UI.scale}%</span></div>
-   <div class="seg" id="tbDensity"><button data-d="compact" class="${UI.density==='compact'?'on':''}">компакт</button><button data-d="normal" class="${UI.density==='normal'?'on':''}">обычно</button><button data-d="spacious" class="${UI.density==='spacious'?'on':''}">простор</button></div>
-  </div>
-  <div class="tb-row">
-   <div class="tb"><label for="tbTheme">Тема</label><select id="tbTheme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>
-   <div class="tb"><label for="tbAccent">Акцент</label><select id="tbAccent"><option value="indigo">Индиго</option><option value="magenta">Маджента</option><option value="emerald">Изумруд</option><option value="amber">Янтарь</option></select></div>
-   <button class="btn small" id="tbPdf">📄 Печать / PDF</button>
-   <button class="btn ghost small" id="tbCopy">📋 Сводка</button>
-   <button class="btn ghost small" id="tbReset">⟲ Сбросить вид</button>
-   <button class="btn ghost small" id="tbRestart">↺ Пройти заново</button>
-  </div></div>`;
-
- const combo=comboText();
- const procSection=`<section class="rsec" id="sec-proc" ${D(1)}>
-  <h3>Сценарный профиль: шесть процессов</h3>
-  <p class="tip">Каждый процесс — способ проживать время. Показатели 0–100: насколько паттерн определяет вашу жизнь сейчас. ${cl.d}</p>
-  <div class="chartwrap" id="chartWrap"></div>
-  <div class="card tint" style="border-left:5px solid ${top.hue}">
-   <h4><span class="pill" style="background:${top.hue}">${fmt(R.display[R.rankDisp[0]])}</span>${scName(R.rankDisp[0])} · ${scMyth(R.rankDisp[0])}</h4>
-   <p><strong>Миф.</strong> ${top.story}</p><p><strong>Как звучит в жизни.</strong> ${top.life}</p>
-   <p><strong>Признаки.</strong> ${top.signs}</p>
-   <p><strong>Драйвер по карте Калера.</strong> ${top.driverText} — ${R.confirmed?'подтверждается вашим профилем драйверов, что усиливает достоверность вывода.':'в профиле драйверов выражен слабее ожидаемого: процесс, вероятно, поддерживается другим механизмом.'}</p>
-   ${R.rankDisp[0]==='almost'?`<p><strong>Тип Сизифа.</strong> ${R.almostMixed?'Смешанный: и срыв на финише, и мгновенное обесценивание достигнутого.':(R.almostType==='almost1'?'Тип 1 — «снова и снова»: камень срывается у вершины.':'Тип 2 — «вершина за вершиной»: камень докатан, но вершина не замечена.')}</p>`:''}
-  </div>
-  <div class="card" style="border-left:5px solid ${sec2.hue}">
-   <h4><span class="pill" style="background:${sec2.hue}">${fmt(R.display[R.rankDisp[1]])}</span>Второй процесс: ${scName(R.rankDisp[1])} · ${scMyth(R.rankDisp[1])}</h4>
-   <p>${sec2.motto}</p><p>${sec2.life}</p>
-   ${combo?`<p style="background:var(--paper-3);border-radius:10px;padding:11px 13px"><strong>Ваша комбинация звучит так:</strong> <em>${combo}</em></p>`:''}
-  </div></section>`;
-
- const drvSection=`<section class="rsec" id="sec-drv" ${D(2)}>
-  <h3>Драйверы: ваши условия «Я ОК, если…»</h3>
-  <p class="tip">Драйвер включается первым в стрессе и длится доли секунды. Он вырос на условных позитивных поглаживаниях детства.</p>
-  <div class="rows" id="drvRows"></div>
-  <div class="card tint" style="border-left:5px solid ${DR[R.drvRank[0]].hue};margin-top:12px">
-   <h4>${DR[R.drvRank[0]].name} · ${fmt(R.drv[R.drvRank[0]])}</h4>
-   <p>${DR[R.drvRank[0]].cond}</p><p>${DR[R.drvRank[0]].text}</p>
-   <p><strong>Практика выхода:</strong> ${DR[R.drvRank[0]].exit}</p>
-   <p class="allow">Разрешение: ${DR[R.drvRank[0]].permission}</p></div></section>`;
-
- const injCards=R.injRank.slice(0,3).map(k=>{const j=INJ[k],s=R.inj[k];
-  const c=s>=70?'#dc2626':s>=52?'#d97706':'#8b86ad';
-  return `<div class="card" style="border-left:5px solid ${c};margin-top:12px">
-   <h4><span class="pill" style="background:${c}">${fmt(s)}</span>${j.name}</h4>
-   <p><em>${j.meta}</em></p>
-   <h5 style="color:${tone(c)}">Три маркера в жизни</h5><ul>${j.marks.map(m=>`<li>${m}</li>`).join('')}</ul>
-   <h5 style="color:${tone(c)}">Откуда это</h5><p>${j.from}</p>
-   <h5 style="color:${tone(c)}">Цена, которую вы платите</h5><p>${j.price}</p>
-   <h5 style="color:var(--emerald-deep)">Разрешение</h5><p class="allow">${j.permission}</p>
-   <h5 style="color:var(--emerald-deep)">Практика на неделю</h5><p>${j.practice}</p></div>`;}).join('');
- const injSection=`<section class="rsec" id="sec-inj" ${D(3)}>
-  <h3>Инъюнкции: глубинные запреты</h3>
-  <p class="tip">Довербальные послания из Ребёнка родителя. Ощущаются не как мысли, а как телесный дискомфорт при попытке поступить иначе. Ниже — развёрнутый разбор трёх ведущих.</p>
-  <div class="rows" id="injRows"></div>${injCards}</section>`;
-
+/* ══════════════ СБОРКА ОТЧЁТА ══════════════ */
+function secHead(title,tip,n){
+ return '<section class="rsec" style="--d:'+(n*.06)+'s"><h3>'+title+'</h3>'+(tip?'<p class="tip">'+tip+'</p>':'');
+}
+function buildHero(R,top,v){
+ return '<div class="printhead"><h1>Сценарный профиль · транзактный анализ</h1><p>'+R.date.toLocaleString('ru-RU')+' · ведущий процесс: '+scName(R.rankDisp[0])+' ('+scMyth(R.rankDisp[0])+') · '+v.t+'</p></div>'+
+ '<div class="hero" style="background:linear-gradient(130deg,'+top.deep+' 0%,'+top.hue+' 55%,#7c3aed 130%)">'+
+ '<div class="hero-flex"><div class="hero-emb">'+svg(top.icon)+'</div><div style="flex:1;min-width:220px">'+
+ '<div class="hero-k">Ведущий сценарный процесс · '+scMyth(R.rankDisp[0])+'</div><h2>'+scName(R.rankDisp[0])+'</h2>'+
+ '<div class="motto">'+top.motto+'</div><div class="badges">'+
+ '<span class="badge">Профиль '+R.clarity+'</span><span class="badge">'+v.t+'</span>'+
+ '<span class="badge">Позиция '+POS[R.posKey].name+'</span>'+
+ '<span class="badge">'+(R.confirmed?'✓ подтверждён драйвером':'∼ драйвер расходится')+'</span>'+
+ '<span class="badge">Доступ: '+accessLabel()+'</span></div></div></div></div>';
+}
+function buildToolbar(){
+ const seg=(id,items,cur)=>'<div class="seg" id="'+id+'">'+items.map(x=>'<button data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+ const sw=(id,label,on)=>'<label class="sw"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'><i></i>'+label+'</label>';
+ return '<div class="toolbar" id="toolbar">'+
+ '<div class="tb-row"><div class="tb"><label for="tbSort">Сортировка</label><select id="tbSort">'+
+ '<option value="score">по силе</option><option value="group">по группам</option><option value="name">по названию</option></select></div>'+
+ '<div class="tb"><label for="tbTh">Порог</label><input type="range" id="tbTh" min="0" max="100" step="5" value="'+UI.threshold+'"><span class="tbval" id="tbThV">'+UI.threshold+'</span></div>'+
+ seg('tbChart',[['bars','Столбцы'],['radar','Круг']],UI.chart)+
+ seg('tbFormat',[['percent','0–100'],['number','число']],UI.format)+'</div>'+
+ '<div class="tb-row">'+sw('tbSig','только значимые',UI.onlySig)+sw('tbTips','пояснения',UI.tips)+sw('tbGrid','сетка',UI.grid==='on')+sw('tbAnim','анимации',UI.anim==='on')+
+ '<div class="tb"><label for="tbScale">Масштаб</label><input type="range" id="tbScale" min="80" max="130" step="5" value="'+UI.scale+'"><span class="tbval" id="tbScaleV">'+UI.scale+'%</span></div>'+
+ seg('tbDensity',[['compact','компакт'],['normal','обычно'],['spacious','простор']],UI.density)+'</div>'+
+ '<div class="tb-row"><div class="tb"><label for="tbTheme">Тема</label><select id="tbTheme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div>'+
+ '<div class="tb"><label for="tbAccent">Акцент</label><select id="tbAccent"><option value="indigo">Индиго</option><option value="magenta">Маджента</option><option value="emerald">Изумруд</option><option value="amber">Янтарь</option></select></div>'+
+ '<button class="btn small" id="tbPdf">📄 Печать / PDF</button>'+
+ '<button class="btn ghost small" id="tbCopy">📋 Сводка</button>'+
+ '<button class="btn ghost small" id="tbReset">⟲ Сбросить вид</button>'+
+ '<button class="btn ghost small" id="tbRestart">↺ Пройти заново</button></div></div>';
+}
+function buildProc(R,top,sec2,cl,combo){
+ return secHead('Сценарный профиль: шесть процессов','Каждый процесс — способ проживать время. Показатели 0–100: насколько паттерн определяет вашу жизнь сейчас. '+cl.d,1)+
+ '<div class="chartwrap" id="chartWrap"></div>'+
+ '<div class="card tint" style="border-left:5px solid '+top.hue+'">'+
+ '<h4><span class="pill" style="background:'+top.hue+'">'+fmt(R.display[R.rankDisp[0]])+'</span>'+scName(R.rankDisp[0])+' · '+scMyth(R.rankDisp[0])+'</h4>'+
+ '<p><strong>Миф.</strong> '+top.story+'</p><p><strong>Как звучит в жизни.</strong> '+top.life+'</p><p><strong>Признаки.</strong> '+top.signs+'</p>'+
+ '<p><strong>Драйвер по карте Калера.</strong> '+top.driverText+' — '+(R.confirmed?'подтверждается вашим профилем драйверов, что усиливает достоверность вывода.':'в профиле драйверов выражен слабее ожидаемого: процесс, вероятно, поддерживается другим механизмом.')+'</p>'+
+ (R.rankDisp[0]==='almost'?'<p><strong>Тип Сизифа.</strong> '+(R.almostMixed?'Смешанный: и срыв на финише, и мгновенное обесценивание достигнутого.':(R.almostType==='almost1'?'Тип 1 — «снова и снова»: камень срывается у вершины.':'Тип 2 — «вершина за вершиной»: камень докатан, но вершина не замечена.'))+'</p>':'')+
+ '</div><div class="card" style="border-left:5px solid '+sec2.hue+'">'+
+ '<h4><span class="pill" style="background:'+sec2.hue+'">'+fmt(R.display[R.rankDisp[1]])+'</span>Второй процесс: '+scName(R.rankDisp[1])+' · '+scMyth(R.rankDisp[1])+'</h4>'+
+ '<p>'+sec2.motto+'</p><p>'+sec2.life+'</p>'+
+ (combo?'<p style="background:var(--paper-3);border-radius:10px;padding:11px 13px"><strong>Ваша комбинация звучит так:</strong> <em>'+combo+'</em></p>':'')+
+ '</div></section>';
+}
+function buildDrv(R){
+ const d=DR[R.drvRank[0]];
+ return secHead('Драйверы: ваши условия «Я ОК, если…»','Драйвер включается первым в стрессе и длится доли секунды. Он вырос на условных позитивных поглаживаниях детства.',2)+
+ '<div class="rows" id="drvRows"></div>'+
+ '<div class="card tint" style="border-left:5px solid '+d.hue+';margin-top:12px"><h4>'+d.name+' · '+fmt(R.drv[R.drvRank[0]])+'</h4>'+
+ '<p>'+d.cond+'</p><p>'+d.text+'</p><p><strong>Практика выхода:</strong> '+d.exit+'</p>'+
+ '<p class="allow">Разрешение: '+d.permission+'</p></div></section>';
+}
+function buildInj(R){
+ const cards=R.injRank.slice(0,3).map(k=>{
+  const j=INJ[k],s=R.inj[k],c=s>=70?'#dc2626':(s>=52?'#d97706':'#8b86ad');
+  return '<div class="card" style="border-left:5px solid '+c+';margin-top:12px">'+
+  '<h4><span class="pill" style="background:'+c+'">'+fmt(s)+'</span>'+j.name+'</h4><p><em>'+j.meta+'</em></p>'+
+  '<h5 style="color:'+tone(c)+'">Три маркера в жизни</h5><ul>'+j.marks.map(m=>'<li>'+m+'</li>').join('')+'</ul>'+
+  '<h5 style="color:'+tone(c)+'">Откуда это</h5><p>'+j.from+'</p>'+
+  '<h5 style="color:'+tone(c)+'">Цена, которую вы платите</h5><p>'+j.price+'</p>'+
+  '<h5 style="color:var(--emerald-deep)">Разрешение</h5><p class="allow">'+j.permission+'</p>'+
+  '<h5 style="color:var(--emerald-deep)">Практика на неделю</h5><p>'+j.practice+'</p></div>';}).join('');
+ return secHead('Инъюнкции: глубинные запреты','Довербальные послания из Ребёнка родителя. Ощущаются не как мысли, а как телесный дискомфорт при попытке поступить иначе. Ниже — развёрнутый разбор трёх ведущих.',3)+
+ '<div class="rows" id="injRows"></div>'+cards+'</section>';
+}
+function buildPos(R,v){
  const chain=[
-  {n:1,t:'Драйвер',c:'#4f46e5',s:`${DR[R.drvRank[0]].name}: «${DR[R.drvRank[0]].cond}». Вы мобилизуетесь.`},
-  {n:2,t:'Стоппер',c:'#0891b2',s:`Условие не выполнено → включается «${INJ[R.injRank[0]].name}». Позиция Я−Ты+, чувство: ${RACK[R.rkKey].name.toLowerCase()}.`},
+  {n:1,t:'Драйвер',c:'#4f46e5',s:DR[R.drvRank[0]].name+': «'+DR[R.drvRank[0]].cond+'». Вы мобилизуетесь.'},
+  {n:2,t:'Стоппер',c:'#0891b2',s:'Условие не выполнено → включается «'+INJ[R.injRank[0]].name+'». Позиция Я−Ты+, чувство: '+RACK[R.rkKey].name.toLowerCase()+'.'},
   {n:3,t:'Обвинитель',c:'#dc2626',s:'«Это их вина» — Я+Ты−. Ответственность выносится наружу, рэкетное чувство получает оправдание.'},
   {n:4,t:'Разочарованный',c:'#5b21b6',s:'«Всё бессмысленно» — Я−Ты−. Сценарий подтверждён, собрана ещё одна «марка».'}];
- const posSection=`<section class="rsec" id="sec-pos" ${D(4)}>
-  <h3>Жизненная позиция, рэкет и минискрипт</h3>
-  <p class="tip">ОК-коррал Франклина Эрнста: четыре базовые позиции. Единственная полностью опирающаяся на реальность — Я+ Ты+.</p>
-  <div class="corral">${POS_ORDER.map(k=>{const p=POS[k],on=k===R.posKey;
-   return `<div class="cq ${on?'on':''}" style="border-left-color:${p.hue}"><b style="color:${tone(p.hue)}">${p.name}</b>
-   <span>${p.title}</span><div class="v" style="color:${tone(p.hue)}">${fmt(R.pos[k])}</div>
-   ${on?`<p style="font-size:12.8px;margin-top:8px;color:var(--ink-2)">${p.text}</p>`:''}</div>`;}).join('')}</div>
-  <div class="card tint" style="border-left:5px solid ${RACK[R.rkKey].hue};margin-top:14px">
-   <h4>Привычное (рэкетное) чувство: ${RACK[R.rkKey].name} · ${fmt(R.rk[R.rkKey])}</h4>
-   <p>${RACK[R.rkKey].text}</p><p><strong>Что под ним:</strong> ${RACK[R.rkKey].auth}</p>
-   <p style="font-size:13px;color:var(--muted)">Рэкетное чувство не завершает ситуацию — поэтому игра повторяется. Подлинное чувство ситуацию закрывает.</p></div>
-  <div class="card" style="border-left:5px solid #7c3aed;margin-top:14px">
-   <h4>Ваш минискрипт Калера</h4>
-   <p style="font-size:13px;color:var(--muted)">За секунды проигрывается весь сценарий — и подкрепляется. Выход возможен из любой позиции.</p>
-   <div class="chain">${chain.map(c=>`<div class="cn" style="background:linear-gradient(135deg,${c.c},${c.c}cc)"><div class="n">${c.n}</div><div><b>${c.t}</b><span>${c.s}</span></div></div>`).join('')}</div></div>
-  <div class="card tint" style="border-left:5px solid ${v.c};margin-top:14px">
-   <h4 style="color:${tone(v.c)}">${v.t} · индекс достижения ${fmt(R.vec)}</h4><p>${v.d}</p>
-   <p style="font-size:12.6px;color:var(--muted)">Индекс построен на двух критериях Берна: доводите ли вы до конца собственные решения и знаете ли, что делать при срыве плана.</p></div></section>`;
-
- const pairsSection=R.pairs.length?`<section class="rsec" id="sec-pairs" ${D(5)}>
-  <h3>Сценарные связки вашего профиля</h3>
-  <p class="tip">Там, где инъюнкция, драйвер и процесс сходятся, сценарий держится особенно крепко. Это точки приложения силы.</p>
-  ${R.pairs.map(p=>`<div class="card" style="border-left:5px solid #7c3aed">
-   <h4>${INJ[p.i].name} + ${DR[p.d].name}</h4><p>${p.t}</p>
-   <p style="font-size:12.4px;color:var(--muted)">Инъюнкция ${fmt(p.injScore)} · драйвер ${fmt(p.drvScore)}</p></div>`).join('')}</section>`:'';
-
- const allowRows=[...R.injRank.slice(0,3).map(k=>[INJ[k].name,INJ[k].permission]),
-  ...R.drvRank.slice(0,2).map(k=>[DR[k].name,DR[k].permission]),[scName(R.rankDisp[0]),top.permission]];
- const allowSection=`<section class="rsec" id="sec-allow" ${D(6)}>
-  <h3>Ваши персональные разрешения</h3>
-  <p class="tip">Разрешение — не приказ, а лицензия: вы можете воспользоваться ею, когда захотите. Без «если» и «но».</p>
-  <table class="tbl"><thead><tr><th>Вместо…</th><th>Разрешение</th></tr></thead>
-  <tbody>${allowRows.map(r=>`<tr><td>${r[0]}</td><td class="allow">${r[1]}</td></tr>`).join('')}</tbody></table></section>`;
-
- const exitSection=`<section class="rsec" id="sec-exit" ${D(7)}>
-  <h3>Выход из сценария</h3>
-  <p class="tip">Процесс ломается проще всего: осознать паттерн и один раз поступить вопреки под контролем Взрослого. Каждый такой раз ослабляет паттерн для будущего.</p>
-  <div class="card tint" style="border-left:5px solid ${top.hue}">
-   <h4>Ломка вашего процесса «${scName(R.rankDisp[0])}»</h4>
-   <div class="steps">${top.exit.map(e=>`<div class="step"><div><b>${e}</b></div></div>`).join('')}</div></div>
-  <div class="card"><h4>Общий план работы со сценарием</h4><div class="steps">
-   <div class="step"><div><b>Осознание · 1–2 недели</b><span>Дневник сценарных моментов: что произошло → что почувствовал → что сделал → какой паттерн сработал. Цель — замечать, а не менять.</span></div></div>
-   <div class="step"><div><b>Деконтаминация · 2–4 недели</b><span>Вопрос Взрослого к каждой ведущей инъюнкции: «Это правда обо мне сейчас — или эхо детства?»</span></div></div>
-   <div class="step"><div><b>Разрешения · постоянно</b><span>Читайте свои разрешения вслух утром. Сильный дискомфорт — знак, что драйвер прикрывает более серьёзное решение.</span></div></div>
-   <div class="step"><div><b>Новое решение · 1–3 месяца</b><span>«Раньше я решил, что… Теперь, как взрослый, я решаю, что…» Ранние решения обратимы — это ядро ТА.</span></div></div>
-   <div class="step"><div><b>Замена поглаживаний · постоянно</b><span>Сценарий давал интенсивные поглаживания. Найдите новые источники, иначе Ребёнок вернёт старый способ.</span></div></div>
-  </div></div>
-  <div class="card"><h4>Контракт на изменение</h4>
-   <p style="font-size:13px;color:var(--muted)">По Стайнеру: позитивно, осуществимо, наблюдаемо, безопасно, из Взрослого в союзе со Свободным Ребёнком.</p>
-   <div class="contract">
-    <div class="field"><label for="ctA">Что я начинаю делать</label><input id="ctA" placeholder="Я разрешаю себе отдыхать до завершения списка"></div>
-    <div class="field"><label for="ctB">Конкретное действие и когда</label><input id="ctB" placeholder="Каждый день в 19:00 — 20 минут без задач"></div>
-    <div class="field"><label for="ctC">Как поймём, что получилось</label><input id="ctC" placeholder="К концу недели 5 из 7 запланированных вечеров"></div>
-    <div class="field"><label for="ctD">Поддержка и план при срыве</label><input id="ctD" placeholder="Партнёр; при срыве не ругаю себя, а анализирую триггер"></div>
-   </div>
-   <div class="btnrow" style="margin-top:12px"><button class="btn" id="ctBuild">Собрать контракт</button>
-   <button class="btn ghost" id="ctCopy">📋 Копировать</button></div>
-   <div class="cout" id="ctOut" style="display:none"></div></div>
-  <div class="card tint"><h4>Три составляющие автономии</h4>
-   <p><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</p>
-   <p><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</p>
-   <p><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</p>
-   <div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div></div></section>`;
-
- const launchSection=`<section class="rsec" id="sec-launch" ${D(8)}><div class="launch">
-  <h3>🚀 Запуск: первая неделя после профиля</h3>
-  <p class="lead">Три шага, которые превращают отчёт в реальные изменения. Не «начать новую жизнь», а сделать три маленьких движения в сторону от паттерна.</p>
-  <div class="steps">
-   <div class="step"><div><b>День 1–2. Перечитать раздел о ведущем процессе</b><span>Найти в памяти три случая за последнюю неделю, где он сработал. Записать: что произошло → что почувствовали → что сделали → какой паттерн.</span></div></div>
-   <div class="step"><div><b>День 3–5. Выбрать один шаг из «Ломки процесса»</b><span>Делать его каждый день. Не «всё изменить», а один конкретный паттерн.</span></div></div>
-   <div class="step"><div><b>День 6–7. Заключить контракт с собой</b><span>Использовать форму выше. Пересмотреть через месяц: что сработало, что нет, что изменить.</span></div></div>
-  </div>
-  <p style="font-size:13px;color:var(--muted);margin-top:14px">Если возникает сильное сопротивление — это сигнал, что драйвер прикрывает более глубокое решение. Имеет смысл обратиться к сертифицированному ТА-терапевту.</p>
- </div></section>`;
-
- const theorySection=`<section class="rsec" id="sec-theory" ${D(9)}>
-  <h3>Справка: шесть сценарных процессов</h3>
-  <p class="tip">Краткая карта всех мифов — чтобы узнавать свой паттерн в моменте и вспоминать выход.</p>
-  <div class="myths">${SC_ORDER.map(k=>mythCard(k,true)).join('')}</div></section>`;
-
- const dreamSection=`<section class="rsec" id="sec-dream" ${D(10)}>
-  <h3>ТА-анализ ваших снов</h3>
-  <p class="tip">Сновидение — ближайший доступный путь к сценарному протоколу. Скопируйте промпт, загрузите его вместе с PDF-отчётом в ИИ-агента и опишите сон.</p>
-  <div class="prompt"><button class="copy" id="dreamCopy">📋 Копировать</button>${escapeHTML(DREAM_PROMPT)}</div></section>`;
-
- const exportBar=`<div class="export">
-  <button class="btn" id="exPdf">📄 Печать / PDF</button>
-  <button class="btn ghost" id="exShare">📤 Поделиться</button>
-  <button class="btn ghost" id="exTxt">⬇︎ Текстовый файл</button>
-  <button class="btn ghost" id="exHome">📖 Вернуться к теории</button></div>`;
-
- $('resHost').innerHTML=hero+toolbar+procSection+drvSection+injSection+posSection+pairsSection+allowSection+exitSection+launchSection+theorySection+dreamSection+exportBar;
+ const corral=POS_ORDER.map(k=>{const p=POS[k],on=k===R.posKey;
+  return '<div class="cq '+(on?'on':'')+'" style="border-left-color:'+p.hue+'"><b style="color:'+tone(p.hue)+'">'+p.name+'</b><span>'+p.title+'</span>'+
+  '<div class="v" style="color:'+tone(p.hue)+'">'+fmt(R.pos[k])+'</div>'+(on?'<p style="font-size:12.8px;margin-top:8px;color:var(--ink-2)">'+p.text+'</p>':'')+'</div>';}).join('');
+ return secHead('Жизненная позиция, рэкет и минискрипт','ОК-коррал Франклина Эрнста: четыре базовые позиции. Единственная полностью опирающаяся на реальность — Я+ Ты+.',4)+
+ '<div class="corral">'+corral+'</div>'+
+ '<div class="card tint" style="border-left:5px solid '+RACK[R.rkKey].hue+';margin-top:14px">'+
+ '<h4>Привычное (рэкетное) чувство: '+RACK[R.rkKey].name+' · '+fmt(R.rk[R.rkKey])+'</h4>'+
+ '<p>'+RACK[R.rkKey].text+'</p><p><strong>Что под ним:</strong> '+RACK[R.rkKey].auth+'</p>'+
+ '<p style="font-size:13px;color:var(--muted)">Рэкетное чувство не завершает ситуацию — поэтому игра повторяется. Подлинное чувство ситуацию закрывает.</p></div>'+
+ '<div class="card" style="border-left:5px solid #7c3aed;margin-top:14px"><h4>Ваш минискрипт Калера</h4>'+
+ '<p style="font-size:13px;color:var(--muted)">За секунды проигрывается весь сценарий — и подкрепляется. Выход возможен из любой позиции.</p>'+
+ '<div class="chain">'+chain.map(c=>'<div class="cn" style="background:linear-gradient(135deg,'+c.c+','+c.c+'cc)"><div class="n">'+c.n+'</div><div><b>'+c.t+'</b><span>'+c.s+'</span></div></div>').join('')+'</div></div>'+
+ '<div class="card tint" style="border-left:5px solid '+v.c+';margin-top:14px">'+
+ '<h4 style="color:'+tone(v.c)+'">'+v.t+' · индекс достижения '+fmt(R.vec)+'</h4><p>'+v.d+'</p>'+
+ '<p style="font-size:12.6px;color:var(--muted)">Индекс построен на двух критериях Берна: доводите ли вы до конца собственные решения и знаете ли, что делать при срыве плана.</p></div></section>';
+}
+function buildPairs(R){
+ if(!R.pairs.length)return '';
+ return secHead('Сценарные связки вашего профиля','Там, где инъюнкция, драйвер и процесс сходятся, сценарий держится особенно крепко. Это точки приложения силы.',5)+
+ R.pairs.map(p=>'<div class="card" style="border-left:5px solid #7c3aed"><h4>'+INJ[p.i].name+' + '+DR[p.d].name+'</h4><p>'+p.t+'</p>'+
+ '<p style="font-size:12.4px;color:var(--muted)">Инъюнкция '+fmt(p.injScore)+' · драйвер '+fmt(p.drvScore)+'</p></div>').join('')+'</section>';
+}
+function buildAllow(R,top){
+ const rows=R.injRank.slice(0,3).map(k=>[INJ[k].name,INJ[k].permission])
+  .concat(R.drvRank.slice(0,2).map(k=>[DR[k].name,DR[k].permission]))
+  .concat([[scName(R.rankDisp[0]),top.permission]]);
+ return secHead('Ваши персональные разрешения','Разрешение — не приказ, а лицензия: вы можете воспользоваться ею, когда захотите. Без «если» и «но».',6)+
+ '<table class="tbl"><thead><tr><th>Вместо…</th><th>Разрешение</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td>'+r[0]+'</td><td class="allow">'+r[1]+'</td></tr>').join('')+'</tbody></table></section>';
+}
+function buildExit(R,top){
+ const fields=[['ctA','Что я начинаю делать','Я разрешаю себе отдыхать до завершения списка',CONTRACT.a],
+  ['ctB','Конкретное действие и когда','Каждый день в 19:00 — 20 минут без задач',CONTRACT.b],
+  ['ctC','Как поймём, что получилось','К концу недели 5 из 7 запланированных вечеров',CONTRACT.c],
+  ['ctD','Поддержка и план при срыве','Партнёр; при срыве не ругаю себя, а анализирую триггер',CONTRACT.d]];
+ return secHead('Выход из сценария','Процесс ломается проще всего: осознать паттерн и один раз поступить вопреки под контролем Взрослого. Каждый такой раз ослабляет паттерн для будущего.',7)+
+ '<div class="card tint" style="border-left:5px solid '+top.hue+'"><h4>Ломка вашего процесса «'+scName(R.rankDisp[0])+'»</h4>'+
+ '<div class="steps">'+top.exit.map(e=>'<div class="step"><div><b>'+e+'</b></div></div>').join('')+'</div></div>'+
+ '<div class="card"><h4>Общий план работы со сценарием</h4><div class="steps">'+
+ '<div class="step"><div><b>Осознание · 1–2 недели</b><span>Дневник сценарных моментов: что произошло → что почувствовал → что сделал → какой паттерн сработал. Цель — замечать, а не менять.</span></div></div>'+
+ '<div class="step"><div><b>Деконтаминация · 2–4 недели</b><span>Вопрос Взрослого к каждой ведущей инъюнкции: «Это правда обо мне сейчас — или эхо детства?»</span></div></div>'+
+ '<div class="step"><div><b>Разрешения · постоянно</b><span>Читайте свои разрешения вслух утром. Сильный дискомфорт — знак, что драйвер прикрывает более серьёзное решение.</span></div></div>'+
+ '<div class="step"><div><b>Новое решение · 1–3 месяца</b><span>«Раньше я решил, что… Теперь, как взрослый, я решаю, что…» Ранние решения обратимы — это ядро ТА.</span></div></div>'+
+ '<div class="step"><div><b>Замена поглаживаний · постоянно</b><span>Сценарий давал интенсивные поглаживания. Найдите новые источники, иначе Ребёнок вернёт старый способ.</span></div></div>'+
+ '</div></div>'+
+ '<div class="card"><h4>Контракт на изменение</h4>'+
+ '<p style="font-size:13px;color:var(--muted)">По Стайнеру: позитивно, осуществимо, наблюдаемо, безопасно, из Взрослого в союзе со Свободным Ребёнком.</p>'+
+ '<div class="contract">'+fields.map(f=>'<div class="field"><label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" placeholder="'+f[2]+'" value="'+escapeHTML(f[3])+'"></div>').join('')+'</div>'+
+ '<div class="btnrow" style="margin-top:12px"><button class="btn" id="ctBuild">Собрать контракт</button><button class="btn ghost" id="ctCopy">📋 Копировать</button></div>'+
+ '<div class="cout" id="ctOut" style="display:'+(CONTRACT.txt?'block':'none')+'">'+escapeHTML(CONTRACT.txt)+'</div></div>'+
+ '<div class="card tint"><h4>Три составляющие автономии</h4>'+
+ '<p><strong>Осознание</strong> — видеть и слышать так, как видите вы, а не как вас научили.</p>'+
+ '<p><strong>Спонтанность</strong> — свободно выбирать эго-состояние для реакции.</p>'+
+ '<p><strong>Близость</strong> — прямой обмен подлинными чувствами без игр.</p>'+
+ '<div class="quote">«Сначала почувствуйте себя лучше, а уж потом посмотрим, хотите ли вы по-прежнему измениться.» — Эрик Берн</div></div></section>';
+}
+function buildLaunch(){
+ return '<section class="rsec" style="--d:.48s"><div class="launch"><h3>🚀 Запуск: первая неделя после профиля</h3>'+
+ '<p class="lead">Три шага, которые превращают отчёт в реальные изменения. Не «начать новую жизнь», а сделать три маленьких движения в сторону от паттерна.</p>'+
+ '<div class="steps">'+
+ '<div class="step"><div><b>День 1–2. Перечитать раздел о ведущем процессе</b><span>Найти в памяти три случая за последнюю неделю, где он сработал. Записать: что произошло → что почувствовали → что сделали → какой паттерн.</span></div></div>'+
+ '<div class="step"><div><b>День 3–5. Выбрать один шаг из «Ломки процесса»</b><span>Делать его каждый день. Не «всё изменить», а один конкретный паттерн.</span></div></div>'+
+ '<div class="step"><div><b>День 6–7. Заключить контракт с собой</b><span>Использовать форму выше. Пересмотреть через месяц: что сработало, что нет, что изменить.</span></div></div>'+
+ '</div><p style="font-size:13px;color:var(--muted);margin-top:14px">Если возникает сильное сопротивление — это сигнал, что драйвер прикрывает более глубокое решение. Имеет смысл обратиться к сертифицированному ТА-терапевту.</p></div></section>';
+}
+function buildTheoryRef(){
+ return secHead('Справка: шесть сценарных процессов','Краткая карта всех мифов — чтобы узнавать свой паттерн в моменте и вспоминать выход.',9)+
+ '<div class="myths">'+SC_ORDER.map(k=>mythCard(k,true)).join('')+'</div></section>';
+}
+function buildDream(){
+ return secHead('ТА-анализ ваших снов','Сновидение — ближайший доступный путь к сценарному протоколу. Скопируйте промпт, загрузите его вместе с PDF-отчётом в ИИ-агента и опишите сон.',10)+
+ '<div class="prompt"><button class="copy" id="dreamCopy">📋 Копировать</button>'+escapeHTML(DREAM_PROMPT)+'</div></section>';
+}
+function renderResults(){
+ if(!RESULT)return;
+ const R=RESULT,top=scOf(R.rankDisp[0]),sec2=scOf(R.rankDisp[1]),v=VECTORS[R.vector],cl=CLARITY[R.clarity];
+ $('resHost').innerHTML=buildHero(R,top,v)+buildToolbar()+buildProc(R,top,sec2,cl,comboText())+
+  buildDrv(R)+buildInj(R)+buildPos(R,v)+buildPairs(R)+buildAllow(R,top)+buildExit(R,top)+
+  buildLaunch()+buildTheoryRef()+buildDream()+
+  '<div class="export"><button class="btn" id="exPdf">📄 Печать / PDF</button>'+
+  '<button class="btn ghost" id="exShare">📤 Поделиться</button>'+
+  '<button class="btn ghost" id="exTxt">⬇︎ Текстовый файл</button>'+
+  '<button class="btn ghost" id="exHome">📖 Вернуться к теории</button></div>';
  paintChart();paintRows();wireResults();
 }
 function paintChart(){
  const w=$('chartWrap');if(!w)return;
- const legend=`<div class="legend">${SC_DISPLAY.map(k=>{const s=scOf(k);
-  return `<span class="lg"><i style="background:${s.hue}"></i>${scMyth(k)} · ${scName(k)}</span>`;}).join('')}</div>`;
+ const legend='<div class="legend">'+SC_DISPLAY.map(k=>{const s=scOf(k);
+  return '<span class="lg"><i style="background:'+s.hue+'"></i>'+scMyth(k)+' · '+scName(k)+'</span>';}).join('')+'</div>';
  w.innerHTML=(UI.chart==='radar'?radarSVG():'<div class="rows" id="procRows"></div>')+legend;
 }
 function sortKeys(keys,kind){
- const val=k=>kind==='proc'?RESULT.display[k]:kind==='drv'?RESULT.drv[k]:RESULT.inj[k];
- const nm=k=>kind==='proc'?scName(k):kind==='drv'?DR[k].name:INJ[k].name;
+ const val=k=>kind==='proc'?RESULT.display[k]:(kind==='drv'?RESULT.drv[k]:RESULT.inj[k]);
+ const nm=k=>kind==='proc'?scName(k):(kind==='drv'?DR[k].name:INJ[k].name);
  const arr=keys.slice();
  if(UI.sort==='name')arr.sort((a,b)=>nm(a).localeCompare(nm(b),'ru'));
  else if(UI.sort==='group')arr.sort((a,b)=>((val(a)>=UI.threshold?0:1)-(val(b)>=UI.threshold?0:1))||val(b)-val(a));
@@ -1626,7 +1573,7 @@ function sortKeys(keys,kind){
 }
 function paintRows(){
  const put=(id,keys,kind)=>{const el=$(id);if(!el)return;
-  el.innerHTML=sortKeys(keys,kind).map((k,i)=>rowHTML(kind,k,kind==='proc'?RESULT.display[k]:kind==='drv'?RESULT.drv[k]:RESULT.inj[k],UI.sort==='score'?i+1:0)).join('');
+  el.innerHTML=sortKeys(keys,kind).map((k,i)=>rowHTML(kind,k,kind==='proc'?RESULT.display[k]:(kind==='drv'?RESULT.drv[k]:RESULT.inj[k]),UI.sort==='score'?i+1:0)).join('');
   animateBars(el);};
  put('procRows',SC_DISPLAY,'proc');put('drvRows',DR_ORDER,'drv');put('injRows',INJ_ORDER,'inj');
 }
@@ -1635,55 +1582,52 @@ function wireResults(){
  $('tbSort').addEventListener('change',e=>{UI.sort=e.target.value;paintRows();save();});
  $('tbTh').addEventListener('input',e=>{UI.threshold=+e.target.value;$('tbThV').textContent=UI.threshold;paintRows();save();});
  $('tbChart').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  UI.chart=b.dataset.c;$('tbChart').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  UI.chart=b.dataset.v;$('tbChart').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   paintChart();paintRows();save();}));
  $('tbFormat').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  UI.format=b.dataset.f;save();renderResults();}));
+  UI.format=b.dataset.v;save();renderResults();}));
  $('tbSig').addEventListener('change',e=>{UI.onlySig=e.target.checked;paintRows();save();});
  $('tbTips').addEventListener('change',e=>{UI.tips=e.target.checked;
-  document.querySelectorAll('#resHost .tip').forEach(t=>t.style.display=UI.tips?'':'none');save();});
+  document.querySelectorAll('#resHost .tip').forEach(t=>{t.style.display=UI.tips?'':'none';});save();});
  $('tbGrid').addEventListener('change',e=>{UI.grid=e.target.checked?'on':'off';applyUI();paintChart();paintRows();save();});
  $('tbAnim').addEventListener('change',e=>{UI.anim=e.target.checked?'on':'off';applyUI();save();});
  $('tbScale').addEventListener('input',e=>{UI.scale=+e.target.value;$('tbScaleV').textContent=UI.scale+'%';applyUI();save();});
  $('tbDensity').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  UI.density=b.dataset.d;$('tbDensity').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyUI();save();}));
+  UI.density=b.dataset.v;$('tbDensity').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyUI();save();}));
  $('tbTheme').addEventListener('change',e=>{UI.theme=e.target.value;applyUI();save();renderResults();});
  $('tbAccent').addEventListener('change',e=>{UI.accent=e.target.value;applyUI();save();});
  $('tbPdf').addEventListener('click',()=>window.print());
  $('exPdf').addEventListener('click',()=>window.print());
  $('tbCopy').addEventListener('click',()=>copyText(summaryText(),'Сводка скопирована'));
  $('tbReset').addEventListener('click',()=>{
-  Object.assign(UI,{sort:'score',threshold:55,chart:'bars',onlySig:false,tips:true,scale:100,density:'normal',format:'percent',grid:'on',anim:'on'});
+  UI.sort='score';UI.threshold=55;UI.chart='bars';UI.onlySig=false;UI.tips=true;UI.scale=100;
+  UI.density='normal';UI.format='percent';UI.grid='on';UI.anim='on';
   applyUI();save();renderResults();toast('Вид сброшен к исходному');});
  $('tbRestart').addEventListener('click',()=>{
   if(confirm('Начать заново? Ответы будут удалены, доступ сохранится.')){
-   wipeProgress();$('stRes').disabled=true;refreshStart();go('home');toast('Готово — можно начинать заново');}});
+   resetProgress();$('stRes').disabled=true;refreshStart();go('home');toast('Готово — можно начинать заново');}});
  $('exShare').addEventListener('click',()=>{
   if(navigator.share)navigator.share({title:'Мой сценарный профиль',text:summaryText()}).catch(()=>{});
   else downloadTxt();});
  $('exTxt').addEventListener('click',downloadTxt);
  $('exHome').addEventListener('click',()=>go('home'));
  $('dreamCopy').addEventListener('click',function(){copyText(DREAM_PROMPT,'Промпт скопирован',this);});
+ ['ctA','ctB','ctC','ctD'].forEach(id=>$(id).addEventListener('input',e=>{
+  CONTRACT[id.slice(2).toLowerCase()]=e.target.value;save();}));
  $('ctBuild').addEventListener('click',()=>{
   const g=id=>$(id).value.trim()||'—';
-  const txt=`КОНТРАКТ НА ИЗМЕНЕНИЕ (ТА)
-Дата: ${new Date().toLocaleDateString('ru-RU')}
-Сценарный процесс: ${scName(RESULT.rankDisp[0])} (${scMyth(RESULT.rankDisp[0])})
-Разрешение: ${scOf(RESULT.rankDisp[0]).permission}
-
-1. Что я начинаю делать: ${g('ctA')}
-2. Конкретное действие и когда: ${g('ctB')}
-3. Как поймём, что получилось: ${g('ctC')}
-4. Поддержка и план при срыве: ${g('ctD')}
-
-Проверка: позитивно ✓ · зависит от меня ✓ · наблюдаемо ✓ · безопасно ✓ · из Взрослого ✓`;
-  const o=$('ctOut');o.textContent=txt;o.style.display='block';o.dataset.txt=txt;toast('Контракт собран');});
+  CONTRACT.txt='КОНТРАКТ НА ИЗМЕНЕНИЕ (ТА)\nДата: '+new Date().toLocaleDateString('ru-RU')+
+   '\nСценарный процесс: '+scName(RESULT.rankDisp[0])+' ('+scMyth(RESULT.rankDisp[0])+')'+
+   '\nРазрешение: '+scOf(RESULT.rankDisp[0]).permission+
+   '\n\n1. Что я начинаю делать: '+g('ctA')+'\n2. Конкретное действие и когда: '+g('ctB')+
+   '\n3. Как поймём, что получилось: '+g('ctC')+'\n4. Поддержка и план при срыве: '+g('ctD')+
+   '\n\nПроверка: позитивно ✓ · зависит от меня ✓ · наблюдаемо ✓ · безопасно ✓ · из Взрослого ✓';
+  const o=$('ctOut');o.textContent=CONTRACT.txt;o.style.display='block';save();toast('Контракт собран');});
  $('ctCopy').addEventListener('click',()=>{
-  const o=$('ctOut');if(!o.dataset.txt){toast('Сначала нажмите «Собрать контракт»');return;}
-  copyText(o.dataset.txt,'Контракт скопирован');});
- if(!UI.tips)document.querySelectorAll('#resHost .tip').forEach(t=>t.style.display='none');
+  if(!CONTRACT.txt){toast('Сначала нажмите «Собрать контракт»');return;}
+  copyText(CONTRACT.txt,'Контракт скопирован');});
+ if(!UI.tips)document.querySelectorAll('#resHost .tip').forEach(t=>{t.style.display='none';});
 }
-function escapeHTML(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 function copyText(t,msg,btn){
  const done=()=>{toast(msg);if(btn){const old=btn.textContent;btn.textContent='✅ Скопировано';btn.classList.add('ok');
   setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok');},2200);}};
@@ -1695,18 +1639,19 @@ function copyText(t,msg,btn){
 }
 function summaryText(){
  const R=RESULT,top=scOf(R.rankDisp[0]);
- let t=`СЦЕНАРНЫЙ ПРОФИЛЬ · транзактный анализ\nДата: ${R.date.toLocaleString('ru-RU')}\n\n`;
- t+=`ВЕДУЩИЙ ПРОЦЕСС: ${scName(R.rankDisp[0])} (${scMyth(R.rankDisp[0])}) — ${R.display[R.rankDisp[0]]}/100\n${top.motto}\n`;
- t+=`Второй процесс: ${scName(R.rankDisp[1])} (${scMyth(R.rankDisp[1])}) — ${R.display[R.rankDisp[1]]}/100\n`;
- t+=`Профиль ${R.clarity}; ${R.confirmed?'подтверждён драйвером':'драйвер расходится'}; ${VECTORS[R.vector].t}\n\n--- ПРОЦЕССЫ ---\n`;
- SC_DISPLAY.slice().sort((a,b)=>R.display[b]-R.display[a]).forEach(k=>t+=`${scMyth(k)} · ${scName(k)}: ${R.display[k]}/100\n`);
- t+='\n--- ДРАЙВЕРЫ ---\n';R.drvRank.forEach(k=>t+=`${DR[k].name}: ${R.drv[k]}/100\n`);
- t+='\n--- ИНЪЮНКЦИИ ---\n';R.injRank.forEach(k=>t+=`${INJ[k].name}: ${R.inj[k]}/100\n`);
- t+=`\nПозиция: ${POS[R.posKey].name} (${POS[R.posKey].title})\nРэкетное чувство: ${RACK[R.rkKey].name}\n`;
- t+=`\nРАЗРЕШЕНИЕ: ${top.permission}\n\nВЫХОД ИЗ ПРОЦЕССА:\n`;
- top.exit.forEach((e,i)=>t+=`${i+1}. ${e}\n`);
+ let t='СЦЕНАРНЫЙ ПРОФИЛЬ · транзактный анализ\nДата: '+R.date.toLocaleString('ru-RU')+'\n\n';
+ t+='ВЕДУЩИЙ ПРОЦЕСС: '+scName(R.rankDisp[0])+' ('+scMyth(R.rankDisp[0])+') — '+R.display[R.rankDisp[0]]+'/100\n'+top.motto+'\n';
+ t+='Второй процесс: '+scName(R.rankDisp[1])+' ('+scMyth(R.rankDisp[1])+') — '+R.display[R.rankDisp[1]]+'/100\n';
+ t+='Профиль '+R.clarity+'; '+(R.confirmed?'подтверждён драйвером':'драйвер расходится')+'; '+VECTORS[R.vector].t+'\n\n--- ПРОЦЕССЫ ---\n';
+ SC_DISPLAY.slice().sort((a,b)=>R.display[b]-R.display[a]).forEach(k=>{t+=scMyth(k)+' · '+scName(k)+': '+R.display[k]+'/100\n';});
+ t+='\n--- ДРАЙВЕРЫ ---\n';R.drvRank.forEach(k=>{t+=DR[k].name+': '+R.drv[k]+'/100\n';});
+ t+='\n--- ИНЪЮНКЦИИ ---\n';R.injRank.forEach(k=>{t+=INJ[k].name+': '+R.inj[k]+'/100\n';});
+ t+='\nПозиция: '+POS[R.posKey].name+' ('+POS[R.posKey].title+')\nРэкетное чувство: '+RACK[R.rkKey].name+'\n';
+ t+='\nРАЗРЕШЕНИЕ: '+top.permission+'\n\nВЫХОД ИЗ ПРОЦЕССА:\n';
+ top.exit.forEach((e,i)=>{t+=(i+1)+'. '+e+'\n';});
  t+='\n--- ТРИ ВЕДУЩИЕ ИНЪЮНКЦИИ: ПРАКТИКА ---\n';
- R.injRank.slice(0,3).forEach(k=>t+=`\n${INJ[k].name}\nРазрешение: ${INJ[k].permission}\nПрактика: ${INJ[k].practice}\n`);
+ R.injRank.slice(0,3).forEach(k=>{t+='\n'+INJ[k].name+'\nРазрешение: '+INJ[k].permission+'\nПрактика: '+INJ[k].practice+'\n';});
+ if(CONTRACT.txt)t+='\n'+CONTRACT.txt+'\n';
  t+='\nИнструмент самопознания, не заменяет психотерапию.\n';
  return t;
 }
@@ -1716,97 +1661,307 @@ function downloadTxt(){
  a.href=u;a.download='Сценарный_профиль_'+new Date().toISOString().slice(0,10)+'.txt';
  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('Файл сохранён');
 }
-const DREAM_PROMPT=`Активируй режим «ТА-Аналитик Снов». Ты — эксперт по транзактному анализу Эрика Берна. Анализируй мои сны строго через призму ТА: без мистики, сонников и фрейдизма.
+const DREAM_PROMPT='Активируй режим «ТА-Аналитик Снов». Ты — эксперт по транзактному анализу Эрика Берна. Анализируй мои сны строго через призму ТА: без мистики, сонников и фрейдизма.\n\nПРАВИЛА:\n1. Структурный анализ: распредели персонажей и объекты сна по эго-состояниям (Родитель / Взрослый / Ребёнок), уточни модификации (Критикующий / Заботливый Родитель, Адаптивный / Свободный Ребёнок).\n2. Поиск сценария: определи сценарный процесс (Пока не / После / Никогда / Всегда / Почти тип 1 или 2 / Открытый конец), инъюнкции Гулдингов и драйверы Калера.\n3. Игры и выгоды: найди формулу игры (крючок + клёв = отклик → переключение → смятение → расплата), переключения в треугольнике Карпмана и какие поглаживания получает герой.\n4. Формат: не давай готовых диагнозов. Задавай сократические вопросы, чтобы я сам осознал паттерн. Пересказ может быть неточным — фокусируйся на эмоциях и динамике.\n5. Завершение: предложи конкретный контракт на изменение наяву — позитивный, осуществимый, наблюдаемый, безопасный.\n\nКОНТЕКСТ: я загружу результаты теста сценарного профиля. Если загружу — используй их как основной источник. Мой запрос: связь между снами и реальной жизнью (работа, отношения, страхи).\n\nОтветь только: «Режим активирован. Я готов анализировать ваши сны по Берну. Расскажите свой сон, и мы начнём с поиска эго-состояний ваших персонажей.»';
 
-ПРАВИЛА:
-1. Структурный анализ: распредели персонажей и объекты сна по эго-состояниям (Родитель / Взрослый / Ребёнок), уточни модификации (Критикующий / Заботливый Родитель, Адаптивный / Свободный Ребёнок).
-2. Поиск сценария: определи сценарный процесс (Пока не / После / Никогда / Всегда / Почти тип 1 или 2 / Открытый конец), инъюнкции Гулдингов и драйверы Калера.
-3. Игры и выгоды: найди формулу игры (крючок + клёв = отклик → переключение → смятение → расплата), переключения в треугольнике Карпмана и какие поглаживания получает герой.
-4. Формат: не давай готовых диагнозов. Задавай сократические вопросы, чтобы я сам осознал паттерн. Пересказ может быть неточным — фокусируйся на эмоциях и динамике.
-5. Завершение: предложи конкретный контракт на изменение наяву — позитивный, осуществимый, наблюдаемый, безопасный.
+/* ══════════════ ПРИВАТНОСТЬ ══════════════ */
+function taKeys(){try{return Object.keys(localStorage).filter(k=>k.indexOf('ta_')===0);}catch(e){return [];}}
+function auditRows(){
+ const ext=[],nodes=document.querySelectorAll('script[src],link[rel="stylesheet"],iframe');
+ for(let i=0;i<nodes.length;i++){
+  const u=nodes[i].src||nodes[i].href||'';
+  if(u&&u.indexOf(location.origin)!==0&&u.indexOf('data:')!==0)ext.push(u.replace(/^https?:\/\//,'').split('/')[0]);
+ }
+ const uniq=ext.filter((v,i,a)=>a.indexOf(v)===i);
+ let ck='';try{ck=document.cookie||'';}catch(e){}
+ const keys=taKeys();
+ return [
+  {ok:uniq.length===0,txt:uniq.length===0?'Внешних запросов: 0 — страница не обращается к сторонним сайтам':'Внимание: найдены внешние ресурсы — '+uniq.join(', ')},
+  {ok:!ck,txt:ck?'Cookies обнаружены: '+ck.split(';').length+' шт.':'Cookies не установлены'},
+  {ok:true,txt:'Записей в вашем браузере: '+keys.length+(keys.length?' ('+keys.join(', ')+')':'')},
+  {ok:true,txt:'Полей для e-mail и телефона на странице: '+document.querySelectorAll('input[type=email],input[type=tel]').length}
+ ];
+}
+function paintAudit(){
+ const box=$('auditBox');if(!box)return;
+ box.innerHTML='<div class="audit-t">Проверка в реальном времени</div>'+auditRows().map(r=>
+  '<div class="audit-row"><em>'+(r.ok?'✅':'⚠️')+'</em><span>'+escapeHTML(r.txt)+'</span></div>').join('');
+}
+function exportMyData(){
+ const dump={exported:new Date().toISOString(),
+  note:'Всё, что этот сайт хранил в вашем браузере. Копии на сервере не существует.',storage:{}};
+ taKeys().forEach(k=>{const v=localStorage.getItem(k);
+  try{dump.storage[k]=JSON.parse(v);}catch(e){dump.storage[k]=v;}});
+ const b=new Blob([JSON.stringify(dump,null,2)],{type:'application/json;charset=utf-8'});
+ const u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download='Мои_данные_ТА_'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+ toast('Файл сохранён — это всё, что хранил сайт');
+}
+function eraseEverything(){
+ if(!confirm('Стереть всё с этого устройства?\n\nБудут удалены: ответы на 92 вопроса, сценарный профиль, настройки отчёта, текст контракта, код доступа и офлайн-копия сайта.\n\nВосстановить их будет нельзя — копии на сервере не существует.'))return;
+ try{taKeys().forEach(k=>localStorage.removeItem(k));}catch(e){}
+ try{sessionStorage.clear();}catch(e){}
+ const done=()=>location.replace(CFG.SITE_URL||location.pathname);
+ const jobs=[];
+ try{if(window.caches)jobs.push(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))));}catch(e){}
+ try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))));}catch(e){}
+ if(jobs.length)Promise.all(jobs).then(done).catch(done);else done();
+}
+function openLegal(which){
+ refreshStart();go('home');
+ const head=$(which==='terms'?'termsHead':'privacyHead');
+ const body=$(which==='terms'?'termsBody':'privacyBody');
+ if(head&&body&&!head.classList.contains('open')){head.classList.add('open');body.classList.add('open');}
+ setTimeout(()=>{if(head)head.scrollIntoView({behavior:UI.anim==='on'?'smooth':'auto',block:'center'});},140);
+}
+function fillSeller(){
+ const s=CFG.SELLER||{},set=(id,v)=>{const el=$(id);if(el)el.textContent=v||'—';};
+ set('sgName',s.name);set('sgStatus',s.status);set('sgInn',s.inn);set('sgYear',new Date().getFullYear());
+ const c=[];if(s.email)c.push(s.email);if(s.telegram)c.push(s.telegram);
+ set('sgContact',c.join(' · '));
+}
+function wirePrivacy(){
+ fillSeller();
+ [['privacyHead','privacyBody'],['termsHead','termsBody']].forEach(p=>{
+  const h=$(p[0]),b=$(p[1]);
+  if(h&&b)h.addEventListener('click',()=>{h.classList.toggle('open');b.classList.toggle('open');});
+ });
+ const on=(id,fn)=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();fn();});};
+ on('btnRecheck',()=>{paintAudit();toast('Проверка обновлена');});
+ on('btnExportData',exportMyData);on('footExport',exportMyData);
+ on('btnEraseData',eraseEverything);on('footErase',eraseEverything);
+ on('footPrivacy',()=>openLegal('privacy'));
+ on('footPrivacy2',()=>openLegal('privacy'));
+ on('footTerms',()=>openLegal('terms'));
+ paintAudit();
+}
 
-КОНТЕКСТ: я загружу результаты теста сценарного профиля. Если загружу — используй их как основной источник. Мой запрос: связь между снами и реальной жизнью (работа, отношения, страхи).
-
-Ответь только: «Режим активирован. Я готов анализировать ваши сны по Берну. Расскажите свой сон, и мы начнём с поиска эго-состояний ваших персонажей.»`;
-
-/* ═══════════ ОПЛАТА ═══════════ */
-function unlock(days,label){
- PAY.expires=Date.now()+days*864e5;PAY.discount=100;save();
- toast('✓ '+label);
+/* ══════════════ ОПЛАТА · ЮKassa ══════════════ */
+const getToken=()=>{try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}};
+const setToken=t=>{try{localStorage.setItem(TOKEN_KEY,t);}catch(e){}};
+const clearToken=()=>{try{localStorage.removeItem(TOKEN_KEY);}catch(e){}};
+function tokenExp(t){
+ try{
+  const p=String(t).split('.');if(p.length!==3||p[0]!=='v1')return 0;
+  let b=p[1].replace(/-/g,'+').replace(/_/g,'/');
+  while(b.length%4)b+='=';
+  const bin=atob(b),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const d=JSON.parse(new TextDecoder().decode(bytes));
+  return typeof d.e==='number'?d.e:0;
+ }catch(e){return 0;}
+}
+async function api(route,opts){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const r=await fetch(CFG.API_BASE+route,Object.assign({headers:{'Content-Type':'application/json'},signal:ctrl.signal},opts||{}));
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Ошибка сервера ('+r.status+')');
+  return d;
+ }finally{clearTimeout(timer);}
+}
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function hashCode(code){
+ const n=normCode(code);
+ if(!n)return '';
+ if(!(window.crypto&&window.crypto.subtle))throw new Error('Откройте сайт по адресу https:// — локальный файл не умеет проверять коды');
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n));
+ return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function renderPlans(){
+ $('payPlans').innerHTML=Object.keys(SRV.plans).map(k=>{
+  const p=SRV.plans[k],note=p.note||(CFG.PLANS[k]&&CFG.PLANS[k].note)||'';
+  return '<button class="pay-opt" data-plan="'+k+'"><span><b>'+escapeHTML(p.title)+'</b><small>'+escapeHTML(note)+'</small></span>'+
+   '<span class="price">'+Math.round(+p.amount).toLocaleString('ru-RU')+' ₽</span></button>';}).join('');
+ $('payPlans').querySelectorAll('.pay-opt').forEach(o=>o.addEventListener('click',()=>{
+  PAY.plan=o.dataset.plan;save();startCheckout(PAY.plan);}));
+}
+function openPay(){
+ $('payLead').textContent=CFG.PAYWALL==='block2'
+  ?'Первые два блока бесплатны — вы уже прошли их. Дальше: 12 инъюнкций с развёрнутым разбором, ОК-коррал, минискрипт, персональные разрешения и контракт на изменение.'
+  :'Вы прошли все 92 вопроса. Профиль собран и ждёт вас: шесть процессов, пять драйверов, 12 инъюнкций с развёрнутым разбором, ОК-коррал, минискрипт, персональные разрешения и контракт на изменение.';
+ renderPlans();go('pay');
+}
+function applyToken(tok,kind){
+ const exp=tokenExp(tok);
+ if(exp<=Date.now())return false;
+ setToken(tok);PAY.expires=exp;PAY.kind=kind||'paid';save();return true;
+}
+function grantLocal(days,kind){PAY.expires=Date.now()+days*864e5;PAY.kind=kind;clearToken();save();}
+function afterUnlock(msg){
+ toast('✓ '+msg);refreshStart();
  if(S.done){runAnalysis();return;}
- if(S.b===FREE_BLOCKS-1){showPause(S.b);return;}
+ if(CFG.PAYWALL==='block2'&&S.b===CFG.FREE_BLOCKS-1){showPause(S.b);return;}
  renderQ();go('quiz');
 }
+async function startCheckout(plan){
+ const promo=$('payCode').value.trim();
+ if(SRV.ready){
+  try{
+   toast('Создаём платёж…');
+   const d=await api('/api/checkout',{method:'POST',body:JSON.stringify({plan:plan,promo:promo})});
+   if(d.free&&d.token){applyToken(d.token,'paid');afterUnlock('Промокод принят · доступ открыт');return;}
+   if(!d.confirmationUrl)throw new Error('Шлюз не вернул ссылку на оплату');
+   try{sessionStorage.setItem(PENDING_KEY,d.paymentId);}catch(e){}
+   location.href=d.confirmationUrl;return;
+  }catch(e){toast('Не удалось: '+e.message);return;}
+ }
+ const link=CFG.PAY_LINKS[plan];
+ if(link){
+  window.open(link,'_blank','noopener');
+  toast('Открылась страница оплаты. После оплаты введите код доступа.');
+  setTimeout(()=>$('payCode').focus(),400);
+  return;
+ }
+ toast('Ссылка на оплату ещё не настроена. Введите код доступа или включите демо.');
+}
+async function pollPayment(id,tries){
+ tries=tries||0;
+ try{
+  const d=await api('/api/status?id='+encodeURIComponent(id));
+  if(d.status==='succeeded'&&d.token){applyToken(d.token,'paid');afterUnlock('Оплата получена · доступ открыт');return;}
+  if(d.status==='canceled'){toast('Платёж отменён'+(d.cancellation?': '+d.cancellation:''));return;}
+ }catch(e){}
+ if(tries<20)setTimeout(()=>pollPayment(id,tries+1),2500);
+ else toast('Платёж ещё не подтверждён. Обновите страницу через минуту.');
+}
+async function redeemCode(silent){
+ const raw=$('payCode').value.trim();
+ if(!raw){if(!silent)toast('Введите код');return false;}
+ if(SRV.ready){
+  try{
+   const d=await api('/api/redeem',{method:'POST',body:JSON.stringify({code:raw,plan:PAY.plan||'tripwire'})});
+   if(d.token){applyToken(d.token,'paid');afterUnlock('Код доступа принят');return true;}
+  }catch(e){
+   if(e.message&&e.message.indexOf('Код не найден')===0){if(!silent)toast(e.message);return false;}
+  }
+ }
+ try{
+  const h=await hashCode(raw);
+  if(h&&CFG.CODE_HASHES.indexOf(h)>=0){
+   $('payCode').value='';
+   grantLocal(CFG.ACCESS_DAYS,'code');
+   afterUnlock('Код принят · доступ на '+CFG.ACCESS_DAYS+' дней');
+   return true;
+  }
+  if(!silent)toast('Код не найден. Проверьте написание или включите демо.');
+ }catch(e){if(!silent)toast(e.message);}
+ return false;
+}
 function wirePay(){
- document.querySelectorAll('#v-pay .pay-opt').forEach(o=>o.addEventListener('click',()=>{
-  PAY.plan=o.dataset.plan;save();
-  $('payMsg').textContent=`Тариф «${o.querySelector('b').textContent}». Демо-режим: реальное списание не производится, доступ откроется сразу.`;
-  $('payModal').classList.add('on');}));
- document.querySelectorAll('#payModal .pay-opt').forEach(o=>o.addEventListener('click',()=>{
-  PAY.method=o.dataset.method;save();
-  $('payModal').classList.remove('on');
-  unlock(PAY.plan==='pro'?365:30,'Оплата принята (демо). Доступ открыт');}));
  $('btnPayCancel').addEventListener('click',()=>$('payModal').classList.remove('on'));
  $('payModal').addEventListener('click',e=>{if(e.target===$('payModal'))$('payModal').classList.remove('on');});
- $('btnPayBack').addEventListener('click',()=>{renderQ();go('quiz');});
- $('btnPayDemo').addEventListener('click',()=>{PAY.plan='demo';unlock(3,'Демо-доступ активирован на 3 дня');});
- $('btnPayNow').addEventListener('click',()=>{PAY.plan='full';save();
-  $('payMsg').textContent='Тариф «Полный доступ». Демо-режим: списание не производится.';
-  $('payModal').classList.add('on');});
- $('btnApplyCode').addEventListener('click',()=>{
-  const code=$('payCode').value.trim().toUpperCase();
-  if(!code){toast('Введите код');return;}
-  if(ACCESS[code]!==undefined){PAY.code=code;unlock(365,'Код доступа принят · полный доступ');return;}
-  if(PROMO[code]!==undefined){
-   PAY.code=code;PAY.discount=PROMO[code];
-   if(PROMO[code]>=100){unlock(365,'Промокод принят · полный доступ');}
-   else{save();toast(`Скидка ${PROMO[code]}% применена — нажмите «Оплатить»`);}
-   return;}
-  toast('Код не найден');});
- $('payCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('btnApplyCode').click();}});
+ $('payModal').querySelectorAll('.pay-opt').forEach(o=>o.addEventListener('click',()=>{
+  PAY.method=o.dataset.method;save();$('payModal').classList.remove('on');
+  startCheckout(PAY.plan||'tripwire');}));
+ $('btnPayBack').addEventListener('click',()=>{
+  if(S.done){refreshStart();go('home');}else{renderQ();go('quiz');}});
+ $('btnPayNow').addEventListener('click',()=>startCheckout(PAY.plan||'tripwire'));
+ $('btnPayDemo').addEventListener('click',()=>{
+  grantLocal(CFG.DEMO_DAYS,'demo');afterUnlock('Демо-доступ на '+CFG.DEMO_DAYS+' дня');});
+ $('btnApplyCode').addEventListener('click',()=>redeemCode(false));
+ $('payCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();redeemCode(false);}});
+}
+async function initPayment(){
+ renderPlans();
+ if(CFG.API_BASE){
+  try{const c=await api('/api/config');if(c&&c.plans){SRV={plans:c.plans,ready:!!c.ready};renderPlans();}}
+  catch(e){SRV.ready=false;}
+ }
+ const tok=getToken();
+ if(tok){
+  const exp=tokenExp(tok);
+  if(exp>Date.now()){
+   PAY.expires=exp;PAY.kind='paid';
+   if(SRV.ready){
+    try{const v=await api('/api/verify',{method:'POST',body:JSON.stringify({token:tok})});
+     if(!v.valid){PAY.expires=0;PAY.kind=null;clearToken();}}catch(e){}
+   }
+   save();refreshStart();
+  }else clearToken();
+ }
+ const frag=(location.hash||'')+'&'+(location.search||'').replace(/^\?/,'');
+ const m=frag.match(/[#&?]k=([^&]+)/);
+ if(m){
+  const code=decodeURIComponent(m[1]);
+  history.replaceState({},'',location.pathname);
+  $('payCode').value=code;
+  const ok=await redeemCode(true);
+  if(!ok){openPay();toast('Код из ссылки не подошёл. Введите его вручную.');}
+  return;
+ }
+ const u=new URL(location.href);
+ let pending=u.searchParams.get('payment_id');
+ if(!pending&&u.searchParams.has('yk')){try{pending=sessionStorage.getItem(PENDING_KEY);}catch(e){}}
+ if(u.searchParams.has('yk')||u.searchParams.has('payment_id'))history.replaceState({},'',location.pathname);
+ if(pending&&SRV.ready){
+  try{sessionStorage.removeItem(PENDING_KEY);}catch(e){}
+  toast('Проверяем платёж…');pollPayment(pending);
+ }else if(u.searchParams.has('yk')){
+  openPay();toast('Вернулись с оплаты? Введите код доступа.');
+ }
+ if(u.searchParams.get('go')==='quiz'&&!S.done){
+  if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
+  renderQ();go('quiz');
+ }
 }
 
-/* ═══════════ СТАРТ ═══════════ */
+/* ══════════════ СТАРТ ══════════════ */
 function refreshStart(){
- const s=load(),has=s&&Object.keys(s.S.answers||{}).length&&!s.S.done;
+ const has=answeredCount()>0&&!S.done;
  const bs=$('btnStart'),br=$('btnResume');
  if(has){bs.textContent='Начать сначала';br.style.display='';
-  br.textContent=`Продолжить · блок ${s.S.b+1}, ${Object.keys(s.S.answers).length} ответов`;}
+  br.textContent='Продолжить · блок '+(S.b+1)+', '+answeredCount()+' ответов';}
  else{bs.textContent='Начать новый тест';br.style.display='none';}
  $('btnHaveCode').style.display=isPaid()?'none':'';
- if(s&&s.S.done)$('stRes').disabled=false;
+ if(S.done)$('stRes').disabled=false;
 }
 function startFresh(){
- wipeProgress();S.started=Date.now();save();
+ resetProgress();S.started=Date.now();save();
  $('stRes').disabled=true;renderQ();go('quiz');
 }
+document.addEventListener('keydown',e=>{
+ if(!$('v-quiz').classList.contains('on'))return;
+ const tag=e.target.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+ const opts=Array.prototype.slice.call(document.querySelectorAll('#qhost .opt'));
+ if(/^[1-5]$/.test(e.key)&&opts[+e.key-1]){e.preventDefault();opts[+e.key-1].click();}
+ else if(e.key==='Enter'){const n=$('qNext');if(n&&!n.disabled){e.preventDefault();n.click();}}
+ else if(e.key==='ArrowLeft'){const p=$('qPrev');if(p){e.preventDefault();p.click();}}
+});
 document.addEventListener('DOMContentLoaded',()=>{
  const saved=load();
- if(saved){if(saved.UI)Object.assign(UI,saved.UI);if(saved.PAY)Object.assign(PAY,saved.PAY);}
- applyUI();buildTheory();wirePay();
+ if(saved){
+  if(saved.UI)Object.keys(saved.UI).forEach(k=>{if(k in UI)UI[k]=saved.UI[k];});
+  if(saved.PAY)Object.keys(saved.PAY).forEach(k=>{if(k in PAY)PAY[k]=saved.PAY[k];});
+  if(saved.CONTRACT)Object.keys(saved.CONTRACT).forEach(k=>{if(k in CONTRACT)CONTRACT[k]=saved.CONTRACT[k];});
+  if(saved.S)S=saved.S;
+ }
+ if(!S.answers)S.answers={};
+ if(!Array.isArray(S.adaptive))S.adaptive=[];
+ if(typeof S.b!=='number'||S.b<0||S.b>5)S.b=0;
+ if(typeof S.i!=='number'||S.i<0)S.i=0;
+ applyUI();buildTheory();wirePrivacy();wirePay();
  $('theoryHead').addEventListener('click',function(){
   this.classList.toggle('open');$('theoryBody').classList.toggle('open');});
  document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{
   const v=b.dataset.view;
   if(v==='quiz'){
-   const s=load();
-   if(s&&!s.S.done){S=s.S;if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();renderQ();go('quiz');}
-   else if(s&&s.S.done){S=s.S;if(!RESULT)RESULT=compute();renderResults();go('results');}
-   else startFresh();
-   return;}
+   if(S.done){if(!RESULT)RESULT=compute();renderResults();go('results');return;}
+   if(answeredCount()===0&&!S.started){startFresh();return;}
+   if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
+   renderQ();go('quiz');return;}
   if(v==='results'){
-   if(!RESULT){const s=load();if(s&&s.S.done){S=s.S;RESULT=compute();renderResults();}else return;}
+   if(!RESULT){if(S.done){RESULT=compute();renderResults();}else return;}
    go('results');return;}
   refreshStart();go('home');}));
  $('btnStart').addEventListener('click',()=>{
-  const s=load();
-  if(s&&Object.keys(s.S.answers||{}).length&&!s.S.done&&!confirm('Начать заново? Текущий прогресс будет удалён.'))return;
+  if(answeredCount()&&!S.done&&!confirm('Начать заново? Текущий прогресс будет удалён.'))return;
   startFresh();});
  $('btnResume').addEventListener('click',()=>{
-  const s=load();if(!s)return;S=s.S;
   if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
   renderQ();go('quiz');});
- $('btnHaveCode').addEventListener('click',()=>go('pay'));
+ $('btnHaveCode').addEventListener('click',openPay);
  $('btnHome').addEventListener('click',()=>{save();refreshStart();go('home');});
  $('btnContinue').addEventListener('click',()=>{
   S.b=Math.min(S.b+1,5);S.i=0;
@@ -1816,8 +1971,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   S.b=Math.min(S.b+1,5);S.i=0;
   if(BLOCKS[S.b].id==='adaptive'&&!S.adaptive.length)buildAdaptive();
   save();refreshStart();go('home');toast('Прогресс сохранён — вернётесь, когда будете готовы');});
- if(saved&&saved.S.done){S=saved.S;RESULT=compute();renderResults();}
+ if(S.done&&isPaid()){RESULT=compute();renderResults();$('stRes').disabled=false;}
  refreshStart();
+ initPayment();
  let raf=null;
  window.addEventListener('scroll',()=>{
   if(raf||UI.anim!=='on')return;
@@ -1826,250 +1982,5 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 </script>
-<!-- ══════════ ПРИВАТНОСТЬ · самодостаточный блок ══════════ -->
-<style>
-.tap-wrap{--tp:var(--paper,#fff);--tp2:var(--paper-2,#faf8ff);--tp3:var(--paper-3,#f4f1fd);
-  --ti:var(--ink,#1a1730);--ti2:var(--ink-2,#3d3660);--tm:var(--muted,#6b6591);--tf:var(--faint,#948fb5);
-  --tl:var(--line,#e6e1f5);--tl2:var(--line-2,#d6cff0);--tg:var(--emerald,#059669);--tgd:var(--emerald-deep,#065f46);
-  font-family:inherit}
-.tap-card{border:1px solid var(--tl);border-radius:16px;background:var(--tp);padding:22px 22px 20px;
-  margin-top:16px;position:relative;overflow:hidden}
-.tap-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(180deg,#059669,#0891b2)}
-.tap-head{display:flex;align-items:center;gap:13px;margin-bottom:11px}
-.tap-ic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px;
-  background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.35)}
-.tap-t{font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-weight:600;color:var(--ti);line-height:1.2}
-.tap-s{font-size:12.2px;color:var(--tgd);font-weight:600;margin-top:2px}
-.tap-lead{font-size:13.8px;color:var(--ti2);margin-bottom:15px;max-width:72ch;line-height:1.65}
-.tap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:9px;margin-bottom:15px}
-.tap-item{display:flex;gap:10px;align-items:flex-start;background:var(--tp2);border:1px solid var(--tl);
-  border-radius:11px;padding:12px 13px;transition:.25s}
-.tap-item:hover{border-color:var(--tl2)}
-.tap-item i{font-style:normal;font-size:16px;line-height:1.25;flex:none}
-.tap-item b{display:block;font-size:13.2px;color:var(--ti);margin-bottom:3px}
-.tap-item span{font-size:12.3px;color:var(--tm);line-height:1.55}
-.tap-audit{background:var(--tp3);border:1px solid var(--tl);border-radius:11px;padding:12px 14px;margin-bottom:14px}
-.tap-audit-t{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tf);margin-bottom:8px}
-.tap-audit-row{display:flex;gap:8px;align-items:flex-start;font-size:12.6px;color:var(--ti2);margin-bottom:5px;line-height:1.5}
-.tap-audit-row:last-child{margin-bottom:0}
-.tap-audit-row em{font-style:normal;flex:none}
-.tap-btns{display:flex;gap:9px;flex-wrap:wrap}
-.tap-btn{font-family:inherit;font-size:12.8px;font-weight:600;color:var(--ti2);cursor:pointer;
-  background:var(--tp3);border:1px solid var(--tl2);border-radius:10px;padding:10px 15px;transition:.2s}
-.tap-btn:hover{border-color:#7c3aed;color:#7c3aed}
-.tap-note{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.32);color:#92400e;
-  border-radius:11px;padding:11px 14px;font-size:12.6px;line-height:1.6;margin-top:13px}
-body[data-theme="dark"] .tap-note{color:#fcd34d}
-.tap-note b{color:#78350f}
-body[data-theme="dark"] .tap-note b{color:#fde68a}
-.tap-acc{border:1px solid var(--tl);border-radius:16px;overflow:hidden;background:var(--tp);margin-top:12px}
-.tap-acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;
-  background:var(--tp3);border:0;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;
-  color:var(--ti);text-align:left}
-.tap-acc-h .ch{transition:transform .35s;color:#ec4899;font-size:13px;flex:none}
-.tap-acc-h.on .ch{transform:rotate(180deg)}
-.tap-acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
-.tap-acc-b.on{grid-template-rows:1fr}
-.tap-acc-i{overflow:hidden}
-.tap-prose{padding:8px 22px 20px;font-size:14px;color:var(--ti2);line-height:1.65}
-.tap-prose h5{font-size:13.4px;font-weight:700;color:#5b21b6;margin:15px 0 6px}
-body[data-theme="dark"] .tap-prose h5{color:#ddd6fe}
-.tap-prose p{margin-bottom:9px}
-.tap-prose ul,.tap-prose ol{margin:0 0 11px 20px}
-.tap-prose li{margin-bottom:5px}
-.tap-prose code{background:var(--tp3);border-radius:5px;padding:1px 5px;font-size:12.4px}
-.tap-prose strong{color:var(--ti)}
-.tap-foot{border-top:1px solid var(--tl);background:var(--tp2);padding:24px 34px 28px}
-.tap-foot-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
-.tap-brand{font-family:Georgia,serif;font-size:15.5px;font-weight:600;color:var(--ti)}
-.tap-mini{font-size:12.2px;color:var(--tm);margin-top:5px;max-width:48ch;line-height:1.65}
-.tap-legal{margin-top:17px;padding-top:15px;border-top:1px dashed var(--tl2);font-size:11.7px;color:var(--tf);line-height:1.8}
-.tap-legal b{color:var(--tm);font-weight:600}
-.tap-legal a{color:#7c3aed;text-decoration:none;border-bottom:1px solid var(--tl2);cursor:pointer}
-body[data-theme="dark"] .tap-legal a{color:#c4b5fd}
-@media (max-width:760px){.tap-foot{padding:20px 18px 24px}.tap-card{padding:18px 16px 16px}.tap-btn{flex:1 1 auto}}
-@media print{.tap-btns,.tap-foot .tap-btns{display:none!important}.tap-acc-b{grid-template-rows:1fr!important}.tap-foot{background:#fff!important}}
-</style>
-<script>
-(function(){
-'use strict';
-
-/* ── ЗАПОЛНИТЕ СВОИМИ ДАННЫМИ ── */
-var SELLER={
-  name:'Фамилия Имя Отчество',
-  inn:'000000000000',
-  status:'самозанятый (НПД)',
-  email:'ваша-почта@example.ru',
-  telegram:'@ваш_ник'
-};
-
-function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
-function taKeys(){try{return Object.keys(localStorage).filter(function(k){return k.indexOf('ta_')===0;});}catch(e){return [];}}
-function note(msg){
-  var t=document.getElementById('toast');
-  if(t){t.textContent=msg;t.classList.add('on');clearTimeout(t._tap);t._tap=setTimeout(function(){t.classList.remove('on');},2800);}
-  else alert(msg);
-}
-
-function audit(){
-  var ext=[],nodes=document.querySelectorAll('script[src],link[rel="stylesheet"],iframe,img[src^="http"]');
-  for(var i=0;i<nodes.length;i++){
-    var u=nodes[i].src||nodes[i].href||'';
-    if(u&&u.indexOf(location.origin)!==0&&u.indexOf('data:')!==0)ext.push(u.replace(/^https?:\/\//,'').split('/')[0]);
-  }
-  var uniq=ext.filter(function(v,i,a){return a.indexOf(v)===i;});
-  var ck='';try{ck=document.cookie||'';}catch(e){}
-  var n=taKeys().length;
-  return [
-    {ok:uniq.length===0,txt:uniq.length===0
-      ?'Внешних запросов: 0 — страница не обращается к сторонним сайтам'
-      :'Внимание: найдены внешние ресурсы — '+uniq.join(', ')},
-    {ok:!ck,txt:ck?'Cookies обнаружены: '+ck.split(';').length+' шт.':'Cookies не установлены'},
-    {ok:true,txt:'Записей в вашем браузере: '+n+' (ключи '+ (n?taKeys().join(', '):'отсутствуют') +')'},
-    {ok:true,txt:'Полей для ФИО, e-mail и телефона на странице: '+document.querySelectorAll('input[type=email],input[type=tel],input[name*=name i]').length}
-  ];
-}
-function paintAudit(){
-  var box=document.getElementById('tapAudit');if(!box)return;
-  box.innerHTML='<div class="tap-audit-t">Проверка в реальном времени</div>'+audit().map(function(r){
-    return '<div class="tap-audit-row"><em>'+(r.ok?'✅':'⚠️')+'</em><span>'+esc(r.txt)+'</span></div>';
-  }).join('');
-}
-
-function exportData(){
-  var dump={exported:new Date().toISOString(),
-    note:'Всё, что этот сайт хранил в вашем браузере. Копии на сервере не существует.',storage:{}};
-  taKeys().forEach(function(k){var v=localStorage.getItem(k);
-    try{dump.storage[k]=JSON.parse(v);}catch(e){dump.storage[k]=v;}});
-  var b=new Blob([JSON.stringify(dump,null,2)],{type:'application/json;charset=utf-8'});
-  var u=URL.createObjectURL(b),a=document.createElement('a');
-  a.href=u;a.download='Мои_данные_ТА_'+new Date().toISOString().slice(0,10)+'.json';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
-  note('Файл сохранён — это всё, что хранил сайт');
-}
-function eraseAll(){
-  if(!confirm('Стереть всё с этого устройства?\n\nБудут удалены: ответы на вопросы, сценарный профиль, настройки отчёта, текст контракта, код доступа и офлайн-копия сайта.\n\nВосстановить их будет нельзя — копии на сервере не существует.'))return;
-  try{taKeys().forEach(function(k){localStorage.removeItem(k);});}catch(e){}
-  try{sessionStorage.clear();}catch(e){}
-  var done=function(){location.reload();};
-  var jobs=[];
-  try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
-  try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));}catch(e){}
-  if(jobs.length)Promise.all(jobs).then(done).catch(done);else done();
-}
-
-var CARD='<div class="tap-wrap"><div class="tap-card" id="tapCard">'+
-'<div class="tap-head"><div class="tap-ic">🔒</div><div>'+
-'<div class="tap-t">Ваши ответы не покидают это устройство</div>'+
-'<div class="tap-s">Мы не собираем персональные данные — их просто некуда отправить</div></div></div>'+
-'<p class="tap-lead">В транзактном анализе есть принцип <strong>открытой коммуникации</strong>: никаких тайных диагнозов и скрытых договорённостей. Мы применили его к данным. Ниже — не обещание, а описание того, как устроен сайт, и живая проверка, которую вы можете повторить сами.</p>'+
-'<div class="tap-grid">'+
-'<div class="tap-item"><i>📍</i><div><b>Ответы живут в браузере</b><span>Ответы, настройки вида и текст контракта записываются в localStorage вашего устройства. Ни один ответ не отправляется в сеть.</span></div></div>'+
-'<div class="tap-item"><i>🚫</i><div><b>Ни счётчиков, ни пикселей</b><span>Нет Яндекс Метрики, Google Analytics и рекламных трекеров. Проверка ниже показывает, обращается ли страница к сторонним сайтам.</span></div></div>'+
-'<div class="tap-item"><i>🙤</i><div><b>Без имени и контактов</b><span>Мы не спрашиваем ФИО, e-mail, телефон, дату рождения и город. Полей для них на странице нет.</span></div></div>'+
-'<div class="tap-item"><i>💳</i><div><b>Карта — только на стороне ЮKassa</b><span>Реквизиты вводятся на защищённой странице платёжного оператора. Сайт их не видит, не получает и не хранит.</span></div></div>'+
-'<div class="tap-item"><i>🔑</i><div><b>Код доступа проверяется локально</b><span>В исходнике лежит не код, а его необратимый отпечаток SHA-256. Сверка идёт в вашем браузере.</span></div></div>'+
-'<div class="tap-item"><i>🧹</i><div><b>Удаление в одно нажатие</b><span>Кнопка ниже стирает ответы, профиль, настройки, код доступа и офлайн-копию сайта. Восстановить их будет нельзя — даже нам.</span></div></div>'+
-'</div>'+
-'<div class="tap-audit" id="tapAudit"></div>'+
-'<div class="tap-btns">'+
-'<button class="tap-btn" id="tapRecheck">🔄 Проверить ещё раз</button>'+
-'<button class="tap-btn" id="tapExport">⬇︎ Скачать мои данные (JSON)</button>'+
-'<button class="tap-btn" id="tapErase">🧹 Стереть всё с этого устройства</button>'+
-'</div>'+
-'<div class="tap-note"><b>Честная оговорка.</b> Сам сайт данных не собирает, но два участника процесса их всё же видят: хостинг GitHub Pages ведёт обычные технические логи соединений (IP-адрес, время), а ЮKassa как самостоятельный оператор обрабатывает платёжные данные по своим правилам. Если вы напишете нам за кодом доступа, мы увидим ваш контакт в почте или мессенджере и используем его только чтобы выдать код и ответить на вопрос.</div>'+
-'</div>';
-
-var POLICY='<div class="tap-acc"><button class="tap-acc-h" id="tapPolH"><span>📄 Политика обработки данных — подробно</span><span class="ch">▼</span></button>'+
-'<div class="tap-acc-b" id="tapPolB"><div class="tap-acc-i"><div class="tap-prose">'+
-'<h5>Что именно хранится и где</h5><p>Всё перечисленное находится в <strong>localStorage</strong> вашего браузера и доступно только этой странице:</p>'+
-'<ul><li><code>ta_script_profile_…</code> — ответы на вопросы, номер текущего блока, настройки отображения отчёта, текст вашего контракта, срок действия доступа;</li>'+
-'<li><code>ta_access_v1</code> — код доступа, если он был активирован;</li>'+
-'<li><code>ta_pending_pay</code> — временный номер платежа в sessionStorage, исчезает при закрытии вкладки;</li>'+
-'<li>офлайн-копия страницы в кэше Service Worker — чтобы опросник работал без интернета.</li></ul>'+
-'<h5>Чего мы не делаем</h5><p>Не создаём профиль пользователя, не связываем ответы с личностью, не передаём их третьим лицам, не используем для обучения моделей, не показываем рекламу, не строим поведенческие сегменты. Технически это невозможно: у сайта нет базы данных и нет сервера, который принимал бы ответы.</p>'+
-'<h5>Кто видит технические данные</h5><ul>'+
-'<li><strong>GitHub Pages</strong> — хостинг. Как любой веб-сервер, фиксирует IP-адрес и время запроса в служебных логах. Мы к этим логам доступа не имеем и их не запрашиваем.</li>'+
-'<li><strong>ЮKassa (ООО НКО «ЮМани»)</strong> — платёжный оператор и самостоятельный оператор персональных данных. Обрабатывает платёж по своей политике. Нам приходит только факт оплаты; ни номер карты, ни ФИО плательщика сайт не получает.</li></ul>'+
-'<h5>Правовая рамка</h5><p>Сайт не осуществляет сбор, запись, систематизацию, хранение и извлечение персональных данных посетителей на своей стороне, поэтому не выступает оператором персональных данных в смысле Федерального закона № 152-ФЗ в части прохождения опросника. Обработка платёжных данных осуществляется платёжным оператором на основании его договора с плательщиком.</p>'+
-'<p>Если вы обращаетесь к нам за кодом доступа, вы сами передаёте контакт. Он используется исключительно для исполнения договора — выдачи доступа и ответа на обращение — и не применяется для рассылок.</p>'+
-'<h5>Ваши возможности</h5><ul>'+
-'<li><strong>Посмотреть</strong> — «Скачать мои данные»: файл со всем, что хранит сайт.</li>'+
-'<li><strong>Удалить</strong> — «Стереть всё». Данные удаляются безвозвратно, копии на сервере не существует.</li>'+
-'<li><strong>Отозвать</strong> — очистите данные сайта в настройках браузера. Эффект тот же.</li></ul>'+
-'<h5>Возраст и назначение</h5><p>Материал рассчитан на совершеннолетних. Это инструмент самопознания и рефлексии, а не медицинская услуга, не психотерапия и не клиническая диагностика. Результат не является диагнозом и не заменяет консультацию специалиста.</p>'+
-'<div class="tap-note"><b>Если вы на общем компьютере</b> — после прохождения нажмите «Стереть всё с этого устройства». Иначе следующий пользователь этого браузера увидит ваш профиль.</div>'+
-'</div></div></div></div>';
-
-var TERMS='<div class="tap-acc"><button class="tap-acc-h" id="tapTerH"><span>⚖️ Условия, оплата и возвраты</span><span class="ch">▼</span></button>'+
-'<div class="tap-acc-b" id="tapTerB"><div class="tap-acc-i"><div class="tap-prose">'+
-'<h5>Что вы покупаете</h5><p>Доступ к развёрнутой интерпретации результатов опросника: разбор двенадцати инъюнкций, персональные разрешения, конструктор контракта на изменение, печать и выгрузка отчёта. Это информационно-просветительская услуга в цифровой форме, а не медицинская помощь и не психотерапия.</p>'+
-'<h5>Как проходит оплата</h5><ol>'+
-'<li>Вы нажимаете на тариф — открывается защищённая платёжная страница ЮKassa.</li>'+
-'<li>После оплаты вы получаете код доступа: он приходит в адрес возврата или на контакт, который вы указали при обращении.</li>'+
-'<li>Код вводится в поле «Промокод или код доступа» и активирует доступ на этом устройстве.</li></ol>'+
-'<h5>Чек</h5><p>Продавец применяет специальный налоговый режим «Налог на профессиональный доход». Чек формируется в приложении «Мой налог» и направляется покупателю. Если чек не пришёл — напишите нам, пришлём повторно.</p>'+
-'<h5>Возвраты</h5><p>Если доступ не активировался или услуга не оказана — напишите нам в течение 14 дней, и мы вернём полную сумму тем же способом, которым была оплата. Если код уже активирован и отчёт открыт, услуга считается оказанной; при технических проблемах разберёмся индивидуально.</p>'+
-'<h5>Ограничения</h5><ul>'+
-'<li>Код доступа действует на том устройстве и в том браузере, где активирован. При очистке данных браузера доступ активируется повторно тем же кодом.</li>'+
-'<li>Передавать код третьим лицам не следует: он не привязан к личности и сработает у любого, кто его введёт.</li>'+
-'<li>Результаты опросника не могут служить основанием для медицинских, кадровых или юридических решений.</li></ul>'+
-'<div class="tap-note"><b>Реквизиты продавца</b> указаны ниже. По вопросам оплаты, доступа и возвратов пишите на контакт оттуда — отвечаем в течение одного рабочего дня.</div>'+
-'</div></div></div></div></div>';
-
-function footer(){
-  var c=[];if(SELLER.email)c.push(SELLER.email);if(SELLER.telegram)c.push(SELLER.telegram);
-  return '<footer class="tap-wrap tap-foot"><div class="tap-foot-row"><div>'+
-  '<div class="tap-brand">🎭 Сценарный профиль</div>'+
-  '<div class="tap-mini">Опросник по транзактному анализу Эрика Берна, Р. и М. Гулдингов, Т. Калера. Инструмент самопознания, не медицинская услуга. 18+</div></div>'+
-  '<div class="tap-btns">'+
-  '<button class="tap-btn" id="tapFootPol">🔒 Данные</button>'+
-  '<button class="tap-btn" id="tapFootTer">⚖️ Условия и возвраты</button>'+
-  '<button class="tap-btn" id="tapFootExp">⬇︎ Мои данные</button>'+
-  '<button class="tap-btn" id="tapFootEra">🧹 Стереть всё</button></div></div>'+
-  '<div class="tap-legal"><b>Продавец:</b> '+esc(SELLER.name)+' · <b>Статус:</b> '+esc(SELLER.status)+' · <b>ИНН:</b> '+esc(SELLER.inn)+'<br>'+
-  '<b>Связь:</b> '+esc(c.join(' · ')||'—')+' · <b>Приём платежей:</b> ЮKassa, ООО НКО «ЮМани»<br>'+
-  '<b>Данные:</b> ответы хранятся только в вашем браузере, cookies и аналитика не используются. <a id="tapFootPol2">Подробнее</a><br>'+
-  '© '+new Date().getFullYear()+' · Интерпретации основаны на классических 12 инъюнкциях Гулдингов и шести сценарных процессах Берна.</div></footer>';
-}
-
-function openAcc(h,b){
-  var home=document.getElementById('v-home');
-  if(home&&!home.classList.contains('on')){
-    var st=document.getElementById('stHome');if(st)st.click();
-  }
-  var H=document.getElementById(h),B=document.getElementById(b);
-  if(H&&B&&!H.classList.contains('on')){H.classList.add('on');B.classList.add('on');}
-  setTimeout(function(){if(H)H.scrollIntoView({behavior:'smooth',block:'center'});},150);
-}
-
-function init(){
-  if(document.getElementById('tapCard'))return;
-  var host=document.querySelector('#v-home .pad')||document.getElementById('v-home');
-  if(!host)return;
-  var box=document.createElement('div');
-  box.innerHTML=CARD+POLICY+TERMS;
-  host.appendChild(box);
-  var shell=document.querySelector('.shell')||document.querySelector('main')||document.body;
-  var f=document.createElement('div');f.innerHTML=footer();shell.appendChild(f);
-
-  [['tapPolH','tapPolB'],['tapTerH','tapTerB']].forEach(function(p){
-    var H=document.getElementById(p[0]),B=document.getElementById(p[1]);
-    if(H&&B)H.addEventListener('click',function(){H.classList.toggle('on');B.classList.toggle('on');});
-  });
-  var on=function(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',function(ev){ev.preventDefault();fn();});};
-  on('tapRecheck',function(){paintAudit();note('Проверка обновлена');});
-  on('tapExport',exportData);on('tapFootExp',exportData);
-  on('tapErase',eraseAll);on('tapFootEra',eraseAll);
-  on('tapFootPol',function(){openAcc('tapPolH','tapPolB');});
-  on('tapFootPol2',function(){openAcc('tapPolH','tapPolB');});
-  on('tapFootTer',function(){openAcc('tapTerH','tapTerB');});
-  paintAudit();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-
 </body>
 </html>
