@@ -1,4 +1,4 @@
-const CACHE = 'ta-testprog-v8';
+const CACHE = 'ta-testprog-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './404.html'];
 
 self.addEventListener('install', e => {
