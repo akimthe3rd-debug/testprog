@@ -655,14 +655,16 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 "use strict";
 /* ══════════════ КОНФИГУРАЦИЯ ══════════════ */
 const CFG={
-  /* ЗАПОЛНИТЕ СВОИМИ ДАННЫМИ — подвал заполнится сам */
-  SELLER:{
-    name:'Фамилия Имя Отчество',
-    inn:'000000000000',
+  /* ЗАПОЛНИТЕ СВОИМИ ДАННЫМИ — подвал заполнится */
+
+SELLER:{
+    name:'Акимов Павел Сергеевич',
+    inn:'519099429191',
     status:'самозанятый (НПД)',
-    email:'ваша-почта@example.ru',
-    telegram:'@ваш_ник'
+    email:'akrid08@mail.ru',
+    telegram:'@interwar'
   },
+
   /* ССЫЛКИ НА ОПЛАТУ ИЗ КАБИНЕТА ЮKassa */
   PAY_LINKS:{tripwire:'',full:'',pro:''},
   /* ОТПЕЧАТКИ SHA-256 КОДОВ ДОСТУПА (сами коды здесь не хранятся) */
@@ -1715,10 +1717,16 @@ function openLegal(which){
  setTimeout(()=>{if(head)head.scrollIntoView({behavior:UI.anim==='on'?'smooth':'auto',block:'center'});},140);
 }
 function fillSeller(){
- const s=CFG.SELLER||{},set=(id,v)=>{const el=$(id);if(el)el.textContent=v||'—';};
- set('sgName',s.name);set('sgStatus',s.status);set('sgInn',s.inn);set('sgYear',new Date().getFullYear());
- const c=[];if(s.email)c.push(s.email);if(s.telegram)c.push(s.telegram);
- set('sgContact',c.join(' · '));
+  const s=CFG.SELLER||{};
+  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v||'—';};
+  set('sgName',s.name);
+  set('sgStatus',s.status);
+  set('sgInn',s.inn);
+  set('sgYear',new Date().getFullYear());
+  const c=[];
+  if(s.email)c.push(s.email);
+  if(s.telegram)c.push(s.telegram);
+  set('sgContact',c.join(' · '));
 }
 function wirePrivacy(){
  fillSeller();
